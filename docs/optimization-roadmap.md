@@ -91,7 +91,7 @@
 **任务清单**
 
 - [ ] 明确区分 `isPlaying` 和编辑态 seek
-- [ ] 编辑态拖动时间轴时节流 `currentTime` 更新，例如按 rAF 合并
+- [x] 编辑态拖动时间轴时节流 `currentTime` 更新，例如按 rAF 合并
 - [ ] `ScreenStage.vue` 的 media/text entries 基于对象树版本缓存
 - [ ] 视频同步只在播放、seek、进入/退出 clip 时执行
 - [ ] Timeline 中对象行、关键帧点按选中对象缓存，避免全项目递归
@@ -99,6 +99,7 @@
 **执行记录**
 
 - 2026-06-11：`MapArea.vue` 对象属性变化已按 rAF 合并 `updateScene()`；时间轴 seek 仍待单独处理。
+- 2026-06-11：`EditorPage.vue` 已对时间轴 seek 做 rAF 合并，播放头拖动时同一帧只更新一次 `currentTime`。
 
 **验收标准**
 

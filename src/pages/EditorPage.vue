@@ -258,7 +258,7 @@
         :selected-type="store.selectedType"
         :selected-id="store.selectedId"
         :selected-object="timelineSelectedObject"
-        @seek="store.seek($event)"
+        @seek="handleTimelineSeek"
         @play="store.play()"
         @pause="store.pause()"
         @add-act="store.addAct($event)"
@@ -361,6 +361,19 @@ const route = useRoute()
 const router = useRouter()
 const store = useEditorStore()
 const mapAreaRef = ref<InstanceType<typeof MapArea> | null>(null)
+let timelineSeekRaf = 0
+let pendingTimelineSeek: number | null = null
+
+function handleTimelineSeek(time: number) {
+  pendingTimelineSeek = time
+  if (timelineSeekRaf) return
+  timelineSeekRaf = requestAnimationFrame(() => {
+    timelineSeekRaf = 0
+    if (pendingTimelineSeek === null) return
+    store.seek(pendingTimelineSeek)
+    pendingTimelineSeek = null
+  })
+}
 
 // ─── 面板尺寸（可拖拽，自动持久化到 localStorage） ──────────
 const LAYOUT_KEY = 'editor_layout'
@@ -1016,6 +1029,9 @@ onMounted(async () => {
 })
 onBeforeUnmount(() => {
   clearRecordingTimer()
+  if (timelineSeekRaf) cancelAnimationFrame(timelineSeekRaf)
+  timelineSeekRaf = 0
+  pendingTimelineSeek = null
   window.removeEventListener('keydown', onEditorKeydown)
   if (store.isDirty && !confirm('有未保存的修改，确认离开？')) return
 })
