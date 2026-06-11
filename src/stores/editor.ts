@@ -4,6 +4,10 @@ import type { ProjectFile, Act, SceneObject, TrackNode, Keyframe } from '../type
 import { cameraNodesFromObject, ensureCameraObject, findCameraObject, isCameraObject, pinCameraObjectToTop, syncMainCameraTrackDuration } from '../utils/cameraObject'
 import { createTimelinePlayer } from '../utils/timelinePlayer'
 
+interface DirtyOptions {
+  history?: boolean
+}
+
 function stripRuntimeGeoCacheFromObject(obj: SceneObject): SceneObject {
   const components = obj.components?.map((comp: any) => {
     if (!obj.meta.geo && !comp.geoSourcePoints) return comp
@@ -165,8 +169,8 @@ export const useEditorStore = defineStore('editor', () => {
     redoStack.value = []
   }
 
-  function markDirty() {
-    commitHistory()
+  function markDirty(options: DirtyOptions = {}) {
+    if (options.history !== false) commitHistory()
     isDirty.value = true
   }
 
@@ -381,7 +385,7 @@ export const useEditorStore = defineStore('editor', () => {
     markDirty()
   }
 
-  function updateTrackNode(objectId: string, trackId: string, patch: Partial<TrackNode>) {
+  function updateTrackNode(objectId: string, trackId: string, patch: Partial<TrackNode>, options: DirtyOptions = {}) {
     if (!project.value) return
     const obj = findObjectById(project.value.objects, objectId)
     if (!obj?.track) return
@@ -389,7 +393,7 @@ export const useEditorStore = defineStore('editor', () => {
     if (idx < 0) return
     // 替换整个节点引用，确保 Vue deep watch 能检测到变化
     obj.track[idx] = { ...obj.track[idx], ...patch }
-    markDirty()
+    markDirty(options)
   }
 
   function addKeyframe(objectId: string, trackId: string, kf: Keyframe) {
@@ -404,7 +408,7 @@ export const useEditorStore = defineStore('editor', () => {
     markDirty()
   }
 
-  function updateKeyframe(objectId: string, trackId: string, index: number, patch: Partial<Keyframe>) {
+  function updateKeyframe(objectId: string, trackId: string, index: number, patch: Partial<Keyframe>, options: DirtyOptions = {}) {
     if (!project.value) return
     const obj = findObjectById(project.value.objects, objectId)
     if (!obj?.track) return
@@ -412,7 +416,7 @@ export const useEditorStore = defineStore('editor', () => {
     if (!node?.keyframes?.[index]) return
     Object.assign(node.keyframes[index], patch)
     node.keyframes.sort((a, b) => a.time - b.time)
-    markDirty()
+    markDirty(options)
   }
 
   function deleteKeyframe(objectId: string, trackId: string, index: number) {

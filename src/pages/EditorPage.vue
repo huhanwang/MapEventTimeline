@@ -274,6 +274,7 @@
         @resize-track="handleResizeTrack"
         @move-track="handleMoveTrack"
         @add-track="handleAddTrack"
+        @commit-history="store.markDirty()"
       />
     </div>
 
@@ -1539,52 +1540,55 @@ function handleSelectCameraSegment(id: string) {
   activePanelTab.value = 'props'
 }
 
-function handleResizeCamera(payload: { id: string; duration: number }) {
-  handleUpdateCameraNodeById(payload.id, { duration: payload.duration })
+function handleResizeCamera(payload: { id: string; duration: number; preview?: boolean }) {
+  handleUpdateCameraNodeById(payload.id, { duration: payload.duration }, payload.preview)
 }
 
-function handleMoveCamera(payload: { id: string; startTime: number }) {
-  handleUpdateCameraNodeById(payload.id, { startTime: payload.startTime })
+function handleMoveCamera(payload: { id: string; startTime: number; preview?: boolean }) {
+  handleUpdateCameraNodeById(payload.id, { startTime: payload.startTime }, payload.preview)
 }
 
-function handleUpdateCameraNodeById(id: string, updates: Partial<CameraNode>) {
+function handleUpdateCameraNodeById(id: string, updates: Partial<CameraNode>, preview = false) {
   const ref = resolveCameraKeyframeRef(id)
   if (!ref) return
   const { obj, track, index } = ref
   const kf = track.keyframes?.[index]
   if (!kf) return
+  const dirtyOptions = preview ? { history: false } : undefined
   if (updates.startTime !== undefined) {
     store.updateKeyframe(obj.id, track.id, index, {
       time: Math.max(0, Math.min(track.duration, updates.startTime - track.startTime)),
-    })
+    }, dirtyOptions)
   }
   if (updates.duration !== undefined) {
     const nextKf = track.keyframes?.[index + 1]
     if (nextKf) {
       store.updateKeyframe(obj.id, track.id, index + 1, {
         time: Math.max(kf.time + 0.1, Math.min(track.duration, kf.time + updates.duration)),
-      })
+      }, dirtyOptions)
     } else {
-      store.updateTrackNode(obj.id, track.id, { duration: updates.duration })
-      syncEndKeyframe(obj.id, track.id, updates.duration)
+      store.updateTrackNode(obj.id, track.id, { duration: updates.duration }, dirtyOptions)
+      syncEndKeyframe(obj.id, track.id, updates.duration, preview)
     }
   }
 }
-function handleResizeTrack(payload: { objectId: string; trackId: string; duration: number }) {
-  store.updateTrackNode(payload.objectId, payload.trackId, { duration: payload.duration })
-  syncEndKeyframe(payload.objectId, payload.trackId, payload.duration)
+function handleResizeTrack(payload: { objectId: string; trackId: string; duration: number; preview?: boolean }) {
+  const dirtyOptions = payload.preview ? { history: false } : undefined
+  store.updateTrackNode(payload.objectId, payload.trackId, { duration: payload.duration }, dirtyOptions)
+  syncEndKeyframe(payload.objectId, payload.trackId, payload.duration, payload.preview)
 }
 
-function handleMoveTrack(payload: { objectId: string; trackId: string; startTime: number }) {
+function handleMoveTrack(payload: { objectId: string; trackId: string; startTime: number; preview?: boolean }) {
   const obj = store.findObjectById(store.project?.objects ?? [], payload.objectId)
   const track = obj?.track?.find(n => n.id === payload.trackId)
   const patch: Partial<TrackNode> = { startTime: payload.startTime }
   if (track?.extendToEnd) {
     patch.duration = Math.max(0.1, store.totalDuration - payload.startTime)
   }
-  store.updateTrackNode(payload.objectId, payload.trackId, patch)
+  const dirtyOptions = payload.preview ? { history: false } : undefined
+  store.updateTrackNode(payload.objectId, payload.trackId, patch, dirtyOptions)
   if (patch.duration !== undefined && track?.keyframes?.length) {
-    syncEndKeyframe(payload.objectId, payload.trackId, patch.duration)
+    syncEndKeyframe(payload.objectId, payload.trackId, patch.duration, payload.preview)
   }
 }
 
@@ -1685,7 +1689,7 @@ function handleUpdateTrack(updates: Partial<TrackNode>) {
   }
 }
 
-function syncEndKeyframe(objectId: string, trackId: string, newDuration: number) {
+function syncEndKeyframe(objectId: string, trackId: string, newDuration: number, preview = false) {
   const obj = store.findObjectById(store.project?.objects ?? [], objectId)
   const track = obj?.track?.find(n => n.id === trackId)
   if (!track?.keyframes?.length) return
@@ -1693,7 +1697,7 @@ function syncEndKeyframe(objectId: string, trackId: string, newDuration: number)
   const maxTime = Math.max(...track.keyframes.map(k => k.time))
   const endIdx = track.keyframes.findIndex(k => k.time === maxTime)
   if (endIdx >= 0 && maxTime !== newDuration) {
-    store.updateKeyframe(objectId, trackId, endIdx, { time: newDuration })
+    store.updateKeyframe(objectId, trackId, endIdx, { time: newDuration }, preview ? { history: false } : undefined)
   }
 }
 

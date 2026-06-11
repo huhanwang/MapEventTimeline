@@ -118,9 +118,13 @@
 
 **任务清单**
 
-- [ ] 短期：拖动类操作只在 mouseup/pointerup 时提交历史
+- [x] 短期：拖动类操作只在 mouseup/pointerup 时提交历史
 - [ ] 中期：按模块保存快照，如 `acts`、`objects`、`camera`
 - [ ] 长期：改成操作 patch，例如 `update-object`、`move-track`、`update-keyframe`
+
+**执行记录**
+
+- 2026-06-11：时间轴相机块/对象轨道块拖动时，mousemove 阶段只做预览更新并标脏，不再写入 undo 历史；mouseup 时统一提交一次历史快照。
 
 **验收标准**
 

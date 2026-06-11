@@ -192,15 +192,16 @@ const emit = defineEmits<{
   'resize-act':       [payload: { seq: number; duration: number }]
   'move-act':         [payload: { seq: number; targetTime: number }]
   'select-camera':    [id: string]
-  'resize-camera':    [payload: { id: string; duration: number }]
-  'move-camera':      [payload: { id: string; startTime: number }]
+  'resize-camera':    [payload: { id: string; duration: number; preview?: boolean }]
+  'move-camera':      [payload: { id: string; startTime: number; preview?: boolean }]
   'select-track':     [payload: { objectId: string; trackId: string }]
   'select-keyframe':  [payload: { objectId: string; trackId: string; index: number }]
   'add-keyframe-at':  [payload: { objectId: string; trackId: string; time: number }]
   'fly-to':           [id: string]
-  'resize-track':     [payload: { objectId: string; trackId: string; duration: number }]
-  'move-track':       [payload: { objectId: string; trackId: string; startTime: number }]
+  'resize-track':     [payload: { objectId: string; trackId: string; duration: number; preview?: boolean }]
+  'move-track':       [payload: { objectId: string; trackId: string; startTime: number; preview?: boolean }]
   'add-track':        [payload: { objectId: string; startTime: number }]
+  'commit-history':   []
 }>()
 
 const rulerEl = ref<HTMLElement>()
@@ -489,20 +490,24 @@ function onMouseMove(e: MouseEvent) {
     emit('seek', Math.max(0, dragOrigStart.value + delta))
   } else if (dragKind.value === 'resize') {
     const newDuration = Math.max(0.1, dragOrigDuration.value + delta)
-    emit('resize-camera', { id: dragId.value, duration: newDuration })
+    emit('resize-camera', { id: dragId.value, duration: newDuration, preview: true })
   } else if (dragKind.value === 'move') {
     const newStartTime = Math.max(0, dragOrigStart.value + delta)
-    emit('move-camera', { id: dragId.value, startTime: newStartTime })
+    emit('move-camera', { id: dragId.value, startTime: newStartTime, preview: true })
   } else if (dragKind.value === 'resize-track') {
     const newDuration = Math.max(1, dragOrigDuration.value + delta)
-    emit('resize-track', { objectId: dragObjectId.value, trackId: dragId.value, duration: newDuration })
+    emit('resize-track', { objectId: dragObjectId.value, trackId: dragId.value, duration: newDuration, preview: true })
   } else if (dragKind.value === 'move-track') {
     const newStartTime = Math.max(0, dragOrigStart.value + delta)
-    emit('move-track', { objectId: dragObjectId.value, trackId: dragId.value, startTime: newStartTime })
+    emit('move-track', { objectId: dragObjectId.value, trackId: dragId.value, startTime: newStartTime, preview: true })
   }
 }
 
 function onMouseUp() {
+  const needsHistoryCommit =
+    isDragging.value &&
+    ['resize', 'move', 'resize-track', 'move-track'].includes(dragKind.value) &&
+    Math.abs(dragCurrentX.value - dragStartX.value) > 0.5
   if (isDragging.value && dragKind.value === 'move-act' && Math.abs(dragCurrentX.value - dragStartX.value) > 3) {
     const delta = pxToTime(dragCurrentX.value - dragStartX.value)
     emit('move-act', { seq: dragSeq.value, targetTime: Math.max(0, dragOrigStart.value + delta) })
@@ -513,6 +518,7 @@ function onMouseUp() {
       emit('resize-act', { seq: dragSeq.value, duration })
     }
   }
+  if (needsHistoryCommit) emit('commit-history')
   isDragging.value = false
   document.removeEventListener('mousemove', onMouseMove)
   document.removeEventListener('mouseup', onMouseUp)
