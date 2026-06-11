@@ -27,7 +27,6 @@
             </div>
             <div class="project-actions">
               <button @click="openProject(p.id)">编辑</button>
-              <button @click="openRecorder(p.id)">录制控制</button>
               <button class="btn-danger" @click="deleteProject(p.id)">删除</button>
             </div>
           </div>
@@ -79,10 +78,6 @@ async function createNewProject() {
 
 function openProject(id: string) {
   router.push(`/editor?projectId=${id}`)
-}
-
-function openRecorder(id: string) {
-  router.push(`/record-control?projectId=${id}`)
 }
 
 async function deleteProject(id: string) {
