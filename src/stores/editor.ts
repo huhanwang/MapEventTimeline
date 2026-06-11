@@ -280,16 +280,16 @@ export const useEditorStore = defineStore('editor', () => {
 
   // ─── Object 操作 ──────────────────────────────────────────
 
-  function upsertObject(obj: SceneObject) {
+  function upsertObject(obj: SceneObject, options: DirtyOptions = {}) {
     if (!project.value) return
     // 先尝试顶层
     const idx = project.value.objects.findIndex(o => o.id === obj.id)
-    if (idx >= 0) { project.value.objects[idx] = obj; markDirty(); return }
+    if (idx >= 0) { project.value.objects[idx] = obj; markDirty(options); return }
     // 再尝试 children 里（递归替换）
-    if (replaceInChildren(project.value.objects, obj)) { markDirty(); return }
+    if (replaceInChildren(project.value.objects, obj)) { markDirty(options); return }
     // 找不到则追加到顶层
     project.value.objects.push(obj)
-    markDirty()
+    markDirty(options)
   }
 
   function replaceInChildren(objects: SceneObject[], obj: SceneObject): boolean {

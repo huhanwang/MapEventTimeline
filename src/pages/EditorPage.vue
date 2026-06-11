@@ -165,6 +165,7 @@
             :show-map="false"
             @select-object="store.select('object', $event)"
             @update-layout="handleUpdateScreenLayout"
+            @commit-history="store.markDirty()"
           />
           <div v-if="!selectedOutputRatio && !recordingMode" class="free-stage-hint">
             自由地图编辑
@@ -1790,7 +1791,7 @@ function handleUpdateObject(updates: Partial<SceneObject>) {
   }
 }
 
-function handleUpdateScreenLayout(payload: { id: string; layout: ScreenLayout }) {
+function handleUpdateScreenLayout(payload: { id: string; layout: ScreenLayout; preview?: boolean }) {
   const obj = findObjectById(store.project?.objects ?? [], payload.id)
   const ratio = selectedOutputRatio.value
   if (!obj || !ratio) return
@@ -1806,19 +1807,22 @@ function handleUpdateScreenLayout(payload: { id: string; layout: ScreenLayout })
   const current = obj.screenLayouts?.[ratio]
     ?? (obj.screenLayouts && Object.keys(obj.screenLayouts).length > 0 ? defaultLayout : obj.screenLayout)
     ?? defaultLayout
-  store.upsertObject({
-    ...obj,
-    screenLayouts: {
-      ...(obj.screenLayouts ?? {}),
-      [ratio]: {
-        ...current,
-        ...payload.layout,
-        zIndex: payload.layout.zIndex ?? current.zIndex ?? 20,
-        fit: payload.layout.fit ?? current.fit ?? 'cover',
-        rotation: payload.layout.rotation ?? current.rotation ?? 0,
+  store.upsertObject(
+    {
+      ...obj,
+      screenLayouts: {
+        ...(obj.screenLayouts ?? {}),
+        [ratio]: {
+          ...current,
+          ...payload.layout,
+          zIndex: payload.layout.zIndex ?? current.zIndex ?? 20,
+          fit: payload.layout.fit ?? current.fit ?? 'cover',
+          rotation: payload.layout.rotation ?? current.rotation ?? 0,
+        },
       },
     },
-  })
+    payload.preview ? { history: false } : undefined,
+  )
 }
 function handleDeleteObject() {
   const obj = selectedObject.value

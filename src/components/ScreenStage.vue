@@ -108,7 +108,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   selectObject: [id: string]
-  updateLayout: [payload: { id: string; layout: ScreenLayout }]
+  updateLayout: [payload: { id: string; layout: ScreenLayout; preview?: boolean }]
+  commitHistory: []
 }>()
 
 const assets = ref<Record<string, Asset>>({})
@@ -210,11 +211,13 @@ function startDrag(e: PointerEvent, id: string, layout: ScreenLayout) {
         x: base.x + dx,
         y: base.y + dy,
       }),
+      preview: true,
     })
   }
   const onUp = () => {
     window.removeEventListener('pointermove', onMove)
     window.removeEventListener('pointerup', onUp)
+    emit('commitHistory')
   }
   ;(e.target as HTMLElement)?.setPointerCapture?.(e.pointerId)
   window.addEventListener('pointermove', onMove)
@@ -241,11 +244,13 @@ function startResize(e: PointerEvent, id: string, layout: ScreenLayout) {
         width: nextWidth,
         height: nextHeight,
       }),
+      preview: true,
     })
   }
   const onUp = () => {
     window.removeEventListener('pointermove', onMove)
     window.removeEventListener('pointerup', onUp)
+    emit('commitHistory')
   }
   ;(e.target as HTMLElement)?.setPointerCapture?.(e.pointerId)
   window.addEventListener('pointermove', onMove)
@@ -269,11 +274,13 @@ function startRotate(e: PointerEvent, id: string, layout: ScreenLayout) {
         ...layout,
         rotation: base + (nextAngle - startAngle) * 180 / Math.PI,
       },
+      preview: true,
     })
   }
   const onUp = () => {
     window.removeEventListener('pointermove', onMove)
     window.removeEventListener('pointerup', onUp)
+    emit('commitHistory')
   }
   ;(e.target as HTMLElement)?.setPointerCapture?.(e.pointerId)
   window.addEventListener('pointermove', onMove)
