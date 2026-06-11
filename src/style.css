@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=DM+Mono:wght@400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #ff8200;
+  --blue: #4a9eff;
+  --card: #06080e;
+  --font: 'Noto Sans SC', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+body {
+  background: #111;
+  font-family: var(--font);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ─── 组件编辑器共用样式 ─────────────────────────────────── */
+.comp-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.comp-editor .field-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.comp-editor .field-label {
+  flex: 0 0 80px;
+  font-size: 11px;
+  color: #999;
+}
+.comp-editor .field-label-row {
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+  margin-bottom: 2px;
+}
+.comp-editor .field-input {
+  flex: 1;
+  padding: 3px 6px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 3px;
+  color: #e0e0e0;
+  font-size: 11px;
+  min-width: 0;
+}
+.comp-editor .field-input:focus { outline: none; border-color: #4a9eff; }
+.comp-editor .field-select {
+  flex: 1;
+  padding: 3px 6px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 3px;
+  color: #e0e0e0;
+  font-size: 11px;
+}
+.comp-editor .field-select:focus { outline: none; border-color: #4a9eff; }
+.comp-editor .field-hint {
+  font-size: 11px;
+  color: #666;
+  font-style: italic;
+}
+.comp-editor .btn-add-row {
+  padding: 4px 8px;
+  background: rgba(46,204,113,0.15);
+  border: 1px solid rgba(46,204,113,0.3);
+  border-radius: 3px;
+  color: #2ecc71;
+  font-size: 11px;
+  cursor: pointer;
+}
+.comp-editor .btn-add-row:hover { background: rgba(46,204,113,0.25); }
+.comp-editor .btn-icon-del {
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.3);
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.comp-editor .btn-icon-del:hover { background: rgba(231,76,60,0.2); color: #e74c3c; }

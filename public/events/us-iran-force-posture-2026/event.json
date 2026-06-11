@@ -1,0 +1,210 @@
+{
+  "eventId": "us-iran-force-posture-2026",
+  "title": "美军对伊朗方向兵力前推（2026春）",
+  "category": "military",
+  "description": "仅展示可地图化的军事单位行动：航母群、两栖战备群、空降兵与关键海空机动。",
+  "spine": [
+    {
+      "id": "spine-01",
+      "sequence": 1,
+      "title": "CENTCOM进入高强度空袭阶段",
+      "timestamp": "2026-02-28T00:00:00Z",
+      "location": { "name": "阿拉伯海北部", "lon": 63.0, "lat": 21.0 },
+      "description": "美军远程打击平台与航母舰载机进入连续打击节奏。"
+    },
+    {
+      "id": "spine-02",
+      "sequence": 2,
+      "title": "USS Boxer与11th MEU离港东进",
+      "timestamp": "2026-03-20T00:00:00Z",
+      "location": { "name": "圣迭戈外海", "lon": -117.7, "lat": 32.2 },
+      "description": "两栖攻击舰与海军陆战队远征队启动向中东机动。"
+    },
+    {
+      "id": "spine-03",
+      "sequence": 3,
+      "title": "82空降师增援序列启动",
+      "timestamp": "2026-03-24T00:00:00Z",
+      "location": { "name": "科威特方向", "lon": 47.9, "lat": 29.3 },
+      "description": "快速反应空降力量进入战区部署链条。"
+    },
+    {
+      "id": "spine-04",
+      "sequence": 4,
+      "title": "USS Tripoli与31st MEU抵近",
+      "timestamp": "2026-03-28T00:00:00Z",
+      "location": { "name": "阿曼湾", "lon": 58.8, "lat": 23.8 },
+      "description": "两栖作战群抵达海湾外缘，形成第二突击轴。"
+    },
+    {
+      "id": "spine-05",
+      "sequence": 5,
+      "title": "Bush航母打击群前推",
+      "timestamp": "2026-03-31T00:00:00Z",
+      "location": { "name": "东地中海至红海航线", "lon": 34.0, "lat": 32.0 },
+      "description": "航母+驱逐舰编队东向推进，强化区域制空与打击深度。"
+    },
+    {
+      "id": "spine-06",
+      "sequence": 6,
+      "title": "两栖与航母力量在伊朗外海形成夹压",
+      "timestamp": "2026-04-01T00:00:00Z",
+      "location": { "name": "霍尔木兹海峡外侧", "lon": 56.5, "lat": 25.8 },
+      "description": "多群兵力在伊朗海上通道周边形成可升级态势。"
+    },
+    {
+      "id": "spine-07",
+      "sequence": 7,
+      "title": "地面选项窗口开启（空降+两栖）",
+      "timestamp": "2026-04-02T00:00:00Z",
+      "location": { "name": "波斯湾西岸-中段", "lon": 52.5, "lat": 27.5 },
+      "description": "空降夺点与两栖夺岛两种路径均具备快速执行条件。"
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj-csg-bush",
+      "name": "Bush航母打击群",
+      "type": "icon",
+      "props": { "lon": 34.0, "lat": 32.0, "side": "us", "label": "CVN-77 CSG" }
+    },
+    {
+      "id": "obj-boxer-meu",
+      "name": "USS Boxer + 11th MEU",
+      "type": "icon",
+      "props": { "lon": -117.7, "lat": 32.2, "side": "us", "label": "LHD-4 + 11th MEU" }
+    },
+    {
+      "id": "obj-tripoli-meu",
+      "name": "USS Tripoli + 31st MEU",
+      "type": "icon",
+      "props": { "lon": 58.8, "lat": 23.8, "side": "us", "label": "LHA-7 + 31st MEU" }
+    },
+    {
+      "id": "obj-82nd",
+      "name": "82空降师增援要素",
+      "type": "icon",
+      "props": { "lon": 47.9, "lat": 29.3, "side": "us", "label": "82nd Airborne" }
+    },
+    {
+      "id": "obj-kharg",
+      "name": "哈尔格岛方向",
+      "type": "poi",
+      "props": { "lon": 50.33, "lat": 29.26, "color": "#ff5b5b", "label": "Kharg Axis" }
+    },
+    {
+      "id": "obj-hormuz",
+      "name": "霍尔木兹海峡",
+      "type": "poi",
+      "props": { "lon": 56.35, "lat": 26.25, "color": "#ffb347", "label": "Strait of Hormuz" }
+    },
+    {
+      "id": "obj-lane-hormuz",
+      "name": "海上咽喉封控线",
+      "type": "tactical",
+      "props": {
+        "style": "blockade",
+        "side": "us",
+        "width": 3,
+        "label": "海上封控轴",
+        "points": [
+          { "lon": 55.8, "lat": 26.4 },
+          { "lon": 56.6, "lat": 26.15 },
+          { "lon": 57.3, "lat": 25.9 }
+        ]
+      }
+    },
+    {
+      "id": "obj-lane-amphib",
+      "name": "两栖突击轴",
+      "type": "tactical",
+      "props": {
+        "style": "advance",
+        "side": "us",
+        "width": 4,
+        "label": "两栖突击窗口",
+        "points": [
+          { "lon": 57.8, "lat": 24.8 },
+          { "lon": 55.5, "lat": 26.0 },
+          { "lon": 52.0, "lat": 27.6 }
+        ]
+      }
+    },
+    {
+      "id": "obj-lane-airborne",
+      "name": "空降突入轴",
+      "type": "tactical",
+      "props": {
+        "style": "supply",
+        "side": "us",
+        "width": 3,
+        "label": "空降突入通道",
+        "points": [
+          { "lon": 47.6, "lat": 29.4 },
+          { "lon": 50.5, "lat": 28.8 },
+          { "lon": 53.6, "lat": 28.0 }
+        ]
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "path-boxer",
+      "name": "Boxer机动航线",
+      "interpolation": "hermite",
+      "style": "dashed",
+      "color": "#4a9eff",
+      "width": 2,
+      "keyframes": [
+        { "time": 0.0, "lon": -117.7, "lat": 32.2, "height": 0, "heading": 270 },
+        { "time": 0.25, "lon": -140.0, "lat": 27.0, "height": 0, "heading": 260 },
+        { "time": 0.55, "lon": 150.0, "lat": 8.0, "height": 0, "heading": 250 },
+        { "time": 0.8, "lon": 76.0, "lat": 10.0, "height": 0, "heading": 290 },
+        { "time": 1.0, "lon": 58.2, "lat": 22.4, "height": 0, "heading": 310 }
+      ]
+    },
+    {
+      "id": "path-tripoli",
+      "name": "Tripoli机动航线",
+      "interpolation": "linear",
+      "style": "solid",
+      "color": "#73c2fb",
+      "width": 2,
+      "keyframes": [
+        { "time": 0.0, "lon": 134.0, "lat": 22.0, "height": 0, "heading": 260 },
+        { "time": 0.4, "lon": 112.0, "lat": 12.0, "height": 0, "heading": 250 },
+        { "time": 0.7, "lon": 83.0, "lat": 9.0, "height": 0, "heading": 265 },
+        { "time": 1.0, "lon": 58.8, "lat": 23.8, "height": 0, "heading": 300 }
+      ]
+    },
+    {
+      "id": "path-bush",
+      "name": "Bush CSG东推航线",
+      "interpolation": "hermite-tight",
+      "style": "solid",
+      "color": "#9ecbff",
+      "width": 2,
+      "keyframes": [
+        { "time": 0.0, "lon": -72.5, "lat": 36.8, "height": 0, "heading": 95 },
+        { "time": 0.35, "lon": -10.0, "lat": 37.0, "height": 0, "heading": 100 },
+        { "time": 0.6, "lon": 15.0, "lat": 34.5, "height": 0, "heading": 120 },
+        { "time": 0.85, "lon": 34.0, "lat": 32.0, "height": 0, "heading": 130 },
+        { "time": 1.0, "lon": 45.0, "lat": 20.0, "height": 0, "heading": 130 }
+      ]
+    },
+    {
+      "id": "path-82nd",
+      "name": "82空降师投送链路",
+      "interpolation": "linear",
+      "style": "arrow",
+      "color": "#a7d8ff",
+      "width": 2,
+      "keyframes": [
+        { "time": 0.0, "lon": -79.0, "lat": 35.1, "height": 10000, "heading": 70 },
+        { "time": 0.5, "lon": 8.0, "lat": 35.0, "height": 11000, "heading": 95 },
+        { "time": 0.8, "lon": 35.0, "lat": 31.0, "height": 9000, "heading": 110 },
+        { "time": 1.0, "lon": 47.9, "lat": 29.3, "height": 1000, "heading": 120 }
+      ]
+    }
+  ]
+}

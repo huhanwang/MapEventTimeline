@@ -1,0 +1,107 @@
+/* 组件编辑器共用样式 */
+
+.comp-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ─── 折叠分区 ─────────────────────────────────────────── */
+.editor-section {
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.editor-section:first-child {
+  border-top: none;
+}
+
+.editor-section-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0 4px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.1s;
+}
+.editor-section-title:hover { color: rgba(255,255,255,0.6); }
+
+.arrow { font-size: 9px; width: 10px; flex-shrink: 0; }
+
+.override-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #4a9eff; margin-left: auto; flex-shrink: 0;
+}
+
+.editor-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 6px;
+}
+
+/* ─── 字段行 ───────────────────────────────────────────── */
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.field-row label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  min-width: 64px;
+  flex-shrink: 0;
+}
+.field-row input[type="number"],
+.field-row input[type="text"],
+.field-row select {
+  flex: 1;
+  padding: 3px 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  color: #e0e0e0;
+  font-size: 11px;
+}
+.field-row input:focus,
+.field-row select:focus {
+  outline: none;
+  border-color: rgba(74,158,255,0.5);
+}
+.field-row input[type="checkbox"] {
+  width: 14px; height: 14px; cursor: pointer;
+}
+
+.field-label-row {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  padding: 2px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ─── 按钮 ─────────────────────────────────────────────── */
+.btn-icon-del {
+  width: 18px; height: 18px;
+  background: none; border: none;
+  color: rgba(255,255,255,0.25); font-size: 10px;
+  cursor: pointer; border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.btn-icon-del:hover { background: rgba(231,76,60,0.2); color: #e74c3c; }
+
+.btn-add-row {
+  padding: 3px 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed rgba(255,255,255,0.15);
+  border-radius: 3px;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  cursor: pointer;
+  text-align: left;
+}
+.btn-add-row:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }

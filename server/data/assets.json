@@ -1,0 +1,485 @@
+[
+  {
+    "id": "jxEsPaqnVr",
+    "name": "unnamed (2)",
+    "type": "image",
+    "filename": "jxEsPaqnVr.jpg",
+    "url": "/uploads/images/jxEsPaqnVr.jpg",
+    "size": 202187,
+    "tags": {
+      "primary": ""
+    },
+    "uploadedAt": "2026-03-19T02:41:34.147Z",
+    "scope": "global"
+  },
+  {
+    "id": "D_qBOH4XDw",
+    "name": "æªå¾ 2026-03-24 21-34-36",
+    "type": "image",
+    "filename": "D_qBOH4XDw.png",
+    "url": "/uploads/images/D_qBOH4XDw.png",
+    "size": 3446224,
+    "tags": {
+      "primary": ""
+    },
+    "uploadedAt": "2026-03-25T06:28:44.383Z",
+    "scope": "global"
+  },
+  {
+    "id": "ztwKeqRfKP",
+    "name": "æ¼å¾_ç¾å¾è®¾è®¡å®¤ (6)",
+    "type": "image",
+    "filename": "ztwKeqRfKP.jpg",
+    "url": "/uploads/images/ztwKeqRfKP.jpg",
+    "size": 1148428,
+    "tags": {
+      "primary": ""
+    },
+    "uploadedAt": "2026-03-27T09:10:22.029Z",
+    "scope": "global"
+  },
+  {
+    "id": "uGHOS-w3mi",
+    "name": "sd_map_publisher_flow_v4 (1)-è½¬æ¢èª-svg",
+    "type": "image",
+    "filename": "uGHOS-w3mi.png",
+    "url": "/uploads/images/uGHOS-w3mi.png",
+    "size": 386989,
+    "tags": {
+      "primary": ""
+    },
+    "uploadedAt": "2026-03-27T09:10:42.490Z",
+    "scope": "global"
+  },
+  {
+    "id": "JJtLrGv4RW",
+    "name": "兵团",
+    "type": "icon",
+    "filename": "JJtLrGv4RW.png",
+    "thumbnail": "/uploads/thumbnails/JJtLrGv4RW_thumb.png",
+    "url": "/uploads/icons/JJtLrGv4RW.png",
+    "size": 2627838,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "uploadedAt": "2026-04-24T14:58:26.794Z",
+    "scope": "global"
+  },
+  {
+    "id": "iicAF3P8J-",
+    "name": "林彪",
+    "type": "video",
+    "filename": "iicAF3P8J-.webm",
+    "url": "/uploads/videos/iicAF3P8J-.webm",
+    "size": 74062213,
+    "tags": {
+      "primary": ""
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-06T12:01:17.052Z",
+    "scope": "global"
+  },
+  {
+    "id": "cSBnnAJltF",
+    "name": "二战士兵_蹲姿",
+    "type": "model",
+    "filename": "cSBnnAJltF.glb",
+    "thumbnail": "/uploads/thumbnails/cSBnnAJltF_thumb.png",
+    "url": "/uploads/models/cSBnnAJltF.glb",
+    "size": 13831244,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 3.4,
+    "offsetZ": -2.1,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-06T14:46:55.433Z",
+    "scope": "global"
+  },
+  {
+    "id": "FiCVQzppaE",
+    "name": "二战士兵_站姿",
+    "type": "model",
+    "filename": "FiCVQzppaE.glb",
+    "thumbnail": "/uploads/thumbnails/FiCVQzppaE_thumb.png",
+    "url": "/uploads/models/FiCVQzppaE.glb",
+    "size": 14268888,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 5,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T07:30:31.796Z",
+    "scope": "global"
+  },
+  {
+    "id": "wLjYy3A_ec",
+    "name": "二战士兵_潜行",
+    "type": "model",
+    "filename": "wLjYy3A_ec.glb",
+    "thumbnail": "/uploads/thumbnails/wLjYy3A_ec_thumb.png",
+    "url": "/uploads/models/wLjYy3A_ec.glb",
+    "size": 16783248,
+    "tags": {
+      "primary": ""
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 4.1,
+    "offsetZ": 0.8,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T07:44:54.166Z",
+    "scope": "global"
+  },
+  {
+    "id": "8daIEc9y3x",
+    "name": "二战士兵_步行",
+    "type": "model",
+    "filename": "8daIEc9y3x.glb",
+    "thumbnail": "/uploads/thumbnails/8daIEc9y3x_thumb.png",
+    "url": "/uploads/models/8daIEc9y3x.glb",
+    "size": 17555564,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 4.8,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T07:48:03.299Z",
+    "scope": "global"
+  },
+  {
+    "id": "hupVlSsD4F",
+    "name": "二战士兵_奔跑",
+    "type": "model",
+    "filename": "hupVlSsD4F.glb",
+    "thumbnail": "/uploads/thumbnails/hupVlSsD4F_thumb.png",
+    "url": "/uploads/models/hupVlSsD4F.glb",
+    "size": 14803844,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 5.1,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T07:49:31.301Z",
+    "scope": "global"
+  },
+  {
+    "id": "9xehn8Nq9D",
+    "name": "二战士兵_侦查",
+    "type": "model",
+    "filename": "9xehn8Nq9D.glb",
+    "thumbnail": "/uploads/thumbnails/9xehn8Nq9D_thumb.png",
+    "url": "/uploads/models/9xehn8Nq9D.glb",
+    "size": 14098752,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 5,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T07:52:05.721Z",
+    "scope": "global"
+  },
+  {
+    "id": "RsZhmNaExL",
+    "name": "二战士兵_匕首",
+    "type": "model",
+    "filename": "RsZhmNaExL.glb",
+    "thumbnail": "/uploads/thumbnails/RsZhmNaExL_thumb.png",
+    "url": "/uploads/models/RsZhmNaExL.glb",
+    "size": 13724356,
+    "tags": {
+      "primary": ""
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 4.5,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T07:57:09.564Z",
+    "scope": "global"
+  },
+  {
+    "id": "MnvYIe-veD",
+    "name": "二战士兵_卧倒",
+    "type": "model",
+    "filename": "MnvYIe-veD.glb",
+    "thumbnail": "/uploads/thumbnails/MnvYIe-veD_thumb.png",
+    "url": "/uploads/models/MnvYIe-veD.glb",
+    "size": 13023708,
+    "tags": {
+      "primary": ""
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 1,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T07:58:49.609Z",
+    "scope": "global"
+  },
+  {
+    "id": "sgEBX0CCeL",
+    "name": "二战士兵_rpg",
+    "type": "model",
+    "filename": "sgEBX0CCeL.glb",
+    "thumbnail": "/uploads/thumbnails/sgEBX0CCeL_thumb.png",
+    "url": "/uploads/models/sgEBX0CCeL.glb",
+    "size": 13291792,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 4.9,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T07:59:55.532Z",
+    "scope": "global"
+  },
+  {
+    "id": "LP9sRkzZEl",
+    "name": "二战士兵_望远镜",
+    "type": "model",
+    "filename": "LP9sRkzZEl.glb",
+    "thumbnail": "/uploads/thumbnails/LP9sRkzZEl_thumb.png",
+    "url": "/uploads/models/LP9sRkzZEl.glb",
+    "size": 13536664,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 4.9,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T08:01:30.321Z",
+    "scope": "global"
+  },
+  {
+    "id": "_rmY0CUWGr",
+    "name": "二战士兵_发令枪",
+    "type": "model",
+    "filename": "_rmY0CUWGr.glb",
+    "thumbnail": "/uploads/thumbnails/_rmY0CUWGr_thumb.png",
+    "url": "/uploads/models/_rmY0CUWGr.glb",
+    "size": 18653332,
+    "tags": {
+      "primary": ""
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 5,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T08:02:25.735Z",
+    "scope": "global"
+  },
+  {
+    "id": "MTwl1qJWDP",
+    "name": "坦克",
+    "type": "model",
+    "filename": "MTwl1qJWDP.glb",
+    "thumbnail": "/uploads/thumbnails/MTwl1qJWDP_thumb.png",
+    "url": "/uploads/models/MTwl1qJWDP.glb",
+    "size": 727704,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 1.9,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T08:34:53.282Z",
+    "scope": "global"
+  },
+  {
+    "id": "M2D88zj5IR",
+    "name": "加农炮",
+    "type": "model",
+    "filename": "M2D88zj5IR.glb",
+    "thumbnail": "/uploads/thumbnails/M2D88zj5IR_thumb.png",
+    "url": "/uploads/models/M2D88zj5IR.glb",
+    "size": 15117880,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 0.3,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 2.1,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T09:13:00.697Z",
+    "scope": "global"
+  },
+  {
+    "id": "dlVv2FxYRO",
+    "name": "导弹",
+    "type": "model",
+    "filename": "dlVv2FxYRO.glb",
+    "thumbnail": "/uploads/thumbnails/dlVv2FxYRO_thumb.png",
+    "url": "/uploads/models/dlVv2FxYRO.glb",
+    "size": 11097388,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 5.3,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-07T09:15:41.449Z",
+    "scope": "global"
+  },
+  {
+    "id": "-4C_s7U8Ac",
+    "name": "骑马",
+    "type": "model",
+    "filename": "-4C_s7U8Ac.glb",
+    "thumbnail": "/uploads/thumbnails/-4C_s7U8Ac_thumb.png",
+    "url": "/uploads/models/-4C_s7U8Ac.glb",
+    "size": 30891788,
+    "tags": {
+      "primary": "军事"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 1.1,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-08T13:40:04.440Z",
+    "scope": "global"
+  },
+  {
+    "id": "B9JEBS_dby",
+    "name": "weilihuang",
+    "type": "image",
+    "filename": "B9JEBS_dby.jpeg",
+    "url": "/uploads/images/B9JEBS_dby.jpeg",
+    "size": 7538,
+    "tags": {
+      "primary": ""
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-08T14:02:13.139Z",
+    "scope": "global"
+  },
+  {
+    "id": "AGUyonn0ST",
+    "name": "weilihuang",
+    "type": "icon",
+    "filename": "AGUyonn0ST.jpeg",
+    "thumbnail": "/uploads/thumbnails/AGUyonn0ST_thumb.png",
+    "url": "/uploads/icons/AGUyonn0ST.jpeg",
+    "size": 7538,
+    "tags": {
+      "primary": ""
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-08T14:03:09.089Z",
+    "scope": "global"
+  },
+  {
+    "id": "6L272kH0Gi",
+    "name": "刘亚楼",
+    "type": "video",
+    "filename": "6L272kH0Gi.mp4",
+    "url": "/uploads/videos/6L272kH0Gi.mp4",
+    "size": 22073079,
+    "tags": {
+      "primary": ""
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-08T14:10:52.805Z",
+    "scope": "global"
+  }
+]

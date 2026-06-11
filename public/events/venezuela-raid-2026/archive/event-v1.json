@@ -1,0 +1,207 @@
+{
+  "eventId": "venezuela-raid-2026",
+  "title": "美军突袭委内瑞拉行动复盘",
+  "category": "military",
+  "description": "2026年1月3日美军对委内瑞拉发动突袭行动",
+  "coverImage": "/events/venezuela-raid-2026/media/cover.jpg",
+  "config": {
+    "defaultImageDwell": 8,
+    "noMediaDuration": 18,
+    "enterDuration": 2,
+    "exitDuration": 1,
+    "playbackSpeed": 1.0,
+    "mapStyle": "dark-satellite"
+  },
+  "backgroundMusic": {
+    "src": "/events/venezuela-raid-2026/media/bg-tension.mp3",
+    "volume": 0.25,
+    "loop": true,
+    "fadeIn": 2,
+    "fadeOut": 2
+  },
+  "totalDuration": 180,
+  "entities": [
+    {
+      "id": "base-puerto-rico",
+      "type": "icon",
+      "name": "波多黎各基地",
+      "icon": "airbase",
+      "coords": { "lon": -66.56, "lat": 18.43 },
+      "label": "波多黎各基地",
+      "side": "us"
+    },
+    {
+      "id": "maduro-residence",
+      "type": "poi",
+      "name": "马杜罗官邸",
+      "coords": { "lon": -66.8792, "lat": 10.4806 }
+    },
+    {
+      "id": "caracas-city",
+      "type": "poi",
+      "name": "加拉加斯",
+      "coords": { "lon": -66.9036, "lat": 10.4880 }
+    },
+    {
+      "id": "helicopter-1",
+      "type": "model",
+      "name": "MH-60直升机",
+      "model": "mh60.glb",
+      "side": "us"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node-01",
+      "sequence": 1,
+      "title": "美军战略部署完成",
+      "timestamp": "2026-01-03T00:30:00Z",
+      "location": {
+        "name": "加勒比海",
+        "coords": { "lon": -66.0, "lat": 15.0, "height": 2000000 }
+      },
+      "description": "福特号航母战斗群抵达委内瑞拉海域，150架战机待命",
+      "keyData": [
+        { "icon": "🚢", "value": "1", "label": "航母战斗群" },
+        { "icon": "✈️", "value": "150", "label": "战机" },
+        { "icon": "👥", "value": "8000", "label": "作战人员" }
+      ],
+      "entities": ["base-puerto-rico"],
+      "media": {
+        "images": [
+          { "src": "/events/venezuela-raid-2026/media/satellite-1.jpg", "caption": "卫星侦察图 · 部署前", "duration": 8 },
+          { "src": "/events/venezuela-raid-2026/media/satellite-2.jpg", "caption": "福特号航母战斗群", "duration": 8 },
+          { "src": "/events/venezuela-raid-2026/media/satellite-3.jpg", "caption": "战机集结", "duration": 8 }
+        ]
+      },
+      "timing": {
+        "startTime": 0,
+        "duration": 27
+      }
+    },
+    {
+      "id": "node-02",
+      "sequence": 2,
+      "title": "150架战机从20个基地同时起飞",
+      "timestamp": "2026-01-03T01:00:00Z",
+      "location": {
+        "name": "加勒比海",
+        "coords": { "lon": -66.0, "lat": 14.0, "height": 1500000 }
+      },
+      "description": "多批次战机编队起飞，形成空中优势",
+      "keyData": [
+        { "icon": "✈️", "value": "150", "label": "战机起飞" },
+        { "icon": "📍", "value": "20", "label": "起飞基地" }
+      ],
+      "entities": ["base-puerto-rico"],
+      "media": {
+        "images": [
+          { "src": "/events/venezuela-raid-2026/media/takeoff-1.jpg", "caption": "战机起飞", "duration": 8 },
+          { "src": "/events/venezuela-raid-2026/media/takeoff-2.jpg", "caption": "编队飞行", "duration": 8 }
+        ]
+      },
+      "timing": {
+        "startTime": 27,
+        "duration": 19
+      }
+    },
+    {
+      "id": "node-03",
+      "sequence": 3,
+      "title": "三角洲部队突入马杜罗官邸",
+      "timestamp": "2026-01-03T01:01:00Z",
+      "location": {
+        "name": "加拉加斯",
+        "coords": { "lon": -66.8792, "lat": 10.4806, "height": 5000 }
+      },
+      "description": "特种部队直升机突袭，快速控制目标区域",
+      "keyData": [
+        { "icon": "🚁", "value": "12", "label": "直升机" },
+        { "icon": "👥", "value": "60", "label": "特种兵" }
+      ],
+      "entities": ["helicopter-1", "maduro-residence"],
+      "media": {
+        "video": {
+          "src": "/events/venezuela-raid-2026/media/raid-footage.mp4",
+          "duration": 22,
+          "caption": "突袭现场画面"
+        }
+      },
+      "timing": {
+        "startTime": 46,
+        "duration": 25
+      }
+    },
+    {
+      "id": "node-04",
+      "sequence": 4,
+      "title": "马杜罗被控制，转移至福特号",
+      "timestamp": "2026-01-03T01:15:00Z",
+      "location": {
+        "name": "加拉加斯",
+        "coords": { "lon": -66.8792, "lat": 10.4806, "height": 8000 }
+      },
+      "description": "特种部队完成控制，马杜罗夫妇经加勒比海转移至美本土，委内瑞拉政府陷入权力真空",
+      "entities": ["maduro-residence", "caracas-city"],
+      "timing": {
+        "startTime": 71,
+        "duration": 21
+      }
+    },
+    {
+      "id": "node-05",
+      "sequence": 5,
+      "title": "委内瑞拉防空系统瘫痪",
+      "timestamp": "2026-01-03T01:20:00Z",
+      "location": {
+        "name": "加拉加斯",
+        "coords": { "lon": -66.9036, "lat": 10.4880, "height": 10000 }
+      },
+      "description": "电子战压制，防空雷达全部失效",
+      "keyData": [
+        { "icon": "📡", "value": "15", "label": "雷达站" },
+        { "icon": "🎯", "value": "100%", "label": "压制率" }
+      ],
+      "entities": ["caracas-city"],
+      "media": {
+        "video": {
+          "src": "/events/venezuela-raid-2026/media/defense-down.mp4",
+          "duration": 18
+        },
+        "images": [
+          { "src": "/events/venezuela-raid-2026/media/radar-1.jpg", "caption": "雷达站被摧毁", "duration": 8 },
+          { "src": "/events/venezuela-raid-2026/media/radar-2.jpg", "caption": "防空系统瘫痪", "duration": 8 }
+        ]
+      },
+      "timing": {
+        "startTime": 92,
+        "duration": 37
+      }
+    },
+    {
+      "id": "node-06",
+      "sequence": 6,
+      "title": "行动结束，美军撤离",
+      "timestamp": "2026-01-03T02:00:00Z",
+      "location": {
+        "name": "加勒比海",
+        "coords": { "lon": -66.0, "lat": 15.0, "height": 2000000 }
+      },
+      "description": "所有部队安全撤离，行动圆满完成",
+      "keyData": [
+        { "icon": "⏱️", "value": "90", "label": "行动时长(分钟)" },
+        { "icon": "✅", "value": "0", "label": "己方伤亡" }
+      ],
+      "entities": ["base-puerto-rico"],
+      "media": {
+        "images": [
+          { "src": "/events/venezuela-raid-2026/media/withdraw-1.jpg", "caption": "部队撤离", "duration": 8 }
+        ]
+      },
+      "timing": {
+        "startTime": 129,
+        "duration": 11
+      }
+    }
+  ]
+}

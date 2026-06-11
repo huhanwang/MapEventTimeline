@@ -1,0 +1,121 @@
+{
+  "eventId": "venezuela-raid-2026",
+  "cameras": [
+    {
+      "nodeId": "node-01",
+      "target": { "lon": -66.0, "lat": 15.0, "height": 0 },
+      "height": 2000000,
+      "pitch": -45,
+      "heading": 0,
+      "flyDuration": 2
+    },
+    {
+      "nodeId": "node-02",
+      "target": { "lon": -66.0, "lat": 14.0, "height": 0 },
+      "height": 1500000,
+      "pitch": -45,
+      "heading": 0,
+      "flyDuration": 2
+    },
+    {
+      "nodeId": "node-03",
+      "target": { "lon": -66.8792, "lat": 10.4806, "height": 0 },
+      "height": 5000,
+      "pitch": -60,
+      "heading": 0,
+      "flyDuration": 2,
+      "followEntityId": "helicopter-1"
+    },
+    {
+      "nodeId": "node-04",
+      "target": { "lon": -66.8792, "lat": 10.4806, "height": 0 },
+      "height": 8000,
+      "pitch": -50,
+      "heading": 0,
+      "flyDuration": 2
+    },
+    {
+      "nodeId": "node-05",
+      "target": { "lon": -66.9036, "lat": 10.4880, "height": 0 },
+      "height": 10000,
+      "pitch": -45,
+      "heading": 0,
+      "flyDuration": 2
+    },
+    {
+      "nodeId": "node-06",
+      "target": { "lon": -66.0, "lat": 15.0, "height": 0 },
+      "height": 2000000,
+      "pitch": -45,
+      "heading": 0,
+      "flyDuration": 2
+    }
+  ],
+  "animations": [
+    {
+      "entityId": "helicopter-1",
+      "path": [
+        { "time": 0, "lon": -66.56, "lat": 18.43, "height": 100, "heading": 180 },
+        { "time": 30, "lon": -66.7, "lat": 14.0, "height": 500, "heading": 180 },
+        { "time": 60, "lon": -66.8792, "lat": 10.4806, "height": 200, "heading": 180 },
+        { "time": 90, "lon": -66.8792, "lat": 10.4806, "height": 50, "heading": 180 }
+      ],
+      "interpolation": "hermite"
+    }
+  ],
+  "effects": [
+    {
+      "type": "pulse",
+      "nodeId": "node-01",
+      "trigger": "active",
+      "delay": 0,
+      "duration": 24,
+      "target": { "lon": -66.56, "lat": 18.43, "height": 0 },
+      "params": { "color": "#4a9eff", "radius": 50000 }
+    },
+    {
+      "type": "pulse",
+      "nodeId": "node-03",
+      "trigger": "active",
+      "delay": 0,
+      "duration": 22,
+      "target": { "lon": -66.8792, "lat": 10.4806, "height": 0 },
+      "params": { "color": "#ff8200", "radius": 20000 }
+    },
+    {
+      "type": "area",
+      "nodeId": "node-04",
+      "trigger": "enter",
+      "delay": 0,
+      "duration": 18,
+      "params": {
+        "polygon": [
+          { "lon": -67.2, "lat": 10.8 },
+          { "lon": -66.5, "lat": 10.8 },
+          { "lon": -66.5, "lat": 10.2 },
+          { "lon": -67.2, "lat": 10.2 }
+        ],
+        "color": "#ff8200",
+        "opacity": 0.05
+      }
+    },
+    {
+      "type": "explosion",
+      "nodeId": "node-05",
+      "trigger": "active",
+      "delay": 5,
+      "duration": 2,
+      "target": { "lon": -66.9036, "lat": 10.4880, "height": 0 },
+      "params": { "scale": 1.5 }
+    }
+  ],
+  "audio": [
+    {
+      "nodeId": "node-03",
+      "phase": "active",
+      "src": "/events/venezuela-raid-2026/media/helicopter-sound.mp3",
+      "volume": 0.4,
+      "delay": 0
+    }
+  ]
+}

@@ -1,0 +1,5675 @@
+{
+  "meta": {
+    "id": "liu-yalou-linbiao-deploy",
+    "title": "刘亚楼你记一下·林彪部署可视化剧本",
+    "background": "来源：电影《大决战·辽沈战役》（1991）台词原文，时间背景：1948年10月辽沈战役攻锦打援阶段",
+    "goal": "按幕展示塔山、锦州、黑山大虎山、长春、沈阳与总预备队的部署关系，并保留全程常驻布景",
+    "colorScheme": {
+      "us": "#e84040",
+      "enemy": "#4488ff",
+      "neutral": "#888888"
+    },
+    "createdAt": "2026-05-27T14:04:34.627Z",
+    "updatedAt": "2026-05-27T14:04:34.627Z"
+  },
+  "acts": [
+    {
+      "seq": 1,
+      "title": "塔山防线",
+      "narration": "刘亚楼！你记一下，我作如下部署调整：以四纵、十一纵，加两个独立师，强化塔山防线。",
+      "goal": "强化塔山防线，截断东进兵团增援",
+      "duration": 35.98656323430993,
+      "startTime": 0
+    },
+    {
+      "seq": 2,
+      "title": "包打锦州",
+      "narration": "二、三、七、八、九，五个纵队，加六纵十七师，包打锦州。",
+      "goal": "形成对锦州的合围和主攻态势",
+      "duration": 18,
+      "startTime": 35.98656323430993
+    },
+    {
+      "seq": 3,
+      "title": "黑山大虎山阻击",
+      "narration": "十纵加一个师，在黑山、大虎山一线，阻击廖耀湘兵团。",
+      "goal": "在黑山大虎山一线阻击廖耀湘兵团西进",
+      "duration": 18,
+      "startTime": 53.98656323430993
+    },
+    {
+      "seq": 4,
+      "title": "围困长春",
+      "narration": "十二纵加十二个独立师，围困长春。",
+      "goal": "维持长春长期围困态势并封锁机场",
+      "duration": 14,
+      "startTime": 71.98656323430993
+    },
+    {
+      "seq": 5,
+      "title": "封堵沈阳与总预备队",
+      "narration": "五纵、六纵两个师监视沈阳；一纵作总预备队。",
+      "goal": "封堵沈阳方向，并保留机动预备力量",
+      "duration": 14,
+      "startTime": 85.98656323430993
+    },
+    {
+      "seq": 6,
+      "title": "就这么定了",
+      "narration": "（刘亚楼复述）以四纵、十一纵加两个独立师，强化塔山防线；二、三、七、八、九五个纵队加六纵十七师，包打锦州；十纵加一个师，在黑山大虎山一线阻击廖耀湘兵团；十二纵加十二个独立师围困长春；五纵、六纵监视沈阳；一纵作总预备队。（罗荣桓）我补充一点，把炮纵和坦克分队加在锦州方面。（林彪）就这么定了。",
+      "goal": "复述并定稿全局部署",
+      "duration": 16,
+      "startTime": 99.98656323430993
+    }
+  ],
+  "objects": [
+    {
+      "id": "camera-main",
+      "name": "主相机",
+      "space": "camera",
+      "transform": {
+        "lon": 120.03966852920625,
+        "lat": 20.143405963035686,
+        "height": 4785230.237899999
+      },
+      "components": [
+        {
+          "type": "camera",
+          "label": "主相机"
+        }
+      ],
+      "track": [
+        {
+          "id": "camera-track-main",
+          "startTime": 0,
+          "duration": 115.98656323430993,
+          "baseTransform": {
+            "lon": 120.03966852920625,
+            "lat": 20.143405963035686,
+            "height": 4785230.237899999,
+            "rotation": 358.7320603156394
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "cameraState": {
+                "position": {
+                  "lon": 120.03966852920625,
+                  "lat": 20.143405963035686,
+                  "height": 4785230.237899999
+                },
+                "orientation": {
+                  "heading": 358.7320603156394,
+                  "pitch": -66.24600036883504,
+                  "roll": 0.0006281771521526514
+                },
+                "transition": {
+                  "type": "fly",
+                  "duration": 3
+                }
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 0.079,
+              "cameraState": {
+                "position": {
+                  "lon": 120.03966852920625,
+                  "lat": 20.143405963035686,
+                  "height": 4785230.237899999
+                },
+                "orientation": {
+                  "heading": 358.7320603156394,
+                  "pitch": -66.24600036883504,
+                  "roll": 0.0006281771521526514
+                },
+                "transition": {
+                  "type": "fly",
+                  "duration": 3
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 3.952,
+              "cameraState": {
+                "position": {
+                  "lon": 122.47346393747915,
+                  "lat": 41.926147891180605,
+                  "height": 171972.69511808167
+                },
+                "orientation": {
+                  "heading": 5.1072493392470975,
+                  "pitch": -70.03619318357127,
+                  "roll": 0.004852653007721812
+                },
+                "transition": {
+                  "type": "cut",
+                  "duration": 1
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 18,
+              "cameraState": {
+                "position": {
+                  "lon": 120.95664646846998,
+                  "lat": 40.40516466620403,
+                  "height": 43817.85613458742
+                },
+                "orientation": {
+                  "heading": 348.15804831593624,
+                  "pitch": -47.12028995976257,
+                  "roll": 0.0037573037312378333
+                },
+                "transition": {
+                  "type": "fly",
+                  "flyMode": "arc",
+                  "duration": 2
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 36,
+              "cameraState": {
+                "position": {
+                  "lon": 122.07,
+                  "lat": 41.62,
+                  "height": 700000
+                },
+                "orientation": {
+                  "heading": 20,
+                  "pitch": -56,
+                  "roll": 0
+                },
+                "transition": {
+                  "type": "fly",
+                  "flyMode": "dive",
+                  "duration": 2
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 54,
+              "cameraState": {
+                "position": {
+                  "lon": 125.32,
+                  "lat": 43.89,
+                  "height": 650000
+                },
+                "orientation": {
+                  "heading": 0,
+                  "pitch": -58,
+                  "roll": 0
+                },
+                "transition": {
+                  "type": "fly",
+                  "flyMode": "direct",
+                  "duration": 2
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 68,
+              "cameraState": {
+                "position": {
+                  "lon": 120.95,
+                  "lat": 41.05,
+                  "height": 700000
+                },
+                "orientation": {
+                  "heading": 15,
+                  "pitch": -57,
+                  "roll": 0
+                },
+                "transition": {
+                  "type": "fly",
+                  "flyMode": "orbit",
+                  "duration": 2
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 82,
+              "cameraState": {
+                "position": {
+                  "lon": 122,
+                  "lat": 42,
+                  "height": 1200000
+                },
+                "orientation": {
+                  "heading": 0,
+                  "pitch": -60,
+                  "roll": 0
+                },
+                "transition": {
+                  "type": "fly",
+                  "flyMode": "zoom-out-in",
+                  "duration": 2
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 115.98656323430993,
+              "cameraState": {
+                "position": {
+                  "lon": 122,
+                  "lat": 42,
+                  "height": 1200000
+                },
+                "orientation": {
+                  "heading": 0,
+                  "pitch": -60,
+                  "roll": 0
+                },
+                "transition": {
+                  "type": "fly",
+                  "flyMode": "zoom-out-in",
+                  "duration": 2
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "_origin": "human"
+          }
+        }
+      ],
+      "meta": {
+        "semanticType": "camera",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-jinzhou",
+      "name": "锦州",
+      "transform": {
+        "lon": 121.13,
+        "lat": 41.13,
+        "height": 0
+      },
+      "style": {
+        "side": "enemy",
+        "color": "#4a9eff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "锦州",
+          "fontSize": 20,
+          "offset": {
+            "x": 0,
+            "y": -22
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "☆",
+          "fontSize": 30,
+          "color": "#4a9eff",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-jinzhou-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "strategic-city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-shenyang",
+      "name": "沈阳",
+      "transform": {
+        "lon": 123.43,
+        "lat": 41.8,
+        "height": 0
+      },
+      "style": {
+        "side": "enemy",
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "沈阳",
+          "fontSize": 30,
+          "offset": {
+            "x": 0,
+            "y": -22
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "★",
+          "fontSize": 30,
+          "color": "#4a9eff",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-shenyang-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "strategic-city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-changchun",
+      "name": "长春",
+      "transform": {
+        "lon": 125.32,
+        "lat": 43.89,
+        "height": 0
+      },
+      "style": {
+        "side": "enemy",
+        "color": "#b8d0ff",
+        "opacity": 0.85
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "长春",
+          "fontSize": 20,
+          "offset": {
+            "x": 0,
+            "y": -20
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "★",
+          "fontSize": 30,
+          "color": "#4a9eff",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-changchun-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "strategic-city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-harbin",
+      "name": "哈尔滨",
+      "transform": {
+        "lon": 126.53,
+        "lat": 45.8,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "哈尔滨",
+          "fontSize": 20,
+          "offset": {
+            "x": 0,
+            "y": -25
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "☉",
+          "fontSize": 20,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-harbin-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-siping",
+      "name": "四平",
+      "transform": {
+        "lon": 124.35,
+        "lat": 43.17,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "四平",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -18
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-siping-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-jilin",
+      "name": "吉林市",
+      "transform": {
+        "lon": 126.55,
+        "lat": 43.83,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "吉林市",
+          "fontSize": 20,
+          "offset": {
+            "x": 0,
+            "y": -25
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "☉",
+          "fontSize": 20,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-jilin-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-zhangwu",
+      "name": "彰武",
+      "transform": {
+        "lon": 122.53,
+        "lat": 42.42,
+        "height": 0
+      },
+      "style": {
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "彰武",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -18
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "☆",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "effect",
+          "effectType": "pulse",
+          "color": "#e84040",
+          "radius": 10000
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-zhangwu-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-yixian",
+      "name": "义县",
+      "transform": {
+        "lon": 121.24,
+        "lat": 41.53,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "义县",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -24
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "☉",
+          "fontSize": 20,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-yixian-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-huludao",
+      "name": "葫芦岛",
+      "transform": {
+        "lon": 120.9247034787991,
+        "lat": 40.71344652457273,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "葫芦岛",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -18
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "⚑",
+          "fontSize": 30,
+          "color": "#4a9eff",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-hld-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-yingkou",
+      "name": "营口",
+      "transform": {
+        "lon": 122.23,
+        "lat": 40.67,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "营口",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -18
+          }
+        },
+        {
+          "type": "rings",
+          "radii": [
+            1000,
+            2000
+          ]
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-yingkou-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-tieling",
+      "name": "铁岭",
+      "transform": {
+        "lon": 123.83,
+        "lat": 42.28,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "铁岭",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -18
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-tieling-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-xinmin",
+      "name": "新民",
+      "transform": {
+        "lon": 122.83,
+        "lat": 41.99,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "新民",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -18
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "◉",
+          "fontSize": 20,
+          "color": "#4a9eff",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-xinmin-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "city",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-baotaishan",
+      "name": "白台山",
+      "transform": {
+        "lon": 120.78939629853187,
+        "lat": 40.915308519063835,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "白台山",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -18
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "▲",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-baotaishan-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "terrain",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-tashan",
+      "name": "塔山堡",
+      "transform": {
+        "lon": 120.93171602745862,
+        "lat": 40.86978026950556,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "塔山",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -20
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "⚑",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-tashan-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "terrain",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-tashan-line",
+      "name": "塔山防线",
+      "transform": {
+        "lon": 120.94375456176243,
+        "lat": 40.850475007604665,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "塔山防线·",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": 18
+          },
+          "background": false
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-tashan-line-1",
+          "startTime": 0,
+          "duration": 18,
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 0
+              }
+            },
+            {
+              "time": 5,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 1
+              },
+              "transform": {},
+              "style": {}
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "semanticType": "defense-line",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-tashan-line__blockade-1",
+          "name": "塔山防线封锁线",
+          "space": "map",
+          "transform": {
+            "lon": 120.93900687091555,
+            "lat": 40.85478366711969,
+            "height": 0
+          },
+          "style": {
+            "side": "us",
+            "color": "#e84040"
+          },
+          "components": [
+            {
+              "type": "blockade",
+              "points": [
+                {
+                  "lon": 120.9072070591924,
+                  "lat": 40.86721839056121
+                },
+                {
+                  "lon": 120.92482474374057,
+                  "lat": 40.858737888461654
+                },
+                {
+                  "lon": 120.93659349905325,
+                  "lat": 40.85397733915617
+                },
+                {
+                  "lon": 120.9522995319056,
+                  "lat": 40.847705789322774
+                },
+                {
+                  "lon": 120.9741095206859,
+                  "lat": 40.846278928096645
+                }
+              ],
+              "width": 2,
+              "blockadePattern": "half-sleeper",
+              "blockadeSide": "right",
+              "patternLength": 6,
+              "sleeperColor": "#e84040",
+              "sleeperWidth": 4,
+              "sleeperLength": 3,
+              "outlineColor": "#111111",
+              "interpolation": "chaikin"
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-tashan-line-1-blockade-1-0",
+              "startTime": 0,
+              "duration": 18,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 0
+                  }
+                },
+                {
+                  "time": 5,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 1
+                  },
+                  "transform": {},
+                  "style": {}
+                }
+              ],
+              "baseTransform": {
+                "lon": 120.93900687091555,
+                "lat": 40.85478366711969,
+                "height": 0
+              }
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "blockade",
+            "parentObjectId": "obj-tashan-line",
+            "migratedFromComponent": 1
+          },
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "blockade-1780023163962",
+      "name": "封锁线 1",
+      "space": "map",
+      "transform": {
+        "lon": 120.82442028252092,
+        "lat": 40.91749408555193,
+        "height": 0
+      },
+      "style": {
+        "color": "#e74c3c",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "blockade",
+          "points": [
+            {
+              "lon": 120.8996766461642,
+              "lat": 40.86651151284286
+            },
+            {
+              "lon": 120.88008179506896,
+              "lat": 40.86976951611533
+            },
+            {
+              "lon": 120.86643666964925,
+              "lat": 40.869897757197485
+            },
+            {
+              "lon": 120.85573020655812,
+              "lat": 40.873145805360714
+            },
+            {
+              "lon": 120.84160441830359,
+              "lat": 40.87834589545605
+            },
+            {
+              "lon": 120.83578486455303,
+              "lat": 40.883448024074376
+            },
+            {
+              "lon": 120.82608736343228,
+              "lat": 40.887037695341014
+            },
+            {
+              "lon": 120.81072189541698,
+              "lat": 40.880074346916494
+            },
+            {
+              "lon": 120.78356667320996,
+              "lat": 40.87301945067451
+            },
+            {
+              "lon": 120.7689594187453,
+              "lat": 40.8691116857399
+            },
+            {
+              "lon": 120.75658129596948,
+              "lat": 40.86830250159415
+            },
+            {
+              "lon": 120.74891964049877,
+              "lat": 40.86688066665962
+            },
+            {
+              "lon": 120.73756848491543,
+              "lat": 40.85999049837751
+            },
+            {
+              "lon": 120.72964853040604,
+              "lat": 40.85522465185837
+            }
+          ],
+          "width": 3,
+          "blockadePattern": "half-sleeper",
+          "blockadeSide": "left",
+          "patternLength": 6,
+          "sleeperColor": "#e84040",
+          "sleeperWidth": 4,
+          "sleeperLength": 3,
+          "outlineColor": "#e84040",
+          "interpolation": "smooth"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780023163962",
+          "startTime": 0,
+          "duration": 18,
+          "baseTransform": {
+            "lon": 120.82442028252092,
+            "lat": 40.91749408555193,
+            "height": 0
+          },
+          "baseStyle": {
+            "color": "#e74c3c",
+            "opacity": 1
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "transform": {
+                "lon": 120.82442028252092,
+                "lat": 40.91749408555193,
+                "height": 0
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 18,
+              "transform": {
+                "lon": 120.82442028252092,
+                "lat": 40.91749408555193,
+                "height": 0
+              },
+              "easing": "linear",
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "trapezoid-1780761507036",
+      "name": "四纵",
+      "space": "map",
+      "transform": {
+        "lon": 120.94443886088196,
+        "lat": 40.86988804350616,
+        "height": 0
+      },
+      "style": {
+        "color": "#e84040",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "polygon",
+          "points": [
+            {
+              "lon": 120.86629849484304,
+              "lat": 40.89139487968366
+            },
+            {
+              "lon": 121.02257922692088,
+              "lat": 40.84838120732866
+            },
+            {
+              "lon": 120.9792901286797,
+              "lat": 40.84117655596236
+            },
+            {
+              "lon": 120.89333572603688,
+              "lat": 40.864834075757614
+            }
+          ],
+          "shape": "trapezoid",
+          "size": 16000,
+          "depth": 2000,
+          "topRatio": 0.55,
+          "heading": 20,
+          "fillColor": "#e84040",
+          "offsetX": -2000,
+          "offsetY": 2000
+        },
+        {
+          "type": "label",
+          "text": "四纵~4万人",
+          "fontSize": 14,
+          "offset": {
+            "x": 100,
+            "y": 0
+          },
+          "background": false,
+          "outlineWidth": 0
+        },
+        {
+          "type": "model",
+          "assetId": "MnvYIe-veD",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 120,
+          "offsetX": 0,
+          "offsetY": 0,
+          "offsetZ": 0,
+          "color": "#e84040",
+          "colorBlendMode": "highlight",
+          "opacity": 1
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780761507036",
+          "startTime": 0,
+          "duration": 18,
+          "baseTransform": {
+            "lon": 120.94443886088196,
+            "lat": 40.86988804350616,
+            "height": 0
+          },
+          "baseStyle": {
+            "color": "#4488ff",
+            "opacity": 0.3
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "transform": {
+                "lon": 120.95164248196167,
+                "lat": 40.86586393178717,
+                "height": 0
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 18,
+              "transform": {
+                "lon": 120.95164248196167,
+                "lat": 40.86586393178717,
+                "height": 0
+              },
+              "easing": "linear",
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-eleventh-column",
+      "name": "十一纵",
+      "transform": {
+        "lon": 120.77416059025006,
+        "lat": 40.9012731964028,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "十一纵~4万人",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 10
+          },
+          "background": false
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 16000,
+          "depth": 2000,
+          "topRatio": 0.55,
+          "heading": -20,
+          "offsetY": 0
+        },
+        {
+          "type": "model",
+          "assetId": "MnvYIe-veD",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 90,
+          "offsetX": 1000,
+          "offsetY": 1,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-eleventh-column-1",
+          "startTime": 0,
+          "duration": 18
+        }
+      ],
+      "meta": {
+        "semanticType": "army-corps",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-indep-4-6",
+      "name": "独4师",
+      "transform": {
+        "lon": 120.69483479462144,
+        "lat": 40.71035322419003,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "独4师",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -10
+          },
+          "background": false
+        },
+        {
+          "type": "symbol",
+          "symbol": "➤",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "hupVlSsD4F",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 5.1,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-indep-4-6-1",
+          "startTime": 0,
+          "duration": 18
+        }
+      ],
+      "meta": {
+        "semanticType": "detachment",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-1780823859577",
+      "name": "独6师",
+      "transform": {
+        "lon": 120.76892921031515,
+        "lat": 40.672336173438616,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "独6师",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -10
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "➤",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "RsZhmNaExL",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 4.5,
+          "offsetZ": 0,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780823859577",
+          "startTime": 0,
+          "duration": 18,
+          "baseTransform": {
+            "lon": 120.76892921031515,
+            "lat": 40.672336173438616,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "follow": {
+        "position": true,
+        "rotation": true
+      },
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-eastern-attack-arrow",
+      "name": "候镜如",
+      "transform": {
+        "lon": 120.8193153759164,
+        "lat": 40.71419573279752,
+        "height": 0
+      },
+      "style": {
+        "side": "enemy",
+        "color": "#4a9eff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "侯镜如~10万人 东进兵团",
+          "fontSize": 14,
+          "offset": {
+            "x": -10,
+            "y": -30
+          },
+          "background": false,
+          "color": "#ffffff",
+          "outlineWidth": 0
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 15000,
+          "depth": 8000,
+          "topRatio": 0.45,
+          "heading": 210
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 500,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 100,
+          "offsetX": -5000,
+          "offsetY": 2000,
+          "offsetZ": 2,
+          "color": "#4a9eff",
+          "colorBlendMode": "highlight",
+          "colorBlendAmount": 0.7
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-east-attack-1",
+          "startTime": 0,
+          "duration": 18,
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 0
+              }
+            },
+            {
+              "time": 6,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 1
+              },
+              "transform": {},
+              "style": {}
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "semanticType": "enemy-advance",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "tactical-trend-1780811585373",
+          "name": "趋势箭头 1",
+          "space": "map",
+          "transform": {
+            "lon": 120.87819659091205,
+            "lat": 40.79099533663038,
+            "height": 0
+          },
+          "style": {
+            "color": "#e84040",
+            "opacity": 1
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#4a9eff",
+              "points": [
+                {
+                  "lon": 120.87208937222286,
+                  "lat": 40.78273010756402
+                },
+                {
+                  "lon": 120.88489651687874,
+                  "lat": 40.79357021895065
+                },
+                {
+                  "lon": 120.89797746365905,
+                  "lat": 40.8077774916442
+                },
+                {
+                  "lon": 120.90660237806186,
+                  "lat": 40.819731608097065
+                },
+                {
+                  "lon": 120.9166110546674,
+                  "lat": 40.83179975764711
+                },
+                {
+                  "lon": 120.92265444221665,
+                  "lat": 40.839319743275624
+                },
+                {
+                  "lon": 120.92265444221665,
+                  "lat": 40.839319743275624
+                }
+              ],
+              "sizeScale": 1.75,
+              "outlineWidth": 1
+            }
+          ],
+          "track": [
+            {
+              "id": "track-1780811585373",
+              "startTime": 0,
+              "duration": 18,
+              "baseTransform": {
+                "lon": 120.87819659091205,
+                "lat": 40.79099533663038,
+                "height": 0
+              },
+              "baseStyle": {
+                "color": "#e84040",
+                "opacity": 1
+              },
+              "keyframes": [
+                {
+                  "time": 0,
+                  "transform": {
+                    "lon": 120.87819659091205,
+                    "lat": 40.79099533663038,
+                    "height": 0
+                  },
+                  "easing": "linear"
+                },
+                {
+                  "time": 18,
+                  "transform": {
+                    "lon": 120.87819659091205,
+                    "lat": 40.79099533663038,
+                    "height": 0
+                  },
+                  "easing": "linear",
+                  "style": {},
+                  "componentProps": {}
+                }
+              ],
+              "meta": {
+                "actSeq": 1
+              }
+            }
+          ],
+          "meta": {
+            "_origin": "human"
+          },
+          "alignToPath": false
+        }
+      ]
+    },
+    {
+      "id": "obj-chongqing-ship",
+      "name": "辽东湾临时混合舰队",
+      "transform": {
+        "lon": 121.02951458466421,
+        "lat": 40.786891428081304,
+        "height": 0
+      },
+      "style": {
+        "side": "enemy",
+        "color": "#4488ff"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "国民党舰队",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -34
+          },
+          "background": false,
+          "color": "#4a9eff"
+        },
+        {
+          "type": "symbol",
+          "symbol": "⛴",
+          "fontSize": 30,
+          "color": "#4488ff",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-liaodongwan-fleet-1",
+          "startTime": 0,
+          "duration": 98
+        }
+      ],
+      "meta": {
+        "semanticType": "fleet",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-jinzhou-circle",
+      "name": "锦州包围圈",
+      "transform": {
+        "lon": 121.11103194308396,
+        "lat": 41.11903992994947,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040",
+        "opacity": 0.25
+      },
+      "components": [
+        {
+          "type": "blockade",
+          "points": [
+            {
+              "lon": 121.13514049590019,
+              "lat": 41.070776466811125
+            },
+            {
+              "lon": 121.2080001227106,
+              "lat": 41.0845957609791
+            },
+            {
+              "lon": 121.25133289067702,
+              "lat": 41.11836789314379
+            },
+            {
+              "lon": 121.26718086563433,
+              "lat": 41.15092432485744
+            },
+            {
+              "lon": 121.26191184331638,
+              "lat": 41.193228031130275
+            }
+          ],
+          "width": 2,
+          "blockadePattern": "half-sleeper",
+          "blockadeSide": "left",
+          "patternLength": 6,
+          "sleeperColor": "#e84040",
+          "sleeperWidth": 4,
+          "sleeperLength": 3,
+          "outlineColor": "#111111",
+          "interpolation": "smooth"
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-jinzhou-circle-1",
+          "startTime": 18,
+          "duration": 18
+        }
+      ],
+      "meta": {
+        "semanticType": "encirclement",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-second-column",
+      "name": "二纵",
+      "transform": {
+        "lon": 121.04273096406425,
+        "lat": 41.21612280894263,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "二纵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 8000,
+          "depth": 4000,
+          "topRatio": 0.5,
+          "heading": -50,
+          "offsetY": 2000
+        },
+        {
+          "type": "model",
+          "assetId": "wLjYy3A_ec",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 4.1,
+          "offsetZ": 0.8
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-second-column-1",
+          "startTime": 18,
+          "duration": 18,
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 0
+              }
+            },
+            {
+              "time": 5,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 1
+              },
+              "transform": {},
+              "style": {}
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "semanticType": "army-corps",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-second-column__trend-3",
+          "name": "二纵趋势箭头",
+          "space": "map",
+          "transform": {
+            "lon": 121.09087316770417,
+            "lat": 41.195269917233524,
+            "height": 0
+          },
+          "style": {
+            "side": "us",
+            "color": "#e84040"
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#e84040",
+              "points": [
+                {
+                  "lon": 121.06866754969282,
+                  "lat": 41.20743857948514
+                },
+                {
+                  "lon": 121.07961456218037,
+                  "lat": 41.200806947894705
+                },
+                {
+                  "lon": 121.0870465296869,
+                  "lat": 41.19697424891923
+                },
+                {
+                  "lon": 121.09423235686072,
+                  "lat": 41.193761557710324
+                },
+                {
+                  "lon": 121.10475974259134,
+                  "lat": 41.18790317527926
+                },
+                {
+                  "lon": 121.11091826521299,
+                  "lat": 41.18473499411248
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-second-column-1-trend-3-0",
+              "startTime": 18,
+              "duration": 18,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 0
+                  }
+                },
+                {
+                  "time": 5,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 1
+                  },
+                  "transform": {},
+                  "style": {}
+                }
+              ],
+              "baseTransform": {
+                "lon": 121.09087316770417,
+                "lat": 41.195269917233524,
+                "height": 0
+              }
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-second-column",
+            "migratedFromComponent": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-third-column",
+      "name": "三纵",
+      "transform": {
+        "lon": 121.26343102937702,
+        "lat": 41.327601705960554,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "三纵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "background": false
+        },
+        {
+          "type": "model",
+          "assetId": "hupVlSsD4F",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 90,
+          "offsetX": 0,
+          "offsetY": 5.1,
+          "offsetZ": 0
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 8000,
+          "depth": 4000,
+          "topRatio": 0.5,
+          "heading": 0,
+          "offsetY": 2000
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-third-column-1",
+          "startTime": 18,
+          "duration": 18,
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 0
+              }
+            },
+            {
+              "time": 5,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 1
+              },
+              "transform": {},
+              "style": {}
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "semanticType": "army-corps",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-seventh-column",
+      "name": "七纵",
+      "transform": {
+        "lon": 120.95,
+        "lat": 41.05,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "七纵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "background": false
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 8000,
+          "depth": 4000,
+          "topRatio": 0.5,
+          "heading": -9120
+        },
+        {
+          "type": "model",
+          "assetId": "LP9sRkzZEl",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 2000,
+          "offsetY": 0,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-seventh-column-1",
+          "startTime": 18,
+          "duration": 18,
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 0
+              }
+            },
+            {
+              "time": 5,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 1
+              },
+              "transform": {},
+              "style": {}
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "semanticType": "army-corps",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-seventh-column__trend-3",
+          "name": "七纵趋势箭头",
+          "space": "map",
+          "transform": {
+            "lon": 121.04226876058557,
+            "lat": 41.079707783738165,
+            "height": 0
+          },
+          "style": {
+            "side": "us",
+            "color": "#e84040"
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#e84040",
+              "points": [
+                {
+                  "lon": 120.99265643725556,
+                  "lat": 41.069332979365434
+                },
+                {
+                  "lon": 121.01365677941651,
+                  "lat": 41.06912802348272
+                },
+                {
+                  "lon": 121.03266979334829,
+                  "lat": 41.0727536005804
+                },
+                {
+                  "lon": 121.05807168684423,
+                  "lat": 41.08224345043302
+                },
+                {
+                  "lon": 121.07269191629427,
+                  "lat": 41.08957930832709
+                },
+                {
+                  "lon": 121.08386595035456,
+                  "lat": 41.09520934024035
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-seventh-column-1-trend-3-0",
+              "startTime": 18,
+              "duration": 18,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 0
+                  }
+                },
+                {
+                  "time": 5,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 1
+                  },
+                  "transform": {},
+                  "style": {}
+                }
+              ],
+              "baseTransform": {
+                "lon": 121.04226876058557,
+                "lat": 41.079707783738165,
+                "height": 0
+              }
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-seventh-column",
+            "migratedFromComponent": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-eighth-column",
+      "name": "八纵",
+      "transform": {
+        "lon": 121.37731709913238,
+        "lat": 41.15640467763002,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "八纵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "background": false
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 8000,
+          "depth": 4000,
+          "topRatio": 0.55,
+          "heading": 90
+        },
+        {
+          "type": "model",
+          "assetId": "9xehn8Nq9D",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 180,
+          "offsetX": 3000,
+          "offsetY": 0,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-eighth-column-1",
+          "startTime": 18,
+          "duration": 18,
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 0
+              }
+            },
+            {
+              "time": 5,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 1
+              },
+              "transform": {},
+              "style": {}
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "semanticType": "army-corps",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-eighth-column__trend-3",
+          "name": "八纵趋势箭头",
+          "space": "map",
+          "transform": {
+            "lon": 121.29561586993204,
+            "lat": 41.15689768560505,
+            "height": 0
+          },
+          "style": {
+            "side": "us",
+            "color": "#e84040"
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#e84040",
+              "points": [
+                {
+                  "lon": 121.32840328146281,
+                  "lat": 41.15617616782995
+                },
+                {
+                  "lon": 121.3066910927795,
+                  "lat": 41.15566591879309
+                },
+                {
+                  "lon": 121.28071424469876,
+                  "lat": 41.156933762524574
+                },
+                {
+                  "lon": 121.26665486078709,
+                  "lat": 41.15881489327259
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-eighth-column-1-trend-3-0",
+              "startTime": 18,
+              "duration": 18,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 0
+                  }
+                },
+                {
+                  "time": 5,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 1
+                  },
+                  "transform": {},
+                  "style": {}
+                }
+              ],
+              "baseTransform": {
+                "lon": 121.29561586993204,
+                "lat": 41.15689768560505,
+                "height": 0
+              }
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-eighth-column",
+            "migratedFromComponent": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-ninth-column",
+      "name": "九纵",
+      "transform": {
+        "lon": 121.15656378389596,
+        "lat": 40.984380344465734,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "九纵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "background": false
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 8000,
+          "depth": 4000,
+          "topRatio": 0.5,
+          "heading": 170
+        },
+        {
+          "type": "model",
+          "assetId": "8daIEc9y3x",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": -90,
+          "offsetX": 2000,
+          "offsetY": 0,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-ninth-column-1",
+          "startTime": 18,
+          "duration": 18,
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 0
+              }
+            },
+            {
+              "time": 5,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 1
+              },
+              "transform": {},
+              "style": {}
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "semanticType": "army-corps",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-ninth-column__trend-3",
+          "name": "九纵趋势箭头",
+          "space": "map",
+          "transform": {
+            "lon": 121.1442757322315,
+            "lat": 41.041581363794776,
+            "height": 0
+          },
+          "style": {
+            "side": "us",
+            "color": "#e84040"
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#e84040",
+              "points": [
+                {
+                  "lon": 121.1472604506473,
+                  "lat": 41.0203612042709
+                },
+                {
+                  "lon": 121.14609568101834,
+                  "lat": 41.03694730971177
+                },
+                {
+                  "lon": 121.14270174824135,
+                  "lat": 41.047973907362355
+                },
+                {
+                  "lon": 121.14104504901904,
+                  "lat": 41.061043033834096
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-ninth-column-1-trend-3-0",
+              "startTime": 18,
+              "duration": 18,
+              "keyframes": [
+                {
+                  "time": 0,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 0
+                  }
+                },
+                {
+                  "time": 5,
+                  "easing": "linear",
+                  "componentProps": {
+                    "drawProgress": 1
+                  },
+                  "transform": {},
+                  "style": {}
+                }
+              ],
+              "baseTransform": {
+                "lon": 121.1442757322315,
+                "lat": 41.041581363794776,
+                "height": 0
+              }
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-ninth-column",
+            "migratedFromComponent": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-sixteenth-corps-17th",
+      "name": "六纵17师",
+      "transform": {
+        "lon": 121.2330369997002,
+        "lat": 41.22746739854627,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "六纵17师",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -26
+          },
+          "background": false
+        },
+        {
+          "type": "model",
+          "assetId": "RsZhmNaExL",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 90,
+          "offsetX": 0,
+          "offsetY": 4.5,
+          "offsetZ": 0
+        },
+        {
+          "type": "symbol",
+          "symbol": "◉",
+          "fontSize": 12,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-sixteenth-corps-17th-1",
+          "startTime": 18,
+          "duration": 18
+        }
+      ],
+      "meta": {
+        "semanticType": "detachment",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-jinzhou-attack-arrow",
+      "name": "锦州攻势",
+      "transform": {
+        "lon": 121.13,
+        "lat": 41.13,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "tactical",
+          "style": "trend",
+          "color": "#e84040",
+          "points": [
+            {
+              "lon": 121.2550672401602,
+              "lat": 41.519272613929
+            },
+            {
+              "lon": 121.26648628236276,
+              "lat": 41.45616585245623
+            },
+            {
+              "lon": 121.27401963230773,
+              "lat": 41.38675982226812
+            },
+            {
+              "lon": 121.2615230980205,
+              "lat": 41.29819299685605
+            },
+            {
+              "lon": 121.24065566527378,
+              "lat": 41.24472130805121
+            },
+            {
+              "lon": 121.21058191009635,
+              "lat": 41.198882472458685
+            }
+          ],
+          "headWidth": 3000,
+          "headLength": 4000
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-jinzhou-attack-1",
+          "startTime": 18,
+          "duration": 18
+        }
+      ],
+      "meta": {
+        "semanticType": "attack-group",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-artillery-tank",
+      "name": "坦克分队",
+      "transform": {
+        "lon": 121.27360129129696,
+        "lat": 41.4906726607803,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "坦克分队",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "background": false
+        },
+        {
+          "type": "model",
+          "assetId": "MTwl1qJWDP",
+          "scale": 1000,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 90,
+          "offsetX": 0,
+          "offsetY": 1.9,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-artillery-tank-1",
+          "startTime": 82,
+          "duration": 16
+        }
+      ],
+      "meta": {
+        "semanticType": "fire-support",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-black-mountain-defense",
+      "name": "十纵阻击防线",
+      "transform": {
+        "lon": 122.11984774307427,
+        "lat": 41.56451976137889,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "blockade",
+          "points": [
+            {
+              "lon": 122.127419147445,
+              "lat": 41.714566383431425
+            },
+            {
+              "lon": 122.14679992272963,
+              "lat": 41.66378757897197
+            },
+            {
+              "lon": 122.18265917419947,
+              "lat": 41.61860644338233
+            },
+            {
+              "lon": 122.21988221170166,
+              "lat": 41.590549055369806
+            },
+            {
+              "lon": 122.24658587256224,
+              "lat": 41.564991857610806
+            },
+            {
+              "lon": 122.29282097143222,
+              "lat": 41.55234516621943
+            },
+            {
+              "lon": 122.33292694483083,
+              "lat": 41.548268902528335
+            },
+            {
+              "lon": 122.39190941490958,
+              "lat": 41.54414820788215
+            }
+          ],
+          "width": 2,
+          "blockadePattern": "half-sleeper",
+          "blockadeSide": "left",
+          "patternLength": 6,
+          "sleeperColor": "#e84040",
+          "sleeperWidth": 4,
+          "sleeperLength": 3,
+          "outlineColor": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-black-mountain-defense-1",
+          "startTime": 36,
+          "duration": 18,
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 0
+              }
+            },
+            {
+              "time": 5,
+              "easing": "linear",
+              "componentProps": {
+                "drawProgress": 1
+              },
+              "transform": {},
+              "style": {}
+            }
+          ]
+        }
+      ],
+      "meta": {
+        "semanticType": "defense-line",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-liaoyaozhi-corps",
+      "name": "廖耀湘兵团",
+      "transform": {
+        "lon": 122.66707601389062,
+        "lat": 41.88911323880876,
+        "height": 0
+      },
+      "style": {
+        "side": "enemy",
+        "color": "#4488ff",
+        "opacity": 0.65
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "廖耀湘·西进兵团~10万",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "background": false
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 15000,
+          "depth": 8000,
+          "topRatio": 0.55,
+          "heading": 60,
+          "offsetX": 0,
+          "offsetY": 5000
+        },
+        {
+          "type": "model",
+          "assetId": "hupVlSsD4F",
+          "scale": 500,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 180,
+          "offsetX": 0,
+          "offsetY": 5.1,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-liaoyaozhi-corps-1",
+          "startTime": 36,
+          "duration": 18
+        }
+      ],
+      "meta": {
+        "semanticType": "enemy-group",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-liaoyaozhi-corps__trend-3",
+          "name": "廖耀湘兵团趋势箭头 1",
+          "space": "map",
+          "transform": {
+            "lon": 123.03066877525409,
+            "lat": 41.880760012994166,
+            "height": 0
+          },
+          "style": {
+            "side": "enemy",
+            "color": "#4488ff",
+            "opacity": 0.65
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#4a9eff",
+              "points": [
+                {
+                  "lon": 123.23925193782932,
+                  "lat": 41.82251889606862
+                },
+                {
+                  "lon": 123.15592601401953,
+                  "lat": 41.85213321660087
+                },
+                {
+                  "lon": 123.07499203707069,
+                  "lat": 41.871727337705494
+                },
+                {
+                  "lon": 123.00177905436918,
+                  "lat": 41.88816319349471
+                },
+                {
+                  "lon": 122.92131064670369,
+                  "lat": 41.90632839474491
+                },
+                {
+                  "lon": 122.74165156030298,
+                  "lat": 41.924246004159855
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-liaoyaozhi-corps-1-trend-3-0",
+              "startTime": 36,
+              "duration": 18,
+              "baseTransform": {
+                "lon": 123.03066877525409,
+                "lat": 41.880760012994166,
+                "height": 0
+              },
+              "keyframes": []
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-liaoyaozhi-corps",
+            "migratedFromComponent": 3
+          }
+        },
+        {
+          "id": "obj-liaoyaozhi-corps__trend-4",
+          "name": "廖耀湘兵团趋势箭头 2",
+          "space": "map",
+          "transform": {
+            "lon": 122.42466923170969,
+            "lat": 41.76311255658965,
+            "height": 0
+          },
+          "style": {
+            "side": "enemy",
+            "color": "#4488ff",
+            "opacity": 0.65
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#4a9eff",
+              "points": [
+                {
+                  "lon": 122.6042960585603,
+                  "lat": 41.85954535438441
+                },
+                {
+                  "lon": 122.50922675158971,
+                  "lat": 41.81025015072642
+                },
+                {
+                  "lon": 122.42083541001155,
+                  "lat": 41.77251705135919
+                },
+                {
+                  "lon": 122.3397618107716,
+                  "lat": 41.72404891870377
+                },
+                {
+                  "lon": 122.24922612761523,
+                  "lat": 41.64920130777442
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-liaoyaozhi-corps-1-trend-4-0",
+              "startTime": 36,
+              "duration": 18,
+              "baseTransform": {
+                "lon": 122.42466923170969,
+                "lat": 41.76311255658965,
+                "height": 0
+              },
+              "keyframes": []
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-liaoyaozhi-corps",
+            "migratedFromComponent": 4
+          }
+        },
+        {
+          "id": "obj-liaoyaozhi-corps__trend-5",
+          "name": "廖耀湘兵团趋势箭头 3",
+          "space": "map",
+          "transform": {
+            "lon": 122.56529809015143,
+            "lat": 42.05360350803476,
+            "height": 0
+          },
+          "style": {
+            "side": "enemy",
+            "color": "#4488ff",
+            "opacity": 0.65
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#4a9eff",
+              "points": [
+                {
+                  "lon": 122.61640798945817,
+                  "lat": 41.94295000440618
+                },
+                {
+                  "lon": 122.57614760727803,
+                  "lat": 42.002001131104876
+                },
+                {
+                  "lon": 122.54409889159592,
+                  "lat": 42.10192693476924
+                },
+                {
+                  "lon": 122.5245378722736,
+                  "lat": 42.16753596185875
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-liaoyaozhi-corps-1-trend-5-0",
+              "startTime": 36,
+              "duration": 18,
+              "baseTransform": {
+                "lon": 122.56529809015143,
+                "lat": 42.05360350803476,
+                "height": 0
+              },
+              "keyframes": []
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-liaoyaozhi-corps",
+            "migratedFromComponent": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-changchun-circle",
+      "name": "长春包围圈",
+      "transform": {
+        "lon": 125.32,
+        "lat": 43.89,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040",
+        "opacity": 0.25
+      },
+      "components": [],
+      "track": [
+        {
+          "id": "trk-changchun-circle-1",
+          "startTime": 54,
+          "duration": 14
+        }
+      ],
+      "meta": {
+        "semanticType": "encirclement",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "blockade-1780923382122",
+          "name": "封锁线 3",
+          "space": "map",
+          "transform": {
+            "lon": 125.16149222353492,
+            "lat": 43.86019226119917,
+            "height": 0
+          },
+          "style": {
+            "color": "#e74c3c",
+            "opacity": 1
+          },
+          "components": [
+            {
+              "type": "blockade",
+              "points": [
+                {
+                  "lon": 125.16149222353492,
+                  "lat": 43.86019226119917
+                },
+                {
+                  "lon": 125.1878409823216,
+                  "lat": 43.83461775430052
+                },
+                {
+                  "lon": 125.22645683780394,
+                  "lat": 43.81598785611655
+                },
+                {
+                  "lon": 125.28122315845852,
+                  "lat": 43.80522853120249
+                },
+                {
+                  "lon": 125.34796687762893,
+                  "lat": 43.79829335880187
+                },
+                {
+                  "lon": 125.38945622766589,
+                  "lat": 43.803526325874834
+                },
+                {
+                  "lon": 125.42389472330868,
+                  "lat": 43.81886806223791
+                },
+                {
+                  "lon": 125.45061885924409,
+                  "lat": 43.850805798595005
+                },
+                {
+                  "lon": 125.46387352846504,
+                  "lat": 43.8941252534799
+                },
+                {
+                  "lon": 125.47009114802584,
+                  "lat": 43.94739758523649
+                },
+                {
+                  "lon": 125.45379259361009,
+                  "lat": 43.98337722231446
+                },
+                {
+                  "lon": 125.34079292213882,
+                  "lat": 44.04060604407565
+                },
+                {
+                  "lon": 125.30300186350571,
+                  "lat": 44.03435135224041
+                },
+                {
+                  "lon": 125.23000415735834,
+                  "lat": 44.02589225408299
+                },
+                {
+                  "lon": 125.20197046255974,
+                  "lat": 43.987982268388215
+                },
+                {
+                  "lon": 125.17167246148765,
+                  "lat": 43.95730232882005
+                },
+                {
+                  "lon": 125.15535091784884,
+                  "lat": 43.933913574411974
+                },
+                {
+                  "lon": 125.15571998060459,
+                  "lat": 43.91085778419409
+                },
+                {
+                  "lon": 125.15427361307071,
+                  "lat": 43.88544234601029
+                },
+                {
+                  "lon": 125.15925350094118,
+                  "lat": 43.8667208060776
+                },
+                {
+                  "lon": 125.16195660610899,
+                  "lat": 43.859691109271736
+                }
+              ],
+              "width": 2,
+              "blockadePattern": "half-sleeper",
+              "blockadeSide": "left",
+              "patternLength": 6,
+              "sleeperColor": "#e84040",
+              "sleeperWidth": 4,
+              "sleeperLength": 3,
+              "outlineColor": "#111111",
+              "interpolation": "chaikin"
+            }
+          ],
+          "track": [
+            {
+              "id": "track-1780923382122",
+              "startTime": 0,
+              "duration": 35.98656323430993,
+              "baseTransform": {
+                "lon": 125.16149222353492,
+                "lat": 43.86019226119917,
+                "height": 0
+              },
+              "baseStyle": {
+                "color": "#e74c3c",
+                "opacity": 1
+              },
+              "keyframes": [],
+              "meta": {
+                "actSeq": 1
+              }
+            }
+          ],
+          "meta": {
+            "_origin": "human"
+          },
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-twelfth-column",
+      "name": "十二纵",
+      "transform": {
+        "lon": 125.1,
+        "lat": 43.9,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "十二纵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -2
+          },
+          "background": false
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 8000,
+          "depth": 4000,
+          "topRatio": 0.55,
+          "heading": -90
+        },
+        {
+          "type": "model",
+          "assetId": "LP9sRkzZEl",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 4.9,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-twelfth-column-1",
+          "startTime": 54,
+          "duration": 14
+        }
+      ],
+      "meta": {
+        "semanticType": "army-corps",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-fifth-column",
+      "name": "五纵",
+      "transform": {
+        "lon": 122.6205942572303,
+        "lat": 42.31259124127891,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "五纵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -2
+          },
+          "background": false
+        },
+        {
+          "type": "model",
+          "assetId": "9xehn8Nq9D",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 90,
+          "offsetX": 0,
+          "offsetY": 5,
+          "offsetZ": 0
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 8000,
+          "depth": 4000,
+          "topRatio": 0.55,
+          "heading": 0,
+          "offsetY": 2000
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-fifth-column-1",
+          "startTime": 68,
+          "duration": 14
+        }
+      ],
+      "meta": {
+        "semanticType": "monitoring-unit",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-fifth-column__trend-1",
+          "name": "五纵趋势箭头",
+          "space": "map",
+          "transform": {
+            "lon": 122.76154782891574,
+            "lat": 42.110622399152355,
+            "height": 0
+          },
+          "style": {
+            "side": "us",
+            "color": "#e84040"
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#e84040",
+              "points": [
+                {
+                  "lon": 122.64422438269048,
+                  "lat": 42.24686555492157
+                },
+                {
+                  "lon": 122.72829711198528,
+                  "lat": 42.14402906951773
+                },
+                {
+                  "lon": 122.86614126534013,
+                  "lat": 42.059463233546296
+                },
+                {
+                  "lon": 123.12917940284319,
+                  "lat": 41.93814090530426
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-fifth-column-1-trend-1-0",
+              "startTime": 68,
+              "duration": 14,
+              "baseTransform": {
+                "lon": 122.76154782891574,
+                "lat": 42.110622399152355,
+                "height": 0
+              },
+              "keyframes": []
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-fifth-column",
+            "migratedFromComponent": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-sixth-2",
+      "name": "六纵两个师",
+      "transform": {
+        "lon": 122.69844380483173,
+        "lat": 42.383371121681115,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "六纵两个师\n侧翼监视",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": -26
+          },
+          "background": false
+        },
+        {
+          "type": "symbol",
+          "symbol": "◉",
+          "fontSize": 20,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "LP9sRkzZEl",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 30,
+          "offsetX": 0,
+          "offsetY": 4.9,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-sixth-2-1",
+          "startTime": 68,
+          "duration": 14
+        }
+      ],
+      "meta": {
+        "semanticType": "monitoring-unit",
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-sixth-2__trend-1",
+          "name": "六纵两个师趋势箭头",
+          "space": "map",
+          "transform": {
+            "lon": 123.09523227386144,
+            "lat": 42.19123411831036,
+            "height": 0
+          },
+          "style": {
+            "side": "us",
+            "color": "#e84040"
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#e84040",
+              "points": [
+                {
+                  "lon": 122.73922569644215,
+                  "lat": 42.372959289294236
+                },
+                {
+                  "lon": 122.89116355697672,
+                  "lat": 42.30213847672385
+                },
+                {
+                  "lon": 122.97390263240398,
+                  "lat": 42.26079894218657
+                },
+                {
+                  "lon": 123.03445890095304,
+                  "lat": 42.23107853155462
+                },
+                {
+                  "lon": 123.16133285427985,
+                  "lat": 42.16845147184945
+                },
+                {
+                  "lon": 123.24571793529547,
+                  "lat": 42.11843466246037
+                },
+                {
+                  "lon": 123.34431973293573,
+                  "lat": 42.05044555759299
+                },
+                {
+                  "lon": 123.37173688160456,
+                  "lat": 42.025566014820825
+                }
+              ],
+              "sizeScale": 0.45
+            }
+          ],
+          "track": [
+            {
+              "id": "trk-sixth-2-1-trend-1-0",
+              "startTime": 68,
+              "duration": 14,
+              "baseTransform": {
+                "lon": 123.09523227386144,
+                "lat": 42.19123411831036,
+                "height": 0
+              },
+              "keyframes": []
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-sixth-2",
+            "migratedFromComponent": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-shenyang-west-block",
+      "name": "沈阳西侧封锁线",
+      "transform": {
+        "lon": 123.31823188002316,
+        "lat": 42.039822840165264,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "blockade",
+          "points": [
+            {
+              "lon": 123.21796407221211,
+              "lat": 41.94375735304639
+            },
+            {
+              "lon": 123.31630767897587,
+              "lat": 41.98199632286142
+            },
+            {
+              "lon": 123.4828556802852,
+              "lat": 41.974180141355724
+            },
+            {
+              "lon": 123.56332771673202,
+              "lat": 41.888061835662164
+            }
+          ],
+          "width": 2,
+          "blockadePattern": "dash",
+          "blockadeSide": "right",
+          "patternLength": 6,
+          "sleeperColor": "#e84040",
+          "sleeperWidth": 4,
+          "sleeperLength": 3,
+          "outlineColor": "#111111",
+          "interpolation": "smooth"
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-shenyang-west-block-1",
+          "startTime": 68,
+          "duration": 14
+        }
+      ],
+      "meta": {
+        "semanticType": "blockade",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-first-column-reserve",
+      "name": "一纵预备队",
+      "transform": {
+        "lon": 121.05728341823442,
+        "lat": 40.95235749748094,
+        "height": 0
+      },
+      "style": {
+        "side": "us",
+        "color": "#e84040"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "一纵总预备队",
+          "fontSize": 12,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "background": false
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 8000,
+          "depth": 4000,
+          "topRatio": 0.5,
+          "heading": 30
+        }
+      ],
+      "track": [
+        {
+          "id": "trk-first-column-reserve-1",
+          "startTime": 68,
+          "duration": 14
+        }
+      ],
+      "meta": {
+        "semanticType": "reserve",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-final-still",
+      "name": "全局定格",
+      "transform": {
+        "lon": 122,
+        "lat": 42,
+        "height": 0
+      },
+      "style": {
+        "color": "#ffffff"
+      },
+      "components": [
+        {
+          "type": "screen-label",
+          "text": "封闭东北·关门打狗·1948年10月",
+          "fontSize": 22,
+          "color": "#ffffff",
+          "background": true,
+          "backgroundColor": "#000000",
+          "fontWeight": 700,
+          "lineHeight": 1.2,
+          "textAlign": "center",
+          "verticalAlign": "middle",
+          "padding": 12
+        }
+      ],
+      "space": "screen",
+      "screenLayout": {
+        "x": 0.5,
+        "y": 0.12,
+        "width": 0.55,
+        "height": 0.12,
+        "zIndex": 80,
+        "fit": "contain",
+        "rotation": 0
+      },
+      "screenLayouts": {
+        "16:9": {
+          "x": 0.5,
+          "y": 0.12,
+          "width": 0.45,
+          "height": 0.1,
+          "zIndex": 80,
+          "fit": "contain",
+          "rotation": 0
+        },
+        "9:16": {
+          "x": 0.5,
+          "y": 0.1,
+          "width": 0.75,
+          "height": 0.08,
+          "zIndex": 80,
+          "fit": "contain",
+          "rotation": 0
+        }
+      },
+      "track": [
+        {
+          "id": "trk-final-still-1",
+          "startTime": 82,
+          "duration": 16
+        }
+      ],
+      "meta": {
+        "semanticType": "screen-label",
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "media-1780747279357",
+      "name": "林彪",
+      "space": "screen",
+      "screenLayout": {
+        "x": 0.5,
+        "y": 0.3,
+        "width": 0.32,
+        "height": 0.18,
+        "zIndex": 20,
+        "fit": "cover"
+      },
+      "screenLayouts": {
+        "16:9": {
+          "x": 0.5,
+          "y": 0.3,
+          "width": 0.32,
+          "height": 0.18,
+          "zIndex": 20,
+          "fit": "cover"
+        },
+        "9:16": {
+          "x": 0.5,
+          "y": 0.18,
+          "width": 1,
+          "height": 0.36,
+          "zIndex": 20,
+          "fit": "cover",
+          "rotation": 0
+        }
+      },
+      "transform": {
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "media",
+          "mediaType": "video",
+          "assetId": "iicAF3P8J-",
+          "fit": "cover",
+          "muted": true,
+          "volume": 1,
+          "playbackRate": 1,
+          "trimIn": 0,
+          "trimOut": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780747279357",
+          "startTime": 0,
+          "duration": 160.98598503452257,
+          "baseTransform": {
+            "height": 0
+          },
+          "baseScreenLayout": {
+            "x": 0.5,
+            "y": 0.3,
+            "width": 0.32,
+            "height": 0.18,
+            "zIndex": 20,
+            "fit": "cover"
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "easing": "linear"
+            },
+            {
+              "time": 160.98598503452257,
+              "easing": "linear"
+            }
+          ],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human",
+        "semanticType": "video"
+      }
+    },
+    {
+      "id": "geo-transport.rail.京哈线-1780827356607",
+      "name": "京哈线",
+      "transform": {
+        "lon": 121.634346,
+        "lat": 42.634927700000006,
+        "height": 0
+      },
+      "style": {
+        "color": "#0d0d0d",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "railway",
+          "geoDensity": 0.8,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.8,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.8,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.8,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.8,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.8,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.8,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.8,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780827356607",
+          "startTime": 0,
+          "duration": 18,
+          "baseTransform": {
+            "lon": 121.634346,
+            "lat": 42.634927700000006,
+            "height": 0
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "transform": {
+                "lon": 121.634346,
+                "lat": 42.634927700000006,
+                "height": 0
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 18,
+              "transform": {
+                "lon": 121.634346,
+                "lat": 42.634927700000006,
+                "height": 0
+              },
+              "easing": "linear",
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human",
+        "semanticType": "railway",
+        "purpose": "geo",
+        "geo": {
+          "sourceName": "京哈线",
+          "category": "transport",
+          "kind": "rail",
+          "subtype": "conventional",
+          "nodeId": "transport.rail.京哈线",
+          "fullRef": "named/rail/rail_京哈线.geojson",
+          "originalPointCount": 1792,
+          "density": 0.8,
+          "preset": "railway"
+        }
+      },
+      "hidden": true
+    },
+    {
+      "id": "circle-1780834378300",
+      "name": "高桥",
+      "space": "map",
+      "transform": {
+        "lon": 121.01653850775709,
+        "lat": 40.9130996671026,
+        "height": 0
+      },
+      "style": {
+        "color": "#e84040",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "高桥",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -10
+          },
+          "background": true
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "FiCVQzppaE",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 120,
+          "offsetX": -3000,
+          "offsetY": 1000,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780834378301",
+          "startTime": 73.50007500000001,
+          "duration": 8.49992499999999,
+          "baseTransform": {
+            "lon": 121.01653850775709,
+            "lat": 40.9130996671026,
+            "height": 0
+          },
+          "baseStyle": {
+            "color": "#e84040",
+            "opacity": 0.3
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "transform": {
+                "lon": 121.01653850775709,
+                "lat": 40.9130996671026,
+                "height": 0
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 8.49992499999999,
+              "transform": {
+                "lon": 121.01653850775709,
+                "lat": 40.9130996671026,
+                "height": 0
+              },
+              "easing": "linear",
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "actSeq": 5
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "tactical-trend-1780834543850",
+      "name": "趋势箭头 2",
+      "space": "map",
+      "transform": {
+        "lon": 120.96201236154494,
+        "lat": 40.460950898264315,
+        "height": 0
+      },
+      "style": {
+        "color": "#e84040",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "symbol",
+          "symbol": "⛴",
+          "fontSize": 30,
+          "color": "#4488ff",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "label",
+          "text": "海上增兵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -20
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780834543850",
+          "startTime": 0.19918719512196503,
+          "duration": 17.800812804878035,
+          "baseTransform": {
+            "lon": 120.94949762589161,
+            "lat": 40.52490521023685,
+            "height": 0
+          },
+          "baseStyle": {
+            "color": "#e84040",
+            "opacity": 1
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        },
+        {
+          "id": "track-1780834907437",
+          "startTime": 0,
+          "duration": 18,
+          "baseTransform": {
+            "lon": 120.96201236154494,
+            "lat": 40.460950898264315,
+            "height": 0
+          },
+          "baseStyle": {
+            "color": "#e84040",
+            "opacity": 1
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "tactical-trend-1780834543850__trend-0",
+          "name": "趋势箭头 2趋势箭头",
+          "space": "map",
+          "transform": {
+            "lon": 120.93111291433756,
+            "lat": 40.5761345055102,
+            "height": 0
+          },
+          "style": {
+            "color": "#e84040",
+            "opacity": 1
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#4a9eff",
+              "points": [
+                {
+                  "lon": 120.93747295585234,
+                  "lat": 40.42840841647904
+                },
+                {
+                  "lon": 120.9475103801981,
+                  "lat": 40.4930034913739
+                },
+                {
+                  "lon": 120.95026294133734,
+                  "lat": 40.5488423122203
+                },
+                {
+                  "lon": 120.9417983301628,
+                  "lat": 40.59190022742761
+                },
+                {
+                  "lon": 120.92944791873664,
+                  "lat": 40.63240272206849
+                },
+                {
+                  "lon": 120.90564893703787,
+                  "lat": 40.669192184501036
+                },
+                {
+                  "lon": 120.90564893703787,
+                  "lat": 40.669192184501036
+                }
+              ],
+              "sizeScale": 1.1,
+              "tailWidth": 6000,
+              "outlineWidth": 1
+            }
+          ],
+          "track": [
+            {
+              "id": "track-1780834543850-trend-0-0",
+              "startTime": 0.19918719512196503,
+              "duration": 17.800812804878035,
+              "baseTransform": {
+                "lon": 120.94949762589161,
+                "lat": 40.52490521023685,
+                "height": 0
+              },
+              "baseStyle": {
+                "color": "#e84040",
+                "opacity": 1
+              },
+              "keyframes": [],
+              "meta": {
+                "actSeq": 1
+              }
+            },
+            {
+              "id": "track-1780834907437-trend-0-1",
+              "startTime": 0,
+              "duration": 18,
+              "baseTransform": {
+                "lon": 120.96201236154494,
+                "lat": 40.460950898264315,
+                "height": 0
+              },
+              "baseStyle": {
+                "color": "#e84040",
+                "opacity": 1
+              },
+              "keyframes": [],
+              "meta": {
+                "actSeq": 1
+              }
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "tactical-trend-1780834543850",
+            "migratedFromComponent": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "blockade-1780838587266",
+      "name": "封锁线 2",
+      "space": "map",
+      "transform": {
+        "lon": 121.07736138659497,
+        "lat": 41.09833410200171,
+        "height": 0
+      },
+      "style": {
+        "color": "#e74c3c",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "blockade",
+          "points": [
+            {
+              "lon": 121.07736138659497,
+              "lat": 41.09833410200171
+            },
+            {
+              "lon": 121.06809462244036,
+              "lat": 41.10744601054108
+            },
+            {
+              "lon": 121.0707087712938,
+              "lat": 41.119478536569076
+            },
+            {
+              "lon": 121.07020501099232,
+              "lat": 41.13227318205986
+            },
+            {
+              "lon": 121.07498496510549,
+              "lat": 41.148579283012275
+            },
+            {
+              "lon": 121.0849977433721,
+              "lat": 41.164076501519915
+            },
+            {
+              "lon": 121.09357649153971,
+              "lat": 41.18105422710548
+            },
+            {
+              "lon": 121.10326773505663,
+              "lat": 41.196268580990974
+            },
+            {
+              "lon": 121.12242439694667,
+              "lat": 41.21491470184958
+            },
+            {
+              "lon": 121.14586432722776,
+              "lat": 41.23273601882947
+            },
+            {
+              "lon": 121.1655424648157,
+              "lat": 41.244855608927324
+            },
+            {
+              "lon": 121.18457359288244,
+              "lat": 41.245745761675494
+            },
+            {
+              "lon": 121.2035128019453,
+              "lat": 41.2460940153699
+            },
+            {
+              "lon": 121.20830590911325,
+              "lat": 41.24597986392625
+            }
+          ],
+          "width": 2,
+          "blockadePattern": "half-sleeper",
+          "blockadeSide": "right",
+          "patternLength": 6,
+          "sleeperColor": "#e84040",
+          "sleeperWidth": 4,
+          "sleeperLength": 3,
+          "outlineColor": "#e84040",
+          "interpolation": "smooth"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780838587266",
+          "startTime": 0.19918719512196503,
+          "duration": 17.800812804878035,
+          "baseTransform": {
+            "lon": 121.07736138659497,
+            "lat": 41.09833410200171,
+            "height": 0
+          },
+          "baseStyle": {
+            "color": "#e74c3c",
+            "opacity": 1
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "transform": {
+                "lon": 121.07736138659497,
+                "lat": 41.09833410200171,
+                "height": 0
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 17.800812804878035,
+              "transform": {
+                "lon": 121.07736138659497,
+                "lat": 41.09833410200171,
+                "height": 0
+              },
+              "easing": "linear",
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      },
+      "hidden": false
+    },
+    {
+      "id": "polygon-1780839707335",
+      "name": "范汉杰",
+      "space": "map",
+      "transform": {
+        "lon": 121.1664618363454,
+        "lat": 41.109784883223945,
+        "height": 0
+      },
+      "style": {
+        "color": "#4488ff",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "polygon",
+          "points": [
+            {
+              "lon": 121.15492115453372,
+              "lat": 41.21972579792669
+            },
+            {
+              "lon": 121.19938116765988,
+              "lat": 41.210438045774154
+            },
+            {
+              "lon": 121.23936525434438,
+              "lat": 41.18268260653327
+            },
+            {
+              "lon": 121.24169875871718,
+              "lat": 41.15908324196488
+            },
+            {
+              "lon": 121.21044162132559,
+              "lat": 41.10333217179572
+            },
+            {
+              "lon": 121.17721768647941,
+              "lat": 41.09030437228749
+            },
+            {
+              "lon": 121.14327302046452,
+              "lat": 41.083554269524946
+            },
+            {
+              "lon": 121.11889825086291,
+              "lat": 41.0863418443159
+            },
+            {
+              "lon": 121.09021871084867,
+              "lat": 41.10206493915724
+            },
+            {
+              "lon": 121.08210320797825,
+              "lat": 41.113921551823545
+            },
+            {
+              "lon": 121.08563641932656,
+              "lat": 41.13110607929263
+            },
+            {
+              "lon": 121.09326579626313,
+              "lat": 41.15138734327727
+            },
+            {
+              "lon": 121.09957402280635,
+              "lat": 41.16451215044455
+            },
+            {
+              "lon": 121.12218177523755,
+              "lat": 41.19178662822761
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "text": "范汉杰",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "background": false
+        },
+        {
+          "type": "model",
+          "assetId": "FiCVQzppaE",
+          "scale": 500,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 5,
+          "offsetZ": 0
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780839707335",
+          "startTime": 0.19918719512196503,
+          "duration": 17.800812804878035,
+          "baseTransform": {
+            "lon": 121.1664618363454,
+            "lat": 41.109784883223945,
+            "height": 0
+          },
+          "baseStyle": {
+            "color": "#4488ff",
+            "opacity": 0.25
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "geo-transport.rail.大郑铁路-1780842000909",
+      "name": "大郑铁路",
+      "transform": {
+        "lon": 122.74695224999999,
+        "lat": 42.6731033,
+        "height": 0
+      },
+      "style": {
+        "color": "#888888",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "railway",
+          "geoDensity": 0.7,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.7,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        },
+        {
+          "type": "railway",
+          "geoDensity": 0.7,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780842000909",
+          "startTime": 1.9831999999992558,
+          "duration": 16.016800000000742,
+          "baseTransform": {
+            "lon": 122.74695224999999,
+            "lat": 42.6731033,
+            "height": 0
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "transform": {
+                "lon": 122.74695224999999,
+                "lat": 42.6731033,
+                "height": 0
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 16.016800000000742,
+              "transform": {
+                "lon": 122.74695224999999,
+                "lat": 42.6731033,
+                "height": 0
+              },
+              "easing": "linear",
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human",
+        "semanticType": "rail",
+        "purpose": "geo",
+        "geo": {
+          "sourceName": "大郑铁路",
+          "category": "transport",
+          "kind": "rail",
+          "subtype": "conventional",
+          "nodeId": "transport.rail.大郑铁路",
+          "fullRef": "named/rail/rail_大郑铁路.geojson",
+          "originalPointCount": 478,
+          "density": 0.7,
+          "preset": "railway"
+        }
+      },
+      "hidden": true
+    },
+    {
+      "id": "geo-transport.rail.新义线-1780842000914",
+      "name": "新义线",
+      "transform": {
+        "lon": 121.69821525,
+        "lat": 41.81334725,
+        "height": 0
+      },
+      "style": {
+        "color": "#888888",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "railway",
+          "geoDensity": 0.55,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780842000914",
+          "startTime": 1.9831999999992558,
+          "duration": 16.016800000000742,
+          "baseTransform": {
+            "lon": 121.69821525,
+            "lat": 41.81334725,
+            "height": 0
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "transform": {
+                "lon": 121.69821525,
+                "lat": 41.81334725,
+                "height": 0
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 16.016800000000742,
+              "transform": {
+                "lon": 121.69821525,
+                "lat": 41.81334725,
+                "height": 0
+              },
+              "easing": "linear",
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human",
+        "semanticType": "rail",
+        "purpose": "geo",
+        "geo": {
+          "sourceName": "新义线",
+          "category": "transport",
+          "kind": "rail",
+          "subtype": "conventional",
+          "nodeId": "transport.rail.新义线",
+          "fullRef": "named/rail/rail_新义线.geojson",
+          "originalPointCount": 304,
+          "density": 0.55,
+          "preset": "railway"
+        }
+      },
+      "hidden": true
+    },
+    {
+      "id": "geo-transport.rail.高新铁路-1780842000919",
+      "name": "高新铁路",
+      "transform": {
+        "lon": 122.50820015,
+        "lat": 42.039980150000005,
+        "height": 0
+      },
+      "style": {
+        "color": "#888888",
+        "opacity": 1
+      },
+      "components": [
+        {
+          "type": "railway",
+          "geoDensity": 0.22,
+          "geoPreset": "railway",
+          "width": 4,
+          "color": "#111111",
+          "secondaryColor": "#f5f5f5",
+          "outlineColor": "#111111",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "alternating",
+          "patternLength": 18,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#111111",
+          "sleeperWidth": 2.2,
+          "sleeperLength": 18
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780842000919",
+          "startTime": 1.9831999999992558,
+          "duration": 16.016800000000742,
+          "baseTransform": {
+            "lon": 122.50820015,
+            "lat": 42.039980150000005,
+            "height": 0
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "transform": {
+                "lon": 122.50820015,
+                "lat": 42.039980150000005,
+                "height": 0
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 16.016800000000742,
+              "transform": {
+                "lon": 122.50820015,
+                "lat": 42.039980150000005,
+                "height": 0
+              },
+              "easing": "linear",
+              "style": {},
+              "componentProps": {}
+            }
+          ],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human",
+        "semanticType": "rail",
+        "purpose": "geo",
+        "geo": {
+          "sourceName": "高新铁路",
+          "category": "transport",
+          "kind": "rail",
+          "subtype": "conventional",
+          "nodeId": "transport.rail.高新铁路",
+          "fullRef": "named/rail/rail_高新铁路.geojson",
+          "originalPointCount": 43,
+          "density": 0.22,
+          "preset": "railway"
+        }
+      },
+      "hidden": true
+    },
+    {
+      "id": "obj-1780843762395",
+      "name": "黑山",
+      "transform": {
+        "lon": 122.1442824380338,
+        "lat": 41.61339187753038,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "symbol",
+          "symbol": "⌖",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "label",
+          "text": "黑山",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -20
+          },
+          "background": true
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780843762395",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 122.1442824380338,
+            "lat": 41.61339187753038,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "follow": {
+        "position": true,
+        "rotation": true
+      },
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-1780844841902",
+      "name": "大虎山",
+      "transform": {
+        "lon": 122.20863082237595,
+        "lat": 41.570352706072754,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "symbol",
+          "symbol": "⌖",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "label",
+          "text": "大虎山",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -20
+          },
+          "background": true
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780844841902",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 122.20863082237595,
+            "lat": 41.570352706072754,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "follow": {
+        "position": true,
+        "rotation": true
+      },
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "obj-1780845717819",
+      "name": "十纵",
+      "transform": {
+        "lon": 122.13723487395934,
+        "lat": 41.578333409380924,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 400,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 90,
+          "offsetX": 0,
+          "offsetY": 0,
+          "offsetZ": 0
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "trapezoid",
+          "size": 16000,
+          "depth": 2000,
+          "topRatio": 0.55,
+          "heading": -120,
+          "offsetY": 1000
+        },
+        {
+          "type": "label",
+          "text": "十纵",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780845717819",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 122.13723487395934,
+            "lat": 41.578333409380924,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "follow": {
+        "position": true,
+        "rotation": true
+      },
+      "meta": {
+        "_origin": "human"
+      },
+      "style": {
+        "color": "#e84040"
+      }
+    },
+    {
+      "id": "obj-1780846895825",
+      "name": "一纵3师",
+      "transform": {
+        "lon": 122.27262871403136,
+        "lat": 41.4644991517541,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "一纵3师",
+          "fontSize": 14,
+          "offset": {
+            "x": 0,
+            "y": -5
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "➤",
+          "fontSize": 20,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "8daIEc9y3x",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": -90,
+          "offsetX": 0,
+          "offsetY": 4.8,
+          "offsetZ": 0,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780846895825",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 122.27262871403136,
+            "lat": 41.4644991517541,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "follow": {
+        "position": true,
+        "rotation": true
+      },
+      "meta": {
+        "_origin": "human"
+      },
+      "children": [
+        {
+          "id": "obj-1780846895825__trend-2",
+          "name": "一纵3师趋势箭头",
+          "space": "map",
+          "transform": {
+            "lon": 122.28047235595643,
+            "lat": 41.51364313163297,
+            "height": 0
+          },
+          "components": [
+            {
+              "type": "tactical",
+              "style": "trend",
+              "color": "#e84040",
+              "points": [
+                {
+                  "lon": 122.27574764423818,
+                  "lat": 41.474534869018235
+                },
+                {
+                  "lon": 122.28140004347418,
+                  "lat": 41.508381242406244
+                },
+                {
+                  "lon": 122.28426938015699,
+                  "lat": 41.55801328347443
+                }
+              ]
+            }
+          ],
+          "track": [
+            {
+              "id": "track-1780846895825-trend-2-0",
+              "startTime": 0,
+              "duration": 35.98656323430993,
+              "baseTransform": {
+                "lon": 122.27262871403136,
+                "lat": 41.4644991517541,
+                "height": 0
+              },
+              "keyframes": [],
+              "meta": {
+                "actSeq": 1
+              }
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "meta": {
+            "_origin": "human",
+            "semanticType": "trend",
+            "parentObjectId": "obj-1780846895825",
+            "migratedFromComponent": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-1780921063157",
+      "name": "卫立煌",
+      "transform": {
+        "lon": 123.38500837021027,
+        "lat": 41.78891388896725,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "卫立煌~30万人",
+          "fontSize": 20,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "polygon",
+          "points": [],
+          "shape": "rectangle",
+          "size": 20000,
+          "depth": 20000,
+          "heading": 0,
+          "fillColor": "#4a9eff"
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 600,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": -2000,
+          "offsetY": 0,
+          "offsetZ": 0,
+          "color": "#4a9eff"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780921063157",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 123.38500837021027,
+            "lat": 41.78891388896725,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "follow": {
+        "position": true,
+        "rotation": true
+      },
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "label-1780923799002",
+      "name": "独6师",
+      "space": "map",
+      "transform": {
+        "lon": 125.51874111266666,
+        "lat": 43.8536681353689,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "独6师",
+          "fontSize": 16,
+          "offset": {
+            "x": 0,
+            "y": -20
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 3.4,
+          "offsetZ": -2.1,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780923799002",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 125.51874111266666,
+            "lat": 43.8536681353689,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "label-1780924026624",
+      "name": "独8师",
+      "space": "map",
+      "transform": {
+        "lon": 125.56640952148423,
+        "lat": 43.92625485947878,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "独8师",
+          "fontSize": 16,
+          "offset": {
+            "x": 0,
+            "y": -20
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 3.4,
+          "offsetZ": -2.1,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780924026624",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 125.56640952148423,
+            "lat": 43.92625485947878,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "label-1780924046023",
+      "name": "独9师",
+      "space": "map",
+      "transform": {
+        "lon": 125.55024008955547,
+        "lat": 43.994433669551825,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "独9师",
+          "fontSize": 16,
+          "offset": {
+            "x": 0,
+            "y": -20
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": -40,
+          "offsetX": 0,
+          "offsetY": 3.4,
+          "offsetZ": -2.1,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780924046023",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 125.55024008955547,
+            "lat": 43.994433669551825,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "label-1780924096915",
+      "name": "独7师",
+      "space": "map",
+      "transform": {
+        "lon": 125.16414882815262,
+        "lat": 43.810513310836505,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "独7师",
+          "fontSize": 16,
+          "offset": {
+            "x": 0,
+            "y": -20
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 3.4,
+          "offsetZ": -2.1,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780924096915",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 125.16414882815262,
+            "lat": 43.810513310836505,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "label-1780924108926",
+      "name": "独10师",
+      "space": "map",
+      "transform": {
+        "lon": 125.16914672081151,
+        "lat": 44.04554902942828,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "独10师",
+          "fontSize": 16,
+          "offset": {
+            "x": 0,
+            "y": -20
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 3.4,
+          "offsetZ": -2.1,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780924108926",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 125.16914672081151,
+            "lat": 44.04554902942828,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "label-1780924144292",
+      "name": "独11师",
+      "space": "map",
+      "transform": {
+        "lon": 125.30383100772585,
+        "lat": 43.76208700573293,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "独11师",
+          "fontSize": 16,
+          "offset": {
+            "x": 0,
+            "y": -20
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 3.4,
+          "offsetZ": -2.1,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780924144293",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 125.30383100772585,
+            "lat": 43.76208700573293,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    },
+    {
+      "id": "label-1780924156047",
+      "name": "骑兵师",
+      "space": "map",
+      "transform": {
+        "lon": 125.34963772670713,
+        "lat": 44.08213049287407,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "骑兵师",
+          "fontSize": 16,
+          "offset": {
+            "x": 0,
+            "y": -20
+          }
+        },
+        {
+          "type": "symbol",
+          "symbol": "●",
+          "fontSize": 30,
+          "color": "#e84040",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "model",
+          "assetId": "cSBnnAJltF",
+          "scale": 300,
+          "rotationX": 0,
+          "rotationY": 0,
+          "rotationZ": 0,
+          "offsetX": 0,
+          "offsetY": 3.4,
+          "offsetZ": -2.1,
+          "color": "#e84040"
+        }
+      ],
+      "track": [
+        {
+          "id": "track-1780924156047",
+          "startTime": 0,
+          "duration": 35.98656323430993,
+          "baseTransform": {
+            "lon": 125.34963772670713,
+            "lat": 44.08213049287407,
+            "height": 0
+          },
+          "keyframes": [],
+          "meta": {
+            "actSeq": 1
+          }
+        }
+      ],
+      "meta": {
+        "_origin": "human"
+      }
+    }
+  ]
+}

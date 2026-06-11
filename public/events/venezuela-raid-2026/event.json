@@ -1,0 +1,112 @@
+{
+  "eventId": "venezuela-raid-2026",
+  "title": "美军突袭委内瑞拉行动复盘",
+  "category": "military",
+  "description": "2026年1月3日美军对委内瑞拉发动突袭行动",
+  "spine": [
+    {
+      "id": "spine-01",
+      "sequence": 1,
+      "title": "美军战略部署完成",
+      "timestamp": "2026-01-03T00:30:00Z",
+      "location": { "name": "加勒比海", "lon": -66.0, "lat": 15.0 },
+      "description": "福特号航母战斗群抵达委内瑞拉海域，150架战机待命",
+      "media": {
+        "images": [
+          { "src": "/events/venezuela-raid-2026/media/satellite-1.jpg", "caption": "卫星侦察图" },
+          { "src": "/events/venezuela-raid-2026/media/satellite-2.jpg", "caption": "福特号航母战斗群" }
+        ]
+      }
+    },
+    {
+      "id": "spine-02",
+      "sequence": 2,
+      "title": "150架战机从20个基地同时起飞",
+      "timestamp": "2026-01-03T01:00:00Z",
+      "location": { "name": "加勒比海", "lon": -66.0, "lat": 14.0 },
+      "description": "多批次战机编队起飞，形成空中优势",
+      "media": {
+        "images": [
+          { "src": "/events/venezuela-raid-2026/media/takeoff-1.jpg", "caption": "战机起飞" }
+        ]
+      }
+    },
+    {
+      "id": "spine-03",
+      "sequence": 3,
+      "title": "三角洲部队突入马杜罗官邸",
+      "timestamp": "2026-01-03T01:01:00Z",
+      "location": { "name": "加拉加斯", "lon": -66.8792, "lat": 10.4806 },
+      "description": "特种部队直升机突袭，快速控制目标区域",
+      "media": {
+        "video": { "src": "/events/venezuela-raid-2026/media/raid-footage.mp4", "duration": 22, "caption": "突袭现场画面" }
+      }
+    },
+    {
+      "id": "spine-04",
+      "sequence": 4,
+      "title": "马杜罗被控制，转移至福特号",
+      "timestamp": "2026-01-03T01:15:00Z",
+      "location": { "name": "加拉加斯", "lon": -66.8792, "lat": 10.4806 },
+      "description": "特种部队完成控制，马杜罗夫妇经加勒比海转移至美本土"
+    },
+    {
+      "id": "spine-05",
+      "sequence": 5,
+      "title": "委内瑞拉防空系统瘫痪",
+      "timestamp": "2026-01-03T01:20:00Z",
+      "location": { "name": "加拉加斯", "lon": -66.9036, "lat": 10.4880 },
+      "description": "电子战压制，防空雷达全部失效",
+      "media": {
+        "video": { "src": "/events/venezuela-raid-2026/media/defense-down.mp4", "duration": 18 }
+      }
+    },
+    {
+      "id": "spine-06",
+      "sequence": 6,
+      "title": "行动结束，美军撤离",
+      "timestamp": "2026-01-03T02:00:00Z",
+      "location": { "name": "加勒比海", "lon": -66.0, "lat": 15.0 },
+      "description": "所有部队安全撤离，行动圆满完成"
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj-base-pr",
+      "name": "波多黎各基地",
+      "type": "icon",
+      "props": { "lon": -66.56, "lat": 18.43, "icon": "airbase", "side": "us", "label": "波多黎各基地" }
+    },
+    {
+      "id": "obj-maduro",
+      "name": "马杜罗官邸",
+      "type": "poi",
+      "props": { "lon": -66.8792, "lat": 10.4806, "color": "#ff4444", "label": "马杜罗官邸" }
+    },
+    {
+      "id": "obj-caracas",
+      "name": "加拉加斯",
+      "type": "poi",
+      "props": { "lon": -66.9036, "lat": 10.4880, "color": "#ffffff", "label": "加拉加斯" }
+    },
+    {
+      "id": "obj-helicopter",
+      "name": "MH-60直升机",
+      "type": "model",
+      "props": { "lon": -66.56, "lat": 18.43, "height": 100, "modelUrl": "mh60.glb", "side": "us" }
+    }
+  ],
+  "paths": [
+    {
+      "id": "path-helicopter-raid",
+      "name": "直升机突袭路径",
+      "interpolation": "hermite",
+      "keyframes": [
+        { "time": 0.0, "lon": -66.56, "lat": 18.43, "height": 500, "heading": 180 },
+        { "time": 0.4, "lon": -66.70, "lat": 14.00, "height": 800, "heading": 180 },
+        { "time": 0.8, "lon": -66.87, "lat": 10.50, "height": 300, "heading": 180 },
+        { "time": 1.0, "lon": -66.88, "lat": 10.48, "height": 50,  "heading": 180 }
+      ]
+    }
+  ]
+}

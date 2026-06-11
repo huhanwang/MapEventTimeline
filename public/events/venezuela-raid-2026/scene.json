@@ -1,0 +1,122 @@
+{
+  "eventId": "venezuela-raid-2026",
+  "totalDuration": 140,
+  "spineTrack": [
+    { "spineId": "spine-01", "startTime": 0,   "duration": 25 },
+    { "spineId": "spine-02", "startTime": 25,  "duration": 20 },
+    { "spineId": "spine-03", "startTime": 45,  "duration": 25 },
+    { "spineId": "spine-04", "startTime": 70,  "duration": 20 },
+    { "spineId": "spine-05", "startTime": 90,  "duration": 35 },
+    { "spineId": "spine-06", "startTime": 125, "duration": 15 }
+  ],
+  "cameraTrack": [
+    {
+      "id": "cam-01",
+      "startTime": 0,
+      "duration": 25,
+      "position": { "lon": -66.0, "lat": 15.0, "height": 2000000 },
+      "orientation": { "heading": 0, "pitch": -45, "roll": 0 },
+      "transition": { "type": "fly", "duration": 2 }
+    },
+    {
+      "id": "cam-02",
+      "startTime": 25,
+      "duration": 20,
+      "position": { "lon": -66.0, "lat": 14.0, "height": 1500000 },
+      "orientation": { "heading": 0, "pitch": -45, "roll": 0 },
+      "transition": { "type": "fly", "duration": 2 }
+    },
+    {
+      "id": "cam-03",
+      "startTime": 45,
+      "duration": 25,
+      "position": { "lon": -66.8792, "lat": 10.4806, "height": 5000 },
+      "orientation": { "heading": 0, "pitch": -60, "roll": 0 },
+      "transition": { "type": "ease-in", "duration": 3 }
+    },
+    {
+      "id": "cam-04",
+      "startTime": 70,
+      "duration": 20,
+      "position": { "lon": -66.8792, "lat": 10.4806, "height": 8000 },
+      "orientation": { "heading": 0, "pitch": -50, "roll": 0 },
+      "transition": { "type": "fly", "duration": 2 }
+    },
+    {
+      "id": "cam-05",
+      "startTime": 90,
+      "duration": 35,
+      "position": { "lon": -66.9036, "lat": 10.4880, "height": 10000 },
+      "orientation": { "heading": 0, "pitch": -45, "roll": 0 },
+      "transition": { "type": "fly", "duration": 2 }
+    },
+    {
+      "id": "cam-06",
+      "startTime": 125,
+      "duration": 15,
+      "position": { "lon": -66.0, "lat": 15.0, "height": 2000000 },
+      "orientation": { "heading": 0, "pitch": -45, "roll": 0 }
+    }
+  ],
+  "objectTracks": [
+    {
+      "objectId": "obj-base-pr",
+      "nodes": [
+        {
+          "id": "onode-base-01",
+          "startTime": 0,
+          "duration": 140,
+          "effects": [
+            {
+              "id": "eff-pulse-base",
+              "type": "pulse",
+              "startTime": 0,
+              "duration": 25,
+              "params": { "color": "#4a9eff", "radius": 50000 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "obj-maduro",
+      "nodes": [
+        {
+          "id": "onode-maduro-01",
+          "startTime": 45,
+          "duration": 45,
+          "effects": [
+            {
+              "id": "eff-pulse-maduro",
+              "type": "pulse",
+              "startTime": 0,
+              "duration": 25,
+              "params": { "color": "#ff8200", "radius": 20000 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "obj-caracas",
+      "nodes": [
+        {
+          "id": "onode-caracas-01",
+          "startTime": 70,
+          "duration": 55
+        }
+      ]
+    },
+    {
+      "objectId": "obj-helicopter",
+      "nodes": [
+        {
+          "id": "onode-heli-01",
+          "startTime": 25,
+          "duration": 45,
+          "pathId": "path-helicopter-raid"
+        }
+      ]
+    }
+  ]
+}

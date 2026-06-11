@@ -1,0 +1,68 @@
+{
+  "name": "兵团",
+  "prefabType": "dynamic",
+  "group": "军事",
+  "requiredAssets": [],
+  "snapshot": {
+    "name": "廖耀湘兵团",
+    "transform": {
+      "lon": 0,
+      "lat": 0
+    },
+    "style": {
+      "side": "enemy",
+      "color": "#1171df"
+    },
+    "components": [
+      {
+        "type": "circle",
+        "radius": 9000
+      },
+      {
+        "type": "label",
+        "text": "廖兵团",
+        "fontSize": 13
+      }
+    ],
+    "children": [
+      {
+        "name": "新建对象 1",
+        "transform": {
+          "lon": 0.6901051976300607,
+          "lat": 0.01270719396833897,
+          "height": 0
+        },
+        "style": {
+          "color": "#e84040"
+        },
+        "components": [
+          {
+            "type": "rings",
+            "radii": [
+              3000,
+              6000,
+              9000
+            ]
+          }
+        ],
+        "follow": {
+          "position": true,
+          "rotation": true
+        },
+        "alignToPath": false,
+        "meta": {
+          "_origin": "human"
+        }
+      }
+    ],
+    "alignToPath": false,
+    "meta": {
+      "semanticType": "armored-division",
+      "purpose": "廖耀湘兵团主力，被围歼的核心目标",
+      "_origin": "human"
+    }
+  },
+  "id": "MukiJl9qzL",
+  "createdAt": "2026-04-25T02:04:08.397Z",
+  "updatedAt": "2026-04-25T02:04:08.397Z"
+}

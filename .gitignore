@@ -1,0 +1,42 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+node_modules
+dist
+dist-server
+dist-ssr
+*.local
+
+# Local runtime data and generated media
+server/data/uploads/
+server/data/exports/
+server/data/recording-remux-tmp/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.claude/
+.codex
+.mcp.json
+pro.txt
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Large raw geo datasets; generated/runtime GeoJSON stays tracked.
+public/data/geo/全国水系数据【shp】/
+public/data/geo/【915186359751】2025年全国道路铁路数据/

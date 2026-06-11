@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"南一环","ref":"G342","kind":"road"},"geometry":{"type":"LineString","coordinates":[[118.5755988,35.7540325],[118.6052465,35.7498838],[118.6242253,35.7469284],[118.6396316,35.7455171],[118.6463327,35.7447977],[118.6570585,35.7422575]]}}]}

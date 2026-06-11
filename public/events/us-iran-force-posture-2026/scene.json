@@ -1,0 +1,278 @@
+{
+  "eventId": "us-iran-force-posture-2026",
+  "totalDuration": 186,
+  "spineTrack": [
+    { "spineId": "spine-01", "startTime": 0, "duration": 24 },
+    { "spineId": "spine-02", "startTime": 24, "duration": 26 },
+    { "spineId": "spine-03", "startTime": 50, "duration": 26 },
+    { "spineId": "spine-04", "startTime": 76, "duration": 26 },
+    { "spineId": "spine-05", "startTime": 102, "duration": 28 },
+    { "spineId": "spine-06", "startTime": 130, "duration": 28 },
+    { "spineId": "spine-07", "startTime": 158, "duration": 28 }
+  ],
+  "cameraTrack": [
+    {
+      "id": "cam-01",
+      "startTime": 0,
+      "duration": 24,
+      "position": { "lon": 63.0, "lat": 21.0, "height": 3600000 },
+      "orientation": { "heading": 345, "pitch": -58, "roll": 0 },
+      "transition": { "type": "fly", "duration": 2.4 }
+    },
+    {
+      "id": "cam-02",
+      "startTime": 24,
+      "duration": 26,
+      "position": { "lon": -128.0, "lat": 28.0, "height": 5200000 },
+      "orientation": { "heading": 300, "pitch": -62, "roll": 0 },
+      "transition": { "type": "fly", "duration": 3 }
+    },
+    {
+      "id": "cam-03",
+      "startTime": 50,
+      "duration": 26,
+      "position": { "lon": 40.0, "lat": 31.0, "height": 4200000 },
+      "orientation": { "heading": 70, "pitch": -60, "roll": 0 },
+      "transition": { "type": "fly", "duration": 2.6 }
+    },
+    {
+      "id": "cam-04",
+      "startTime": 76,
+      "duration": 26,
+      "position": { "lon": 58.6, "lat": 24.0, "height": 1200000 },
+      "orientation": { "heading": 20, "pitch": -50, "roll": 0 },
+      "transition": { "type": "ease-in", "duration": 2.4 }
+    },
+    {
+      "id": "cam-05",
+      "startTime": 102,
+      "duration": 28,
+      "position": { "lon": 36.0, "lat": 30.0, "height": 2200000 },
+      "orientation": { "heading": 110, "pitch": -55, "roll": 0 },
+      "transition": { "type": "fly", "duration": 2.6 }
+    },
+    {
+      "id": "cam-06",
+      "startTime": 130,
+      "duration": 28,
+      "position": { "lon": 56.2, "lat": 26.2, "height": 780000 },
+      "orientation": { "heading": 325, "pitch": -54, "roll": 0 },
+      "transition": { "type": "ease-in", "duration": 2.2 }
+    },
+    {
+      "id": "cam-07",
+      "startTime": 158,
+      "duration": 28,
+      "position": { "lon": 52.4, "lat": 27.7, "height": 520000 },
+      "orientation": { "heading": 8, "pitch": -56, "roll": 0 }
+    }
+  ],
+  "objectTracks": [
+    {
+      "objectId": "obj-boxer-meu",
+      "nodes": [
+        {
+          "id": "onode-boxer-01",
+          "startTime": 24,
+          "duration": 106,
+          "pathId": "path-boxer",
+          "effects": [
+            {
+              "id": "eff-boxer-pulse",
+              "type": "pulse",
+              "startTime": 0,
+              "duration": 20,
+              "params": { "color": "#4a9eff", "radius": 90000 }
+            }
+          ]
+        },
+        {
+          "id": "onode-boxer-02",
+          "startTime": 130,
+          "duration": 56,
+          "effects": [
+            {
+              "id": "eff-boxer-radar",
+              "type": "radar",
+              "startTime": 0,
+              "duration": 56,
+              "params": { "color": "#7bb8ff", "radius": 160000 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "obj-tripoli-meu",
+      "nodes": [
+        {
+          "id": "onode-tripoli-01",
+          "startTime": 76,
+          "duration": 54,
+          "pathId": "path-tripoli",
+          "effects": [
+            {
+              "id": "eff-tripoli-pulse",
+              "type": "pulse",
+              "startTime": 0,
+              "duration": 24,
+              "params": { "color": "#73c2fb", "radius": 70000 }
+            }
+          ]
+        },
+        {
+          "id": "onode-tripoli-02",
+          "startTime": 130,
+          "duration": 56,
+          "effects": [
+            {
+              "id": "eff-tripoli-radar",
+              "type": "radar",
+              "startTime": 2,
+              "duration": 54,
+              "params": { "color": "#9fd4ff", "radius": 140000 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "obj-csg-bush",
+      "nodes": [
+        {
+          "id": "onode-bush-01",
+          "startTime": 102,
+          "duration": 56,
+          "pathId": "path-bush",
+          "effects": [
+            {
+              "id": "eff-bush-pulse",
+              "type": "pulse",
+              "startTime": 0,
+              "duration": 28,
+              "params": { "color": "#9ecbff", "radius": 110000 }
+            }
+          ]
+        },
+        {
+          "id": "onode-bush-02",
+          "startTime": 158,
+          "duration": 28,
+          "effects": [
+            {
+              "id": "eff-bush-radar",
+              "type": "radar",
+              "startTime": 0,
+              "duration": 28,
+              "params": { "color": "#c4e2ff", "radius": 190000 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "obj-82nd",
+      "nodes": [
+        {
+          "id": "onode-82nd-01",
+          "startTime": 50,
+          "duration": 52,
+          "pathId": "path-82nd",
+          "effects": [
+            {
+              "id": "eff-82nd-pulse",
+              "type": "pulse",
+              "startTime": 0,
+              "duration": 22,
+              "params": { "color": "#a7d8ff", "radius": 80000 }
+            }
+          ]
+        },
+        {
+          "id": "onode-82nd-02",
+          "startTime": 102,
+          "duration": 84,
+          "effects": [
+            {
+              "id": "eff-82nd-label",
+              "type": "label",
+              "startTime": 2,
+              "duration": 80,
+              "params": { "text": "82nd staging", "color": "#e6f3ff", "fontSize": 14 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "obj-hormuz",
+      "nodes": [
+        {
+          "id": "onode-hormuz-01",
+          "startTime": 130,
+          "duration": 56,
+          "effects": [
+            {
+              "id": "eff-hormuz-pulse",
+              "type": "pulse",
+              "startTime": 0,
+              "duration": 56,
+              "params": { "color": "#ffb347", "radius": 120000 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "obj-kharg",
+      "nodes": [
+        {
+          "id": "onode-kharg-01",
+          "startTime": 158,
+          "duration": 28,
+          "effects": [
+            {
+              "id": "eff-kharg-pulse",
+              "type": "pulse",
+              "startTime": 0,
+              "duration": 28,
+              "params": { "color": "#ff5b5b", "radius": 100000 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "objectId": "obj-lane-hormuz",
+      "nodes": [
+        {
+          "id": "onode-lane-hormuz-01",
+          "startTime": 130,
+          "duration": 56
+        }
+      ]
+    },
+    {
+      "objectId": "obj-lane-amphib",
+      "nodes": [
+        {
+          "id": "onode-lane-amphib-01",
+          "startTime": 158,
+          "duration": 28
+        }
+      ]
+    },
+    {
+      "objectId": "obj-lane-airborne",
+      "nodes": [
+        {
+          "id": "onode-lane-airborne-01",
+          "startTime": 158,
+          "duration": 28
+        }
+      ]
+    }
+  ],
+  "audioTracks": [],
+  "imageTracks": []
+}
