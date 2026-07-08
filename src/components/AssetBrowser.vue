@@ -4,19 +4,14 @@
 
       <!-- 头部 -->
       <div class="ab-header">
-        <div class="ab-header-left">
-          <span>{{ headerTitle }}</span>
-          <div class="ab-type-tabs" v-if="mode === 'manage'">
-            <button :class="{ active: activeType === 'icon' }" @click="activeType = 'icon'">图标</button>
-            <button :class="{ active: activeType === 'model' }" @click="activeType = 'model'">模型</button>
-            <button :class="{ active: activeType === 'image' }" @click="activeType = 'image'">图片</button>
-            <button :class="{ active: activeType === 'video' }" @click="activeType = 'video'">视频</button>
-            <button :class="{ active: activeType === 'audio' }" @click="activeType = 'audio'">音频</button>
-            <button :class="{ active: activeType === 'prefab' }" @click="activeType = 'prefab'">预制体</button>
-          </div>
-        </div>
+        <span class="ab-title">{{ headerTitle }}</span>
         <div class="ab-header-right">
-          <button v-if="currentType !== 'prefab'" class="ab-btn-upload" @click="openUpload(currentType as AssetType)">
+          <!-- pick 模式：类型标签（固定不可切换） -->
+          <div v-if="mode === 'pick'" class="ab-pick-type-badge">
+            {{ typeLabel(currentType) }}
+          </div>
+          <button v-if="mode === 'manage' && currentType !== 'prefab'"
+            class="ab-btn-upload" @click="openUpload(currentType as AssetType)">
             ＋ 上传
           </button>
           <button class="ab-close" @click="$emit('close')">×</button>
@@ -24,6 +19,16 @@
       </div>
 
       <div class="ab-body">
+        <!-- manage 模式：左侧类型导航 -->
+        <div v-if="mode === 'manage'" class="ab-type-nav">
+          <button v-for="t in typeNavItems" :key="t.key"
+            class="ab-type-btn" :class="{ active: activeType === t.key }"
+            @click="activeType = t.key">
+            <span class="ab-type-icon">{{ t.icon }}</span>
+            <span class="ab-type-label">{{ t.label }}</span>
+          </button>
+        </div>
+
         <!-- 左侧：分组列表 -->
         <div class="ab-sidebar">
           <div class="ab-group-item" :class="{ active: selectedGroup === null }"
@@ -31,13 +36,15 @@
             @dragover.prevent
             @drop="onGroupDrop($event, null)">
             全部
+            <span class="ab-group-count">{{ totalCount }}</span>
           </div>
           <div v-for="g in currentGroups" :key="g"
             class="ab-group-item" :class="{ active: selectedGroup === g }"
             @click="selectedGroup = g"
             @dragover.prevent
             @drop="onGroupDrop($event, g)">
-            {{ g }}
+            <span class="ab-group-name">{{ g }}</span>
+            <span class="ab-group-count">{{ groupCount(g) }}</span>
             <button v-if="mode === 'manage'" class="ab-group-del" @click.stop="deleteGroup(g)">×</button>
           </div>
           <div v-if="mode === 'manage'" class="ab-group-add" @click="promptAddGroup">
@@ -49,7 +56,7 @@
         <div class="ab-main">
           <!-- 搜索栏 -->
           <div class="ab-search-bar">
-            <input class="ab-search" v-model="query" placeholder="搜索…" />
+            <input class="ab-search" v-model="query" placeholder="搜索名称…" />
             <span class="ab-count">{{ filtered.length }} 个</span>
           </div>
 
@@ -61,7 +68,7 @@
 
           <!-- 资产网格 -->
           <div v-else class="ab-grid">
-            <div v-for="item in filtered" :key="item.id"
+            <div v-for="item in pagedFiltered" :key="item.id"
               class="ab-card"
               :class="{ 'ab-card-pick': mode === 'pick' }"
               :draggable="mode === 'manage' && currentType !== 'prefab'"
@@ -71,9 +78,7 @@
               <!-- 缩略图 -->
               <div class="ab-thumb">
                 <img v-if="item.thumbnail" :src="item.thumbnail" />
-                <span v-else class="ab-thumb-icon">
-                  {{ thumbIcon(item) }}
-                </span>
+                <span v-else class="ab-thumb-icon">{{ thumbIcon(item) }}</span>
               </div>
 
               <!-- 名称 -->
@@ -87,15 +92,29 @@
 
               <!-- manage 模式：操作按钮 -->
               <div v-if="mode === 'manage'" class="ab-card-actions">
-                <button @click.stop="startRename(item)" title="重命名">✏️</button>
+                <button @click.stop="startEdit(item as Asset)" title="编辑">✎</button>
                 <button @click.stop="confirmDelete(item)" title="删除">🗑</button>
               </div>
             </div>
           </div>
+          <!-- 分页条 -->
+          <div v-if="totalPages > 1" class="ab-pagination">
+            <button class="ab-page-btn" :disabled="currentPage === 1" @click="currentPage = 1">«</button>
+            <button class="ab-page-btn" :disabled="currentPage === 1" @click="currentPage--">‹</button>
+            <button v-for="p in pageRange" :key="p"
+              class="ab-page-btn" :class="{ 'ab-page-btn-active': p === currentPage, 'ab-page-ellipsis': p === '…' }"
+              :disabled="p === '…'"
+              @click="typeof p === 'number' && (currentPage = p)">
+              {{ p }}
+            </button>
+            <button class="ab-page-btn" :disabled="currentPage === totalPages" @click="currentPage++">›</button>
+            <button class="ab-page-btn" :disabled="currentPage === totalPages" @click="currentPage = totalPages">»</button>
+            <span class="ab-page-info">{{ pageStart }}–{{ pageEnd }} / {{ filtered.length }}</span>
+          </div>
         </div>
       </div>
 
-      <!-- manage 模式：拖拽提示 -->
+      <!-- manage 模式：底部提示 -->
       <div v-if="mode === 'manage'" class="ab-footer">
         拖拽资产卡片到左侧分组可移动分组
       </div>
@@ -110,24 +129,21 @@
     @uploaded="onUploaded"
   />
 
-  <!-- 重命名对话框 -->
-  <div v-if="renameTarget" class="ab-rename-backdrop" @click.self="renameTarget = null">
-    <div class="ab-rename-modal">
-      <div class="ab-rename-title">重命名</div>
-      <input class="ab-input" v-model="renameName" @keydown.enter="saveRename" @keydown.esc="renameTarget = null" />
-      <div class="ab-rename-actions">
-        <button class="ab-btn-gray" @click="renameTarget = null">取消</button>
-        <button class="ab-btn-primary" @click="saveRename">确定</button>
-      </div>
-    </div>
-  </div>
+  <!-- 编辑对话框 -->
+  <AssetEditDialog
+    :visible="editVisible"
+    :asset="editTarget"
+    @close="editVisible = false"
+    @updated="onAssetUpdated"
+  />
 </template>
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-import { fetchAssets, updateAsset, deleteAsset, type Asset, type AssetType } from '../api/assets'
+import { fetchAssets, deleteAsset, type Asset, type AssetType } from '../api/assets'
 import { fetchPrefabs, updatePrefab, deletePrefab, type Prefab } from '../api/prefabs'
 import AssetUploadDialog from './AssetUploadDialog.vue'
+import AssetEditDialog from './AssetEditDialog.vue'
 
 const props = defineProps<{
   visible: boolean
@@ -138,7 +154,22 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: []
   select: [item: Asset | Prefab]
+  'asset-calibration-changed': []  // 模型校准参数更新，通知渲染层刷新
 }>()
+
+// ── 类型导航配置 ───────────────────────────────────────────
+const typeNavItems = [
+  { key: 'icon'    as const, icon: '🖼',  label: '图标' },
+  { key: 'model'   as const, icon: '📦',  label: '模型' },
+  { key: 'image'   as const, icon: '🌄',  label: '图片' },
+  { key: 'video'   as const, icon: '▶',   label: '视频' },
+  { key: 'audio'   as const, icon: '♪',   label: '音频' },
+  { key: 'prefab'  as const, icon: '🧩',  label: '预制体' },
+]
+
+function typeLabel(t: string) {
+  return typeNavItems.find(x => x.key === t)?.label ?? t
+}
 
 // ── 状态 ──────────────────────────────────────────────────
 const loading       = ref(false)
@@ -146,7 +177,7 @@ const assets        = ref<Asset[]>([])
 const prefabs       = ref<Prefab[]>([])
 const query         = ref('')
 const selectedGroup = ref<string | null>(null)
-const activeType    = ref<AssetType | 'prefab'>('icon')
+const activeType    = ref<AssetType | 'prefab'>('model')
 
 const currentType = computed<AssetType | 'prefab'>(() =>
   props.mode === 'pick' ? (props.pickType ?? 'icon') : activeType.value
@@ -154,15 +185,10 @@ const currentType = computed<AssetType | 'prefab'>(() =>
 
 const headerTitle = computed(() => {
   if (props.mode === 'manage') return '资产库'
-  if (props.pickType === 'prefab') return '选择预制体'
-  if (props.pickType === 'icon') return '选择图标'
-  if (props.pickType === 'image') return '选择图片'
-  if (props.pickType === 'video') return '选择视频'
-  if (props.pickType === 'audio') return '选择音频'
-  return '选择模型'
+  return `选择${typeLabel(currentType.value)}`
 })
 
-// 当前类型的所有分组
+// 当前类型的分组列表
 const currentGroups = computed(() => {
   const set = new Set<string>()
   if (currentType.value === 'prefab') {
@@ -175,19 +201,57 @@ const currentGroups = computed(() => {
   return Array.from(set).sort()
 })
 
-// 过滤后的列表（Asset | Prefab 联合）
+// 当前类型全量列表（不含分组过滤）
+const currentAll = computed<(Asset | Prefab)[]>(() => {
+  if (currentType.value === 'prefab') return prefabs.value
+  return assets.value.filter(a => a.type === currentType.value)
+})
+
+const totalCount = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  if (!q) return currentAll.value.length
+  return currentAll.value.filter(x => x.name.toLowerCase().includes(q)).length
+})
+
+function groupCount(g: string) {
+  const q = query.value.trim().toLowerCase()
+  let list = currentAll.value.filter(x => (x as any).group === g)
+  if (q) list = list.filter(x => x.name.toLowerCase().includes(q))
+  return list.length
+}
+
+// 过滤后的列表
 const filtered = computed<(Asset | Prefab)[]>(() => {
   const q = query.value.trim().toLowerCase()
-  if (currentType.value === 'prefab') {
-    let list: Prefab[] = [...prefabs.value]
-    if (selectedGroup.value) list = list.filter(p => p.group === selectedGroup.value)
-    if (q) list = list.filter(p => p.name.toLowerCase().includes(q))
-    return list
-  }
-  let list = assets.value.filter(a => a.type === currentType.value)
-  if (selectedGroup.value) list = list.filter(a => a.group === selectedGroup.value)
-  if (q) list = list.filter(a => a.name.toLowerCase().includes(q))
+  let list = [...currentAll.value]
+  if (selectedGroup.value) list = list.filter(x => (x as any).group === selectedGroup.value)
+  if (q) list = list.filter(x => x.name.toLowerCase().includes(q))
   return list
+})
+
+// ── 分页 ──────────────────────────────────────────────────
+const PAGE_SIZE    = 40
+const currentPage  = ref(1)
+const totalPages   = computed(() => Math.ceil(filtered.value.length / PAGE_SIZE) || 1)
+const pageStart    = computed(() => Math.min((currentPage.value - 1) * PAGE_SIZE + 1, filtered.value.length))
+const pageEnd      = computed(() => Math.min(currentPage.value * PAGE_SIZE, filtered.value.length))
+const pagedFiltered = computed(() =>
+  filtered.value.slice((currentPage.value - 1) * PAGE_SIZE, currentPage.value * PAGE_SIZE)
+)
+
+// 搜索/分组/类型变化时重置到第一页
+watch([query, selectedGroup, currentType], () => { currentPage.value = 1 })
+
+const pageRange = computed<(number | '…')[]>(() => {
+  const total = totalPages.value
+  const cur   = currentPage.value
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  const pages: (number | '…')[] = [1]
+  if (cur > 3) pages.push('…')
+  for (let p = Math.max(2, cur - 1); p <= Math.min(total - 1, cur + 1); p++) pages.push(p)
+  if (cur < total - 2) pages.push('…')
+  pages.push(total)
+  return pages
 })
 
 // ── 加载 ──────────────────────────────────────────────────
@@ -202,7 +266,7 @@ async function load() {
   loading.value = true
   try {
     const [a, p] = await Promise.all([fetchAssets(), fetchPrefabs()])
-    assets.value = a
+    assets.value  = a
     prefabs.value = p
   } finally {
     loading.value = false
@@ -210,7 +274,7 @@ async function load() {
 }
 
 function reset() {
-  query.value = ''
+  query.value         = ''
   selectedGroup.value = null
 }
 
@@ -219,12 +283,28 @@ const uploadVisible = ref(false)
 const uploadType    = ref<AssetType>('icon')
 
 function openUpload(type: AssetType) {
-  uploadType.value = type
+  uploadType.value    = type
   uploadVisible.value = true
 }
 
 function onUploaded(asset: Asset) {
   assets.value.unshift(asset)
+}
+
+// ── 编辑 ──────────────────────────────────────────────────
+const editVisible = ref(false)
+const editTarget  = ref<Asset | null>(null)
+
+function startEdit(asset: Asset) {
+  editTarget.value  = asset
+  editVisible.value = true
+}
+
+function onAssetUpdated(updated: Asset) {
+  const idx = assets.value.findIndex(a => a.id === updated.id)
+  if (idx >= 0) assets.value[idx] = updated
+  // 模型校准改变时通知渲染层
+  if (updated.type === 'model') emit('asset-calibration-changed')
 }
 
 // ── 选择（pick 模式） ─────────────────────────────────────
@@ -237,10 +317,10 @@ function onCardClick(item: Asset | Prefab) {
 
 function thumbIcon(item: Asset | Prefab): string {
   if (currentType.value === 'prefab') return '🧩'
-  const type = (item as Asset).type
-  if (type === 'model') return '📦'
-  if (type === 'video') return '▶'
-  if (type === 'audio') return '♪'
+  const t = (item as Asset).type
+  if (t === 'model') return '📦'
+  if (t === 'video') return '▶'
+  if (t === 'audio') return '♪'
   return '🖼'
 }
 
@@ -256,16 +336,13 @@ function deleteGroup(group: string) {
   if (currentType.value === 'prefab') {
     prefabs.value
       .filter(p => p.group === group)
-      .forEach(p => {
-        p.group = undefined
-        updatePrefab(p.id, { group: '' }).catch(console.error)
-      })
+      .forEach(p => { p.group = undefined; updatePrefab(p.id, { group: '' }).catch(console.error) })
   } else {
     assets.value
       .filter(a => a.group === group)
       .forEach(a => {
         a.group = undefined
-        updateAsset(a.id, { group: '' }).catch(console.error)
+        import('../api/assets').then(m => m.updateAsset(a.id, { group: '' }).catch(console.error))
       })
   }
 }
@@ -281,39 +358,9 @@ function onDragStart(e: DragEvent, asset: Asset) {
 function onGroupDrop(e: DragEvent, group: string | null) {
   e.preventDefault()
   if (!dragAsset) return
-  const newGroup = group ?? ''
   dragAsset.group = group ?? undefined
-  updateAsset(dragAsset.id, { group: newGroup }).catch(console.error)
+  import('../api/assets').then(m => m.updateAsset(dragAsset!.id, { group: group ?? '' }).catch(console.error))
   dragAsset = null
-}
-
-// ── 重命名 ────────────────────────────────────────────────
-const renameTarget = ref<Asset | Prefab | null>(null)
-const renameName   = ref('')
-
-function startRename(item: Asset | Prefab) {
-  renameTarget.value = item
-  renameName.value = item.name
-}
-
-async function saveRename() {
-  if (!renameTarget.value) return
-  const name = renameName.value.trim()
-  if (!name) return
-  try {
-    if (currentType.value === 'prefab') {
-      const updated = await updatePrefab(renameTarget.value.id, { name })
-      const idx = prefabs.value.findIndex(p => p.id === updated.id)
-      if (idx >= 0) prefabs.value[idx] = { ...prefabs.value[idx], name: updated.name }
-    } else {
-      const updated = await updateAsset(renameTarget.value.id, { name })
-      const idx = assets.value.findIndex(a => a.id === updated.id)
-      if (idx >= 0) assets.value[idx] = updated
-    }
-  } catch {
-    alert('重命名失败')
-  }
-  renameTarget.value = null
 }
 
 // ── 删除 ──────────────────────────────────────────────────
@@ -340,13 +387,17 @@ async function confirmDelete(item: Asset | Prefab) {
   z-index: 8000;
   display: flex; align-items: center; justify-content: center;
 }
+
+/* 弹窗尺寸 */
 .ab-modal {
-  width: 680px; height: 520px; max-width: 94vw; max-height: 90vh;
+  width: min(94vw, 860px); height: min(88vh, 640px);
   background: #1a2235; border-radius: 8px;
   box-shadow: 0 12px 40px rgba(0,0,0,0.6);
   display: flex; flex-direction: column; overflow: hidden;
 }
-.ab-modal-manage { width: 820px; height: 580px; }
+.ab-modal-manage {
+  width: min(96vw, 1140px); height: min(90vh, 740px);
+}
 
 /* 头部 */
 .ab-header {
@@ -355,17 +406,15 @@ async function confirmDelete(item: Asset | Prefab) {
   border-bottom: 1px solid rgba(255,255,255,0.08);
   flex-shrink: 0;
 }
-.ab-header-left { display: flex; align-items: center; gap: 14px; }
-.ab-header-left > span { font-size: 14px; font-weight: 600; color: #e0e0e0; }
+.ab-title { font-size: 14px; font-weight: 600; color: #e0e0e0; }
 .ab-header-right { display: flex; align-items: center; gap: 8px; }
-.ab-type-tabs { display: flex; gap: 4px; }
-.ab-type-tabs button {
-  padding: 4px 12px; border: none; border-radius: 4px;
-  background: rgba(255,255,255,0.06); color: #888; font-size: 12px; cursor: pointer;
+.ab-pick-type-badge {
+  padding: 3px 10px; border-radius: 4px;
+  background: rgba(74,158,255,0.15); color: #7bbfff;
+  font-size: 12px;
 }
-.ab-type-tabs button.active { background: #4a9eff; color: #fff; }
 .ab-btn-upload {
-  padding: 5px 12px; border: none; border-radius: 4px;
+  padding: 5px 14px; border: none; border-radius: 4px;
   background: #4a9eff; color: #fff; font-size: 12px; cursor: pointer;
 }
 .ab-btn-upload:hover { background: #3a8eef; }
@@ -378,27 +427,56 @@ async function confirmDelete(item: Asset | Prefab) {
 /* 主体 */
 .ab-body { display: flex; flex: 1; overflow: hidden; }
 
-/* 左侧分组 */
+/* 类型导航（manage 模式） */
+.ab-type-nav {
+  width: 80px; flex-shrink: 0;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  padding: 6px 0;
+  display: flex; flex-direction: column; gap: 2px; overflow-y: auto;
+}
+.ab-type-btn {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 10px 4px; border: none;
+  background: none; color: #666; cursor: pointer;
+  border-radius: 6px; margin: 0 4px;
+  transition: background 0.15s, color 0.15s;
+  gap: 4px;
+}
+.ab-type-btn:hover { background: rgba(255,255,255,0.05); color: #ccc; }
+.ab-type-btn.active { background: rgba(74,158,255,0.14); color: #4a9eff; }
+.ab-type-icon { font-size: 18px; line-height: 1; }
+.ab-type-label { font-size: 11px; }
+
+/* 分组侧边栏 */
 .ab-sidebar {
   width: 140px; flex-shrink: 0;
   border-right: 1px solid rgba(255,255,255,0.07);
   padding: 8px 0; overflow-y: auto;
 }
 .ab-group-item {
-  padding: 7px 14px; font-size: 12px; color: #999; cursor: pointer;
-  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 12px; font-size: 12px; color: #999; cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
   transition: background 0.15s;
+  position: relative;
 }
 .ab-group-item:hover { background: rgba(255,255,255,0.05); color: #ddd; }
 .ab-group-item.active { background: rgba(74,158,255,0.15); color: #4a9eff; }
+.ab-group-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ab-group-count {
+  font-size: 10px; color: #444; flex-shrink: 0;
+  background: rgba(255,255,255,0.06); border-radius: 8px;
+  padding: 1px 5px;
+}
+.ab-group-item.active .ab-group-count { color: #4a7ac0; background: rgba(74,158,255,0.12); }
 .ab-group-del {
   background: none; border: none; color: #555; font-size: 13px;
-  cursor: pointer; padding: 0 2px; line-height: 1; opacity: 0;
+  cursor: pointer; padding: 0 2px; line-height: 1;
+  position: absolute; right: 6px; opacity: 0;
 }
 .ab-group-item:hover .ab-group-del { opacity: 1; }
 .ab-group-del:hover { color: #e74c3c; }
 .ab-group-add {
-  padding: 7px 14px; font-size: 12px; color: #555; cursor: pointer;
+  padding: 7px 12px; font-size: 12px; color: #555; cursor: pointer;
   border-top: 1px solid rgba(255,255,255,0.05); margin-top: 4px;
 }
 .ab-group-add:hover { color: #4a9eff; }
@@ -410,7 +488,7 @@ async function confirmDelete(item: Asset | Prefab) {
   padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); flex-shrink: 0;
 }
 .ab-search {
-  flex: 1; padding: 5px 9px;
+  flex: 1; padding: 6px 10px;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 4px; color: #ddd; font-size: 12px; outline: none;
@@ -424,10 +502,10 @@ async function confirmDelete(item: Asset | Prefab) {
 
 /* 资产网格 */
 .ab-grid {
-  flex: 1; overflow-y: auto;
+  flex: 1; overflow-y: auto; min-height: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 8px; padding: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px; padding: 12px;
   align-content: start;
 }
 .ab-card {
@@ -440,7 +518,7 @@ async function confirmDelete(item: Asset | Prefab) {
 }
 .ab-card-pick { cursor: pointer; }
 .ab-card-pick:hover { border-color: #4a9eff; background: rgba(74,158,255,0.08); }
-.ab-card:not(.ab-card-pick):hover { border-color: rgba(255,255,255,0.18); }
+.ab-card:not(.ab-card-pick):hover { border-color: rgba(255,255,255,0.2); }
 
 .ab-thumb {
   width: 100%; aspect-ratio: 1;
@@ -448,63 +526,61 @@ async function confirmDelete(item: Asset | Prefab) {
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
 .ab-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.ab-thumb-icon { font-size: 28px; opacity: 0.3; }
+.ab-thumb-icon { font-size: 30px; opacity: 0.25; }
 
 .ab-prefab-badge {
   position: absolute; bottom: 22px; right: 4px;
   font-size: 9px; padding: 1px 4px; border-radius: 3px; font-weight: 600;
 }
-.badge-static { background: rgba(120,120,120,0.4); color: #aaa; }
-.badge-dynamic { background: rgba(74,158,255,0.3); color: #7bbfff; }
+.badge-static  { background: rgba(120,120,120,0.4); color: #aaa; }
+.badge-dynamic { background: rgba(74,158,255,0.3);  color: #7bbfff; }
 
 .ab-card-name {
   padding: 4px 6px; font-size: 11px; color: #aaa;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+
 .ab-card-actions {
   position: absolute; top: 4px; right: 4px;
   display: none; gap: 2px;
 }
 .ab-card:hover .ab-card-actions { display: flex; }
 .ab-card-actions button {
-  background: rgba(0,0,0,0.6); border: none;
-  border-radius: 3px; padding: 2px 4px;
-  font-size: 11px; cursor: pointer; line-height: 1;
+  background: rgba(0,0,0,0.65); border: none;
+  border-radius: 3px; padding: 3px 5px;
+  font-size: 12px; cursor: pointer; line-height: 1; color: #ccc;
 }
-.ab-card-actions button:hover { background: rgba(0,0,0,0.85); }
+.ab-card-actions button:hover { background: rgba(0,0,0,0.9); color: #fff; }
+
+/* 分页条 */
+.ab-pagination {
+  display: flex; align-items: center; gap: 3px;
+  padding: 6px 12px; flex-shrink: 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.ab-page-btn {
+  min-width: 28px; height: 26px; padding: 0 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 4px; color: #888; font-size: 12px;
+  cursor: pointer; transition: background 0.12s, color 0.12s;
+}
+.ab-page-btn:hover:not(:disabled) { background: rgba(255,255,255,0.1); color: #ddd; }
+.ab-page-btn:disabled { opacity: 0.3; cursor: default; }
+.ab-page-btn-active {
+  background: rgba(74,158,255,0.2) !important;
+  border-color: rgba(74,158,255,0.45) !important;
+  color: #4a9eff !important;
+}
+.ab-page-ellipsis { border-color: transparent !important; background: none !important; }
+.ab-page-info {
+  margin-left: auto; font-size: 11px; color: #555;
+  white-space: nowrap;
+}
 
 /* 底部提示 */
 .ab-footer {
   padding: 6px 16px; font-size: 11px; color: #444;
   border-top: 1px solid rgba(255,255,255,0.05); flex-shrink: 0;
 }
-
-/* 重命名弹窗 */
-.ab-rename-backdrop {
-  position: fixed; inset: 0; z-index: 9500;
-  background: rgba(0,0,0,0.5);
-  display: flex; align-items: center; justify-content: center;
-}
-.ab-rename-modal {
-  background: #1a2235; border-radius: 8px; padding: 20px;
-  width: 300px; display: flex; flex-direction: column; gap: 12px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-}
-.ab-rename-title { font-size: 14px; font-weight: 600; color: #e0e0e0; }
-.ab-input {
-  padding: 7px 10px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 4px; color: #ddd; font-size: 13px; outline: none;
-}
-.ab-input:focus { border-color: rgba(74,158,255,0.5); }
-.ab-rename-actions { display: flex; gap: 8px; }
-.ab-btn-primary, .ab-btn-gray {
-  flex: 1; padding: 8px; border: none;
-  border-radius: 5px; font-size: 12px; cursor: pointer;
-}
-.ab-btn-primary { background: #4a9eff; color: #fff; }
-.ab-btn-primary:hover { background: #3a8eef; }
-.ab-btn-gray { background: rgba(255,255,255,0.08); color: #bbb; }
-.ab-btn-gray:hover { background: rgba(255,255,255,0.13); }
 </style>

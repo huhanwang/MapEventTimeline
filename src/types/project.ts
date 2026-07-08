@@ -13,6 +13,24 @@ export interface Transform {
 export type ObjectSpace = 'map' | 'screen' | 'camera'
 export type ScreenFit = 'cover' | 'contain' | 'fill'
 export type OutputRatio = '16:9' | '9:16' | '4:3' | '1:1'
+export type MapTool =
+  | 'select'
+  | 'circle'
+  | 'polygon'
+  | 'rings'
+  | 'line'
+  | 'railway'
+  | 'blockade'
+  | 'label'
+  | 'icon'
+  | 'model'
+  | 'image'
+  | 'video'
+  | 'tactical-trend'
+  | 'trapezoid'
+  | 'triangle'
+  | 'rectangle'
+  | 'kf-path'
 
 export interface ScreenLayout {
   x: number        // 0~1, center x
@@ -76,6 +94,10 @@ export interface ComponentProps {
 
   // 屏幕媒体布局
   screenLayout?: Partial<ScreenLayout>
+
+  // 流动动画（趋势箭头 / 线条）
+  flow?:      boolean
+  flowSpeed?: number
 }
 
 export interface Keyframe {
@@ -100,6 +122,7 @@ export interface CircleComponent {
   color?:       string    // 覆盖对象级 style.color
   opacity?:     number    // 整体透明度，覆盖对象级 style.opacity
   fillOpacity?: number    // 填充透明度（独立于描边），默认 0.35
+  outlinePulse?: boolean
 }
 
 export interface PolygonComponent {
@@ -123,6 +146,8 @@ export interface PolygonComponent {
   fillOpacity?:  number   // 默认 0.4
   strokeColor?:  string
   strokeWidth?:  number   // 默认 1
+  fillPattern?:  'solid' | 'stripe'
+  outlinePulse?: boolean
 }
 
 export interface RingsComponent {
@@ -147,11 +172,15 @@ export interface LineComponent {
   glow?:        boolean
   glowPower?:   number
   taperPower?:  number
+  flow?:        boolean
+  flowSpeed?:   number
+  outline?:     boolean
   secondaryColor?: string  // 铁路轨芯色
   outlineColor?: string    // 铁路外轮廓色
   outlineWidth?: number
-  railPattern?: 'alternating' | 'sleeper' | 'solid'
+  railPattern?: 'alternating' | 'sleeper' | 'solid' | 'double'
   patternLength?: number
+  railGauge?: number
   railAlternatingWidth?: number
   railAlternatingLength?: number
   sleeperColor?: string
@@ -163,6 +192,8 @@ export interface LineComponent {
   arrowSize?:   number     // 像素，默认 12
 }
 
+export type GeoObjectType = 'road' | 'river' | 'boundary' | 'railway' | 'waterway' | 'lake' | 'ocean' | 'region' | 'country' | 'province' | 'city' | 'county'
+
 export interface IconComponent {
   type:     'icon'
   assetId:  string
@@ -171,6 +202,11 @@ export interface IconComponent {
   anchor?:  { x: number; y: number }   // 0~1，默认 { x: 0.5, y: 0.5 }
   color?:   string   // 叠加色（乘法混合）
   opacity?: number   // 0~1，默认 1
+  visibilityMode?: 'fixed' | 'scale' | 'fade' | 'hide'
+  nearDistance?:   number
+  farDistance?:    number
+  farScale?:       number
+  fadeOut?:        boolean
 }
 
 export interface ModelComponent {
@@ -187,6 +223,7 @@ export interface ModelComponent {
   colorBlendMode?: 'highlight' | 'mix' | 'replace'  // 默认 highlight
   colorBlendAmount?: number  // mix 模式下 0~1，默认 0.5
   opacity?:       number   // 整体透明度 0~1，默认 1
+  brightness?:    number   // 亮度倍数，默认 1（>1 提亮，<1 变暗，范围 0~3）
 }
 
 export interface MediaComponent {
@@ -204,25 +241,20 @@ export interface MediaComponent {
 export interface LabelComponent {
   type:        'label'
   text:        string
-  fontSize?:   number   // 像素，默认 14
+  symbol?:     string   // 符号字符；设置后进入符号模式，text 字段仅作备用
+  fontSize?:   number   // 像素；文本模式默认 14，符号模式默认 30
   color?:      string   // 文字颜色，默认白色
   outlineColor?: string
-  outlineWidth?: number // 像素，默认 0（不描边）
-  offset?:     { x: number; y: number }   // 像素偏移，默认 { x: 0, y: -20 }
-  background?: boolean  // 默认 false
-}
-
-export interface SymbolComponent {
-  type:        'symbol'
-  symbol:      string
-  fontSize?:   number
-  color?:      string
-  outlineColor?: string
-  outlineWidth?: number
-  fontWeight?: number
-  offset?:     { x: number; y: number }
+  outlineWidth?: number // 像素；文本模式默认 0，符号模式默认 2
+  fontWeight?: number   // 字重；符号模式默认 700
+  offset?:     { x: number; y: number }   // 像素偏移
   background?: boolean
   backgroundColor?: string
+  visibilityMode?: 'fixed' | 'scale' | 'fade' | 'hide'
+  nearDistance?:   number  // 近距离临界（米），默认 50000
+  farDistance?:    number  // 远距离临界（米），默认 650000
+  farScale?:       number  // 远距缩放比，默认 0.45
+  fadeOut?:        boolean
 }
 
 export interface EffectComponent {
@@ -237,6 +269,31 @@ export interface EffectComponent {
   sweepAngle?: number
   text?:      string
   fontSize?:  number
+}
+
+export type ParticleType = 'smoke' | 'fire' | 'dust' | 'explosion'
+
+export interface ParticleComponent {
+  type:         'particle'
+  particleType: ParticleType
+  color?:       string
+  size?:        number
+  rate?:        number
+  lifetime?:    number
+  duration?:    number
+  loop?:        boolean
+  speed?:       number
+  emitHeight?:  number
+}
+
+export interface FogComponent {
+  type:                'fog'
+  enabled?:            boolean
+  density?:            number
+  visualDensityScalar?: number
+  heightFalloff?:      number
+  maxHeight?:          number
+  minimumBrightness?:  number
 }
 
 export interface ScreenLabelComponent {
@@ -256,7 +313,7 @@ export interface ScreenLabelComponent {
 export interface GeoComponent {
   type:    'geo'
   uid:     string   // 内置地理数据库 uid
-  geoType: 'border' | 'region' | 'waterway' | 'railway' | 'road' | 'river'
+  geoType: GeoObjectType
 }
 
 export interface CameraComponent {
@@ -275,8 +332,9 @@ export type Component =
   | ModelComponent
   | MediaComponent
   | LabelComponent
-  | SymbolComponent
   | EffectComponent
+  | ParticleComponent
+  | FogComponent
   | ScreenLabelComponent
   | GeoComponent
   | CameraComponent
@@ -295,6 +353,10 @@ export interface TacticalComponent {
   tailWidth?:  number   // 尾部展开宽度
   headWidth?:  number   // 箭头头部半宽（翼展的一半）
   headLength?: number   // 箭头头部长度
+
+  // 流动渐变动画
+  flow?:       boolean  // 开启流动效果
+  flowSpeed?:  number   // 流速，默认 0.6
 }
 
 // ─── 时间轴节点 ───────────────────────────────────────────
@@ -373,15 +435,20 @@ export interface SceneObject {
   // 编辑器显隐状态；父对象隐藏时子对象随父对象一起隐藏
   hidden?: boolean
 
-  // 时间轴（块列表）
+  // 旧时间轴（块列表），仅用于迁移和相机对象
+  /** @deprecated 新对象使用 keyframes */
   track?: TrackNode[]
 
-  // 父子跟随配置（只在有父对象时生效）
-  // position=true：父对象移动时，子对象跟随（渲染位置 = 父当前位置 + offset关键帧）
-  // rotation=true：父对象旋转时，子对象保持相对朝向
+  // 新关键帧系统（扁平、绝对时间）
+  keyframes?: ObjectKF[]
+
+  // 父对象移动时是否同步移动本对象（仅编辑器操作层生效，默认 true）。
+  followParent?: boolean
+
+  // 旧父子跟随配置，仅用于兼容旧项目；新 UI 只使用 followParent。
   follow?: {
-    position: boolean   // 默认 true
-    rotation: boolean   // 默认 true
+    position: boolean
+    rotation: boolean
   }
 
   // 路径对齐：移动时朝向自动对准路径方向
@@ -394,6 +461,8 @@ export interface SceneObject {
     prefabName?:      string
     prefabVersion?:   string
     semanticType?:    string
+    group?:           string
+    pinnedToTimeline?: boolean
     aliases?:         string[]
     purpose?:         string
     geo?: {
@@ -407,6 +476,7 @@ export interface SceneObject {
       originalPointCount?: number
       density?: number
       preset?: string
+      lockedType?: string
     }
     _origin?:         'ai' | 'human'
     _lastModifiedBy?: 'ai' | 'human'
@@ -495,6 +565,7 @@ export interface PrefabSnapshot {
   style?: Style
   components?: Component[]
   children?: PrefabSnapshot[]
+  keyframes?: ObjectKF[]
   track?: TrackNode[]
   follow?: { position: boolean; rotation: boolean }
   alignToPath?: boolean
@@ -530,4 +601,59 @@ export interface ProjectFile {
   meta:    ProjectMeta
   acts:    Act[]
   objects: SceneObject[]
+}
+
+// ─── 新关键帧系统 ──────────────────────────────────────────
+
+export interface PathConfig {
+  points:         { lon: number; lat: number; height?: number }[]
+  interpolation?: PathInterpolation
+  followHeading?: boolean
+  showTrail?:     'none' | 'full' | 'history'
+  trailStyle?:    { color?: string; width?: number; dashPattern?: number[] }
+}
+
+export interface LoopMarker {
+  role:    'start' | 'end'
+  pairId:  string
+  targets: Array<'position' | 'style' | 'components'>
+  period?: number            // 每周期秒数，仅在 'start' 帧上设置
+  mode?:   'repeat' | 'pingpong'  // 仅在 'start' 帧上设置
+}
+
+export interface PositionKF {
+  lon:    number
+  lat:    number
+  height?: number
+  /** Editor-only parent-relative offset in meters. Runtime rendering uses lon/lat/height. */
+  local?: {
+    x: number
+    y: number
+    z?: number
+  }
+  easing?: EasingType
+  incomingPath?: PathConfig
+}
+
+export interface StyleKF {
+  opacity?: number
+  color?:   string
+  easing?:  EasingType
+}
+
+export interface ComponentKF {
+  index:   number
+  props:   Partial<ComponentProps>
+  easing?: EasingType
+}
+
+export interface ObjectKF {
+  id:   string
+  time: number               // 绝对时间，秒
+
+  visible?:    boolean       // 阶跃函数，不插值
+  position?:   PositionKF
+  style?:      StyleKF
+  components?: ComponentKF[]
+  loop?:       LoopMarker
 }

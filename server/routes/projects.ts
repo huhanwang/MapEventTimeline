@@ -2,6 +2,7 @@ import express from 'express'
 import fs from 'fs/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { atomicWriteJson } from '../utils/jsonStore.js'
 
 const router = express.Router()
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -40,7 +41,7 @@ async function readProjects(): Promise<Project[]> {
 }
 
 async function writeProjects(projects: Project[]) {
-  await fs.writeFile(PROJECTS_JSON, JSON.stringify(projects, null, 2))
+  await atomicWriteJson(PROJECTS_JSON, projects)
 }
 
 // GET /api/projects
@@ -69,7 +70,7 @@ router.post('/', async (req, res) => {
       acts: [],
       objects: []
     }
-    await fs.writeFile(projectFile(id), JSON.stringify(emptyProject, null, 2))
+    await atomicWriteJson(projectFile(id), emptyProject)
 
     const projects = await readProjects()
     projects.push(meta)
@@ -105,7 +106,7 @@ router.put('/:id', async (req, res) => {
     const now = new Date().toISOString()
     projects[idx].updatedAt = now
     await writeProjects(projects)
-    await fs.writeFile(projectFile(req.params.id), JSON.stringify(req.body, null, 2))
+    await atomicWriteJson(projectFile(req.params.id), req.body)
 
     res.json(projects[idx])
   } catch {

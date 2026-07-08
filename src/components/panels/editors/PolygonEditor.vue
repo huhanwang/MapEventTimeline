@@ -75,6 +75,13 @@
       </div>
       <div v-if="style" class="editor-section-body">
         <div class="field-row">
+          <label>填充样式</label>
+          <select :value="comp.fillPattern ?? 'solid'" @change="emit('update', { fillPattern: ($event.target as HTMLSelectElement).value as any })">
+            <option value="solid">实色</option>
+            <option value="stripe">条纹</option>
+          </select>
+        </div>
+        <div class="field-row">
           <label>填充色</label>
           <ColorPicker :model-value="comp.fillColor" @update:model-value="emit('update', { fillColor: $event })" />
         </div>
@@ -90,6 +97,10 @@
           <label>描边宽度</label>
           <input type="number" min="0" step="0.5" :value="comp.strokeWidth ?? 1"
             @change="emit('update', { strokeWidth: num($event) })" />
+        </div>
+        <div class="field-row">
+          <label>描边脉冲</label>
+          <input type="checkbox" :checked="!!comp.outlinePulse" @change="emit('update', { outlinePulse: ($event.target as HTMLInputElement).checked })" />
         </div>
       </div>
     </div>

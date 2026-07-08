@@ -67,6 +67,7 @@ function snapshotNode(obj: SceneObject, type: 'static' | 'dynamic', rootLon: num
     style: obj.style ? { ...obj.style } : undefined,
     components: obj.components ? JSON.parse(JSON.stringify(obj.components)) : undefined,
     children: obj.children?.map(c => snapshotNode(c, type, rootLon, rootLat)),
+    keyframes: obj.keyframes ? JSON.parse(JSON.stringify(obj.keyframes)) : undefined,
     track: obj.track ? JSON.parse(JSON.stringify(obj.track)) : undefined,
     follow: obj.follow ? { ...obj.follow } : undefined,
     alignToPath: obj.alignToPath,
@@ -117,7 +118,9 @@ function instantiateNode(snap: PrefabSnapshot, type: 'static' | 'dynamic', place
     children: snap.children?.map(c => instantiateNode(c, type, placedLon, placedLat)),
     follow: snap.follow ? { ...snap.follow } : undefined,
     alignToPath: snap.alignToPath,
-    track: snap.track ? JSON.parse(JSON.stringify(snap.track)) : [],
+    ...(snap.keyframes
+      ? { keyframes: JSON.parse(JSON.stringify(snap.keyframes)) }
+      : { track: snap.track ? JSON.parse(JSON.stringify(snap.track)) : [] }),
     meta: { ...snap.meta, _origin: 'human' as const },
   }
 }

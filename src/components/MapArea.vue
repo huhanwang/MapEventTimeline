@@ -7,8 +7,12 @@
     </div>
     <!-- 绘制工具提示条 -->
     <div v-else-if="!readonly && (activeTool ?? 'select') !== 'select'" class="map-mode-hint">
-      <template v-if="SINGLE_POINT_TOOLS_TEMPLATE.includes(activeTool ?? '')">
+      <template v-if="SINGLE_POINT_TOOLS_TEMPLATE.includes(activeTool ?? 'select')">
         点击地图放置，按 <kbd>Esc</kbd> 取消
+      </template>
+      <template v-else-if="activeTool === 'kf-path'">
+        左键添加路径点，右键撤销，双击完成（终点自动连接下一关键帧）
+        <span v-if="drawingPoints.length > 0">（已 {{ drawingPoints.length }} 个点）</span>
       </template>
       <template v-else>
         左键加点，右键撤销，双击完成，<kbd>Esc</kbd> 取消
@@ -42,13 +46,12 @@
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as Cesium from 'cesium'
 import { getOrCreateViewer, destroyViewer } from '../cesium/globalViewer'
-import { clearMotionPaths, rebuildScene, updateScene } from '../cesium/renderObjects'
+import { clearMotionPaths, rebuildScene, updateScene, setAssetCalibrations } from '../cesium/renderObjects'
+import { fetchAssets } from '../api/assets'
 import { setCameraImmediate, flyToCamera } from '../cesium/camera'
 import { interpolateCamera } from '../cesium/cameraTransitions'
 import { useMapPicker } from '../composables/useMapPicker'
-import type { SceneObject, CameraNode, Component } from '../types/project'
-
-type Tool = 'select' | 'circle' | 'polygon' | 'rings' | 'line' | 'railway' | 'blockade' | 'label' | 'icon' | 'model' | 'image' | 'video' | 'tactical-trend' | 'trapezoid' | 'triangle' | 'rectangle'
+import type { SceneObject, CameraNode, Component, MapTool } from '../types/project'
 
 const props = defineProps<{
   objects?:      SceneObject[]
@@ -58,11 +61,13 @@ const props = defineProps<{
   isPlaying?:    boolean
   driveCamera?:   boolean
   showAllObjects?: boolean
-  activeTool?:   Tool
+  activeTool?:   MapTool
   readonly?:     boolean
   exportMode?:   boolean
   // 几何编辑模式：传入后在地图上显示可拖拽控制点
   editPoints?:   { objectId: string; compIndex: number; points: { lon: number; lat: number }[] } | null
+  // kf-path 绘制模式：终点（下一关键帧位置），绘制时自动显示虚线连接预览
+  kfPathEndPoint?: { lon: number; lat: number } | null
 }>()
 
 const emit = defineEmits<{
@@ -82,6 +87,7 @@ let defaultGlobeSse = 2
 let resizeObserver: ResizeObserver | null = null
 let pendingTileCount = 0
 let scheduledUpdateRaf = 0
+let imageryStyleState = { brightness: 1, saturation: 1, contrast: 1, hue: 0, gamma: 1 }
 
 const drawingPoints = ref<{ lon: number; lat: number }[]>([])
 const PREVIEW_ID = '__drawing_preview__'
@@ -249,9 +255,9 @@ watch(() => props.editPoints, (ep) => {
 const picker = useMapPicker()
 
 // 单点工具（点一下就完成）
-const SINGLE_POINT_TOOLS = ['circle', 'rings', 'label', 'icon', 'model', 'trapezoid', 'triangle', 'rectangle']
+const SINGLE_POINT_TOOLS: MapTool[] = ['circle', 'rings', 'label', 'icon', 'model', 'trapezoid', 'triangle', 'rectangle']
 // 多点工具（逐点绘制，双击完成）
-const MULTI_POINT_TOOLS  = ['polygon', 'line', 'railway', 'blockade', 'tactical-trend']
+const MULTI_POINT_TOOLS: MapTool[]  = ['polygon', 'line', 'railway', 'blockade', 'tactical-trend', 'kf-path']
 // 模板里用（避免 template 里直接用 SINGLE_POINT_TOOLS 报错）
 const SINGLE_POINT_TOOLS_TEMPLATE = SINGLE_POINT_TOOLS
 
@@ -292,12 +298,16 @@ onMounted(async () => {
   })
   applyPlaybackTileStrategy()
   applyExportRenderStrategy()
+  applyImageryStyle(imageryStyleState)
   resizeObserver = new ResizeObserver(() => {
     viewer?.resize()
     viewer?.scene.requestRender()
   })
   resizeObserver.observe(mapContainer.value)
   setupClickHandler()
+  // 加载资产库校准参数，await 确保首次渲染前校准已就绪
+  const initAssets = await fetchAssets().catch(() => [])
+  setAssetCalibrations(initAssets)
   doRebuild()
   if (props.driveCamera && props.cameraTrack?.length && props.currentTime !== undefined) {
     applyCameraAtTime(viewer, props.cameraTrack, props.currentTime)
@@ -414,6 +424,7 @@ function appendObjectStructure(parts: string[], objects: SceneObject[]) {
       obj.children?.length ? String(obj.children.length) : '0',
       obj.components?.length ? String(obj.components.length) : '0',
       obj.track?.length ? String(obj.track.length) : '0',
+      obj.keyframes?.length ? String(obj.keyframes.length) : '0',
     )
     obj.components?.forEach((comp, index) => {
       parts.push('c', String(index), componentStructureSignature(comp))
@@ -426,6 +437,16 @@ function appendObjectStructure(parts: string[], objects: SceneObject[]) {
         track.motion?.interpolation ?? '',
         track.motion?.motionType ?? '',
         track.motion?.showTrail ?? '',
+      )
+    })
+    obj.keyframes?.forEach((kf) => {
+      const path = kf.position?.incomingPath
+      parts.push(
+        'k',
+        kf.id,
+        String(path?.points?.length ?? 0),
+        path?.interpolation ?? '',
+        path?.showTrail ?? '',
       )
     })
     if (obj.children?.length) appendObjectStructure(parts, obj.children)
@@ -619,7 +640,7 @@ function setupClickHandler() {
     if (!MULTI_POINT_TOOLS.includes(tool)) return
 
     const pts = [...drawingPoints.value]
-    const minPts = tool === 'polygon' ? 3 : 2
+    const minPts = tool === 'polygon' ? 3 : tool === 'kf-path' ? 1 : 2
     if (pts.length < minPts) return
 
     clearPreview()
@@ -660,14 +681,17 @@ function screenToLonLat(v: Cesium.Viewer, pos: Cesium.Cartesian2): { lon: number
 
 // ─── 绘制预览 ─────────────────────────────────────────────
 
+const PREVIEW_GHOST_ID = '__drawing_preview_ghost__'
+
 function updatePreview() {
   if (!viewer) return
   clearPreview()
 
   const pts = drawingPoints.value
   if (pts.length === 0) return
+  const isKfPath = (props.activeTool ?? 'select') === 'kf-path'
 
-  if (pts.length === 1) {
+  if (pts.length === 1 && !isKfPath) {
     viewer.entities.add({
       id: PREVIEW_ID,
       position: Cesium.Cartesian3.fromDegrees(pts[0].lon, pts[0].lat),
@@ -676,20 +700,36 @@ function updatePreview() {
     return
   }
 
-  const positions = Cesium.Cartesian3.fromDegreesArray(pts.flatMap(p => [p.lon, p.lat]))
-  viewer.entities.add({
-    id: PREVIEW_ID,
-    polyline: {
-      positions,
-      width: 2,
-      material: Cesium.Color.YELLOW,
-      clampToGround: true,
-    }
-  })
+  if (pts.length >= 1) {
+    const positions = Cesium.Cartesian3.fromDegreesArray(pts.flatMap(p => [p.lon, p.lat]))
+    viewer.entities.add({
+      id: PREVIEW_ID,
+      polyline: { positions, width: 2, material: Cesium.Color.YELLOW, clampToGround: true }
+    })
+  }
+
+  // kf-path 模式：虚线连接最后一个点到终点（下一关键帧位置）
+  if (isKfPath && props.kfPathEndPoint) {
+    const last = pts[pts.length - 1] ?? props.kfPathEndPoint
+    const endPt = props.kfPathEndPoint
+    viewer.entities.add({
+      id: PREVIEW_GHOST_ID,
+      polyline: {
+        positions: Cesium.Cartesian3.fromDegreesArray([last.lon, last.lat, endPt.lon, endPt.lat]),
+        width: 1.5,
+        material: new Cesium.PolylineDashMaterialProperty({
+          color: Cesium.Color.fromCssColorString('#4a9eff').withAlpha(0.6),
+          dashLength: 12,
+        }),
+        clampToGround: true,
+      }
+    })
+  }
 }
 
 function clearPreview() {
   viewer?.entities.removeById(PREVIEW_ID)
+  viewer?.entities.removeById(PREVIEW_GHOST_ID)
 }
 
 // picker 多点模式预览（复用同一个 entity id）
@@ -758,6 +798,20 @@ function resetView() {
     orientation: { heading: 0, pitch: Cesium.Math.toRadians(-60), roll: 0 },
     duration: 1.5
   })
+}
+
+function applyImageryStyle(style: { brightness: number; saturation: number; contrast: number; hue: number; gamma: number }) {
+  if (!viewer) return
+  imageryStyleState = { ...style }
+  for (let i = 0; i < viewer.imageryLayers.length; i++) {
+    const layer = viewer.imageryLayers.get(i)
+    layer.brightness = style.brightness
+    layer.saturation = style.saturation
+    layer.contrast = style.contrast
+    layer.hue = style.hue
+    layer.gamma = style.gamma
+  }
+  viewer.scene.requestRender()
 }
 
 function focusObject(obj: SceneObject) {
@@ -984,7 +1038,13 @@ async function warmupPlayback(startTime: number, endTime: number, budgetMs = 300
   }
 }
 
-defineExpose({ getViewer: () => viewer, toggleTerrain, toggleSceneMode, resetView, focusObject, getViewportCenter, waitForRenderIdle, seekForExport, getExportDebugStatus, startExportMode, stopExportMode, renderFrameAt, warmupPlayback })
+async function refreshAssetCalibrations() {
+  const assets = await fetchAssets().catch(() => [])
+  setAssetCalibrations(assets)
+  doRebuild()
+}
+
+defineExpose({ getViewer: () => viewer, toggleTerrain, toggleSceneMode, resetView, focusObject, getViewportCenter, waitForRenderIdle, seekForExport, getExportDebugStatus, startExportMode, stopExportMode, renderFrameAt, warmupPlayback, applyImageryStyle, refreshAssetCalibrations })
 </script>
 
 <style scoped>

@@ -159,6 +159,21 @@ export class ThreePreview {
     this.fitCamera()
   }
 
+  getCameraState(): { pos: [number,number,number]; target: [number,number,number] } {
+    const p = this.camera.position
+    const t = this.controls.target
+    return {
+      pos:    [p.x, p.y, p.z],
+      target: [t.x, t.y, t.z],
+    }
+  }
+
+  setCameraState(state: { pos: [number,number,number]; target: [number,number,number] }) {
+    this.camera.position.set(...state.pos)
+    this.controls.target.set(...state.target)
+    this.controls.update()
+  }
+
   getSnapshot(): string {
     this.renderer.render(this.scene, this.camera)
     return this.renderer.domElement.toDataURL('image/png')

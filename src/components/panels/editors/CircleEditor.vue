@@ -32,6 +32,10 @@
           <label>填充透明度</label>
           <OpacitySlider :model-value="comp.fillOpacity ?? 0.35" @update:model-value="emit('update', { fillOpacity: $event })" />
         </div>
+        <div class="field-row">
+          <label>描边脉冲</label>
+          <input type="checkbox" :checked="!!comp.outlinePulse" @change="emit('update', { outlinePulse: ($event.target as HTMLInputElement).checked })" />
+        </div>
       </div>
     </div>
   </div>

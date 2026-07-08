@@ -4,8 +4,9 @@
 import * as Cesium from 'cesium'
 import type {
   SceneObject, Component, Style, Transform,
-  TrackNode, Keyframe, ComponentProps, ProjectMeta, EasingType, MotionPath, PathInterpolation
+  TrackNode, Keyframe, ComponentProps, ProjectMeta, EasingType, MotionPath, PathInterpolation, ObjectKF, PathConfig
 } from '../types/project'
+import { getObjectStateAtTime } from '../utils/objectState'
 
 // ─── 缓动函数 ─────────────────────────────────────────────
 
@@ -186,14 +187,55 @@ function effectMaterial(type: 'pulse' | 'radar' | 'grid', state: EffectState) {
 }
 
 function lineMaterialKey(comp: import('../types/project').LineComponent): string {
+  if (comp.flow) return 'flow'
   if (comp.dashPattern && comp.dashPattern.length >= 2) return 'dash'
   if (comp.arrowHead && comp.arrowHead !== 'none') return 'arrow'
-  if (comp.glow) return 'glow'
+  if (comp.outline) return 'outline'
   return 'solid'
+}
+
+// 注册流动线自定义 GLSL 材质（只注册一次）
+function registerFlowMaterial() {
+  const cache = (Cesium.Material as any)._materialCache
+  if (cache.getMaterial('FlowLine')) return
+  cache.addMaterial('FlowLine', {
+    fabric: {
+      type: 'FlowLine',
+      uniforms: { color: Cesium.Color.WHITE, speed: 0.4 },
+      source: `
+        czm_material czm_getMaterial(czm_materialInput materialInput) {
+          czm_material m = czm_getDefaultMaterial(materialInput);
+          float u = fract(materialInput.st.x - czm_frameNumber * speed * 0.006);
+          float dash = smoothstep(0.0, 0.06, u) * (1.0 - smoothstep(0.48, 0.54, u));
+          m.diffuse = color.rgb;
+          m.alpha   = color.a * max(dash, 0.18);
+          return m;
+        }
+      `,
+    },
+    translucent: () => true,
+  })
+}
+
+function makeFlowMaterial(state: LineState, speed: number): Cesium.MaterialProperty {
+  registerFlowMaterial()
+  return {
+    isConstant: false,
+    definitionChanged: new Cesium.Event(),
+    getType: () => 'FlowLine',
+    getValue: (_t: Cesium.JulianDate, result: any) => {
+      result = result ?? {}
+      result.color = state.color
+      result.speed = speed
+      return result
+    },
+    equals: (other: unknown) => other === state,
+  } as Cesium.MaterialProperty
 }
 
 function lineMaterial(comp: import('../types/project').LineComponent, state: LineState): Cesium.MaterialProperty | Cesium.Color {
   const key = lineMaterialKey(comp)
+  if (key === 'flow') return makeFlowMaterial(state, comp.flowSpeed ?? 0.4)
   if (key === 'dash') {
     return new Cesium.PolylineDashMaterialProperty({
       color: new Cesium.CallbackProperty(() => state.color, false),
@@ -205,13 +247,6 @@ function lineMaterial(comp: import('../types/project').LineComponent, state: Lin
     return new Cesium.PolylineArrowMaterialProperty(
       new Cesium.CallbackProperty(() => state.color, false)
     )
-  }
-  if (key === 'glow') {
-    return new Cesium.PolylineGlowMaterialProperty({
-      color: new Cesium.CallbackProperty(() => state.color, false),
-      glowPower: comp.glowPower ?? 0.22,
-      taperPower: comp.taperPower ?? 0.8,
-    })
   }
   return new Cesium.ColorMaterialProperty(
     new Cesium.CallbackProperty(() => state.color, false)
@@ -284,6 +319,22 @@ function pointAlongSegment(
     lon: lerp(a.lon, b.lon, t),
     lat: lerp(a.lat, b.lat, t),
   }
+}
+
+function sampleOffsetPolyline(pts: { lon: number; lat: number }[], offsetRightMeters: number): { lon: number; lat: number }[] {
+  if (pts.length < 2) return pts
+  const total = pts.reduce((s, p, i) => i === 0 ? 0 : s + pointDistance(pts[i - 1], p), 0)
+  if (total <= 0) return pts
+  const step = Math.max(total / 150, 300)
+  const result: { lon: number; lat: number }[] = []
+  for (let d = 0; d <= total + step * 0.01; d += step) {
+    const dist = Math.min(d, total)
+    const pt = pointAtDistance(pts, dist)
+    const headingDeg = tangentAtDistance(pts, dist)
+    const perpRad = Cesium.Math.toRadians(headingDeg + 90)
+    result.push(offsetMeters(pt, Math.sin(perpRad) * offsetRightMeters, Math.cos(perpRad) * offsetRightMeters))
+  }
+  return result
 }
 
 function samplePerpendicularMarks(
@@ -881,7 +932,7 @@ function buildInterpolatedLinePoints(
 interface CircleState    { lon: number; lat: number; radius: number; color: Cesium.Color; opacity: number }
 interface RingState      { lon: number; lat: number; radius: number; color: Cesium.Color }
 interface PolygonState   { pts: { lon: number; lat: number }[]; color: Cesium.Color; opacity: number }
-interface LineState      { pts: { lon: number; lat: number }[]; width: number; color: Cesium.Color; dashLength?: number; dashPattern?: number; materialKey?: string }
+interface LineState      { pts: { lon: number; lat: number }[]; width: number; color: Cesium.Color; outlineColor?: Cesium.Color; outlineWidth?: number; dashLength?: number; dashPattern?: number; materialKey?: string }
 interface MarkState      { start: GeoPoint; end: GeoPoint; width: number; color: Cesium.Color }
 interface RailState {
   pts: { lon: number; lat: number }[]
@@ -890,12 +941,13 @@ interface RailState {
   secondaryColor: Cesium.Color
   outlineColor: Cesium.Color
   outlineWidth: number
-  railPattern: 'alternating' | 'sleeper' | 'solid'
+  railPattern: 'alternating' | 'sleeper' | 'solid' | 'double'
   railAlternatingWidth: number
   railAlternatingLength: number
   sleeperColor: Cesium.Color
   sleeperWidth: number
   sleeperLength: number
+  railGauge: number
   patternLength: number
 }
 interface LabelState {
@@ -907,6 +959,13 @@ interface LabelState {
   outlineColor: Cesium.Color
   outlineWidth: number
   font: string
+  visibilityMode: 'fixed' | 'scale' | 'fade' | 'hide'
+  nearDistance: number
+  farDistance: number
+  farScale: number
+  fadeOut: boolean
+  pixelOffsetX: number
+  pixelOffsetY: number
 }
 interface BillboardState { lon: number; lat: number; height: number; color: Cesium.Color }
 interface ModelState     { lon: number; lat: number; height: number; scale: number; orientation: Cesium.Quaternion; color: Cesium.Color }
@@ -929,11 +988,34 @@ interface TacticalTrendState {
   mainColor: Cesium.Color
   outlineColor: Cesium.Color
   outlineWidth: number
+  flow: boolean
+  flowSpeed: number
 }
 
 // entityId → state，供 updateComponent 直接写入
 const stateMap = new Map<string, CircleState | RingState | PolygonState | LineState | MarkState | RailState | LabelState | BillboardState | ModelState | EffectState | TacticalTrendState>()
 const renderSignatureMap = new Map<string, string>()
+
+// 资产校准缓存：assetId → 校准参数（资产库的 scale/rotation/offset）
+interface AssetCalibration {
+  scale: number
+  rotationX: number; rotationY: number; rotationZ: number
+  offsetX: number;   offsetY: number;   offsetZ: number
+}
+const assetCalibrationMap = new Map<string, AssetCalibration>()
+
+export function setAssetCalibrations(
+  assets: { id: string; scale?: number; rotationX?: number; rotationY?: number; rotationZ?: number; offsetX?: number; offsetY?: number; offsetZ?: number }[]
+) {
+  assetCalibrationMap.clear()
+  for (const a of assets) {
+    assetCalibrationMap.set(a.id, {
+      scale:     a.scale     ?? 1,
+      rotationX: a.rotationX ?? 0, rotationY: a.rotationY ?? 0, rotationZ: a.rotationZ ?? 0,
+      offsetX:   a.offsetX   ?? 0, offsetY:   a.offsetY   ?? 0, offsetZ:   a.offsetZ   ?? 0,
+    })
+  }
+}
 
 // trail 动态时间引用，供 CallbackProperty 读取
 const trailTimeRefs = new Map<string, { current: number }>()
@@ -959,10 +1041,14 @@ function resolveModelPlacement(
   comp: import('../types/project').ModelComponent
 ): { lon: number; lat: number; height: number; orientation: Cesium.Quaternion } {
   const anchor = Cesium.Cartesian3.fromDegrees(lon, lat, height)
+  // GLTF（Three.js 预览）→ Cesium ENU 旋转轴映射：
+  //   rotationY（绕 GLTF Y=Up）   → Heading（绕 ENU Z=Up，同向）
+  //   rotationX（绕 GLTF X=East） → -Pitch （绕 ENU X=East，符号相反：Three.js 右手与 Cesium Pitch 方向反）
+  //   rotationZ（绕 GLTF Z=South）→ -Roll  （绕 ENU Y=North 反向轴，取反）
   const hpr = new Cesium.HeadingPitchRoll(
-    Cesium.Math.toRadians((transform.rotation ?? 0) + (comp.rotationZ ?? 0)),
-    Cesium.Math.toRadians((transform as any).pitch ?? 0) + Cesium.Math.toRadians(comp.rotationY ?? 0),
-    Cesium.Math.toRadians(comp.rotationX ?? 0)
+    Cesium.Math.toRadians((transform.rotation ?? 0) + (comp.rotationY ?? 0)),
+    Cesium.Math.toRadians((transform as any).pitch ?? 0) - Cesium.Math.toRadians(comp.rotationX ?? 0),
+    Cesium.Math.toRadians(-(comp.rotationZ ?? 0))
   )
   const localOffset = new Cesium.Cartesian3(comp.offsetX ?? 0, comp.offsetY ?? 0, comp.offsetZ ?? 0)
   const rotatedOffset = Cesium.Matrix3.multiplyByVector(
@@ -994,16 +1080,24 @@ function iconColor(comp: import('../types/project').IconComponent, resolvedStyle
   }
 }
 
-// 模型颜色：comp.color 优先，否则用 resolvedStyle.color；无颜色时用白色（highlight 模式下白色=不改变原色）
+// 模型颜色：仅使用 comp.color（不继承对象样式色），未设色则返回白色（highlight 模式白色=保留原贴图）
+// brightness > 1 通过让 RGB > 1 提亮（Cesium HIGHLIGHT 模式乘法，>1 可超出原始亮度）
 function modelColor(comp: import('../types/project').ModelComponent, resolvedStyle: Style | undefined): Cesium.Color {
-  const hex = comp.color ?? resolvedStyle?.color
+  const hex = comp.color
   const opacity = comp.opacity ?? resolvedStyle?.opacity ?? 1
-  if (!hex) return Cesium.Color.WHITE.withAlpha(opacity)
-  try {
-    return Cesium.Color.fromCssColorString(hex).withAlpha(opacity)
-  } catch {
-    return Cesium.Color.WHITE.withAlpha(opacity)
+  const b = Math.max(0, comp.brightness ?? 1)
+  let base: Cesium.Color
+  if (!hex) {
+    base = new Cesium.Color(b, b, b, opacity)   // 无叠加色：纯亮度控制
+  } else {
+    try {
+      const c = Cesium.Color.fromCssColorString(hex)
+      base = new Cesium.Color(c.red * b, c.green * b, c.blue * b, opacity)
+    } catch {
+      base = new Cesium.Color(b, b, b, opacity)
+    }
   }
+  return base
 }
 
 function cesiumColorBlendMode(mode?: string): Cesium.ColorBlendMode {
@@ -1136,36 +1230,88 @@ function createComponent(
       if (pts.length < 2) break
       const id    = `${entityIdPrefix}:line`
       const color = compColor(comp.color, resolvedStyle)
-      const state: LineState = { pts: [...pts], width: componentProps.width ?? comp.width ?? 2, color, materialKey: lineMaterialKey(comp) }
+      const matKey = lineMaterialKey(comp)
+      const state: LineState = {
+        pts: [...pts],
+        width: componentProps.width ?? comp.width ?? 2,
+        color,
+        outlineColor:  matKey === 'outline' ? Cesium.Color.fromCssColorString(comp.outlineColor ?? '#000000') : undefined,
+        outlineWidth:  matKey === 'outline' ? (comp.outlineWidth ?? 4) : undefined,
+        materialKey: matKey,
+      }
       stateMap.set(id, state)
-      viewer.entities.add({
-        id,
-        polyline: {
-          positions: new Cesium.CallbackProperty(() =>
-            Cesium.Cartesian3.fromDegreesArray(state.pts.flatMap(p => [p.lon, p.lat])), false),
-          width: new Cesium.CallbackProperty(() => state.width, false),
-          material: lineMaterial(comp, state),
-          clampToGround: true,
-        }
-      })
+
+      const posCallback = new Cesium.CallbackProperty(() =>
+        Cesium.Cartesian3.fromDegreesArray(state.pts.flatMap(p => [p.lon, p.lat])), false)
+
+      // glow / outline / flow 不支持 clampToGround，用 height=0 非贴地模式
+      const nonClampPositions = new Cesium.CallbackProperty(() =>
+        Cesium.Cartesian3.fromDegreesArrayHeights(state.pts.flatMap(p => [p.lon, p.lat, 0])), false)
+
+      if (matKey === 'flow') {
+        viewer.entities.add({
+          id,
+          polyline: {
+            positions: nonClampPositions,
+            width: new Cesium.CallbackProperty(() => state.width, false),
+            material: lineMaterial(comp, state),
+            clampToGround: false,
+          }
+        })
+      } else if (matKey === 'outline') {
+        viewer.entities.add({
+          id,
+          polyline: {
+            positions: nonClampPositions,
+            width: new Cesium.CallbackProperty(() => state.width, false),
+            material: new Cesium.PolylineOutlineMaterialProperty({
+              color: new Cesium.CallbackProperty(() => state.color, false),
+              outlineColor: new Cesium.CallbackProperty(() => state.outlineColor ?? Cesium.Color.BLACK, false),
+              outlineWidth: new Cesium.CallbackProperty(() => state.outlineWidth ?? 4, false),
+            }),
+            clampToGround: false,
+          }
+        })
+      } else {
+        viewer.entities.add({
+          id,
+          polyline: {
+            positions: posCallback,
+            width: new Cesium.CallbackProperty(() => state.width, false),
+            material: lineMaterial(comp, state),
+            clampToGround: true,
+          }
+        })
+      }
       break
     }
 
     case 'label': {
       const id         = `${entityIdPrefix}:label`
+      const symbolChar = comp.symbol
+      const isSymbol   = !!symbolChar
       const labelColor = comp.color
         ? Cesium.Color.fromCssColorString(comp.color)
         : Cesium.Color.WHITE
-      const outlineWidth = Math.max(comp.outlineWidth ?? 0, 0)
+      const outlineWidth = Math.max(comp.outlineWidth ?? (isSymbol ? 2 : 0), 0)
+      const fontWeight   = comp.fontWeight ?? (isSymbol ? 700 : 400)
+      const fontSize     = componentProps.fontSize ?? comp.fontSize ?? (isSymbol ? 30 : 14)
       const state: LabelState = {
         lon,
         lat,
         height: transform.height ?? 0,
-        text: componentProps.labelText ?? comp.text,
+        text: isSymbol ? symbolChar! : (componentProps.labelText ?? comp.text),
         color: labelColor,
         outlineColor: Cesium.Color.fromCssColorString(comp.outlineColor ?? '#111111'),
         outlineWidth,
-        font: `${componentProps.fontSize ?? comp.fontSize ?? 14}px sans-serif`,
+        font: `${fontWeight} ${fontSize}px sans-serif`,
+        visibilityMode: comp.visibilityMode ?? 'fixed',
+        nearDistance: comp.nearDistance ?? 50000,
+        farDistance:  comp.farDistance  ?? 650000,
+        farScale:     comp.farScale     ?? 0.45,
+        fadeOut:      comp.fadeOut      ?? false,
+        pixelOffsetX: comp.offset?.x ?? 0,
+        pixelOffsetY: comp.offset?.y ?? 0,
       }
       stateMap.set(id, state)
       viewer.entities.add({
@@ -1180,34 +1326,49 @@ function createComponent(
           outlineWidth: new Cesium.CallbackProperty(() => state.outlineWidth, false),
           style: new Cesium.CallbackProperty(() =>
             state.outlineWidth > 0 ? Cesium.LabelStyle.FILL_AND_OUTLINE : Cesium.LabelStyle.FILL, false) as any,
-          pixelOffset: new Cesium.Cartesian2(comp.offset?.x ?? 0, comp.offset?.y ?? 0),
+          pixelOffset: new Cesium.CallbackProperty(() => new Cesium.Cartesian2(state.pixelOffsetX, state.pixelOffsetY), false),
           verticalOrigin: Cesium.VerticalOrigin.CENTER,
           horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
           showBackground: comp.background ?? false,
           backgroundColor: new Cesium.Color(0, 0, 0, 0.5),
+          scaleByDistance: new Cesium.CallbackProperty(() => {
+            if (state.visibilityMode === 'fixed' || state.visibilityMode === 'hide') return new Cesium.NearFarScalar(0, 1, 1e15, 1)
+            return new Cesium.NearFarScalar(state.nearDistance, 1.0, state.farDistance, state.farScale)
+          }, false) as any,
+          translucencyByDistance: new Cesium.CallbackProperty(() => {
+            if (state.visibilityMode === 'hide')  return new Cesium.NearFarScalar(state.nearDistance, 1.0, state.farDistance, 0.0)
+            if (!state.fadeOut) return new Cesium.NearFarScalar(0, 1, 1e15, 1)
+            return new Cesium.NearFarScalar(state.farDistance, 1.0, state.farDistance * 1.3, 0.0)
+          }, false) as any,
         }
       })
       break
     }
 
-    case 'symbol': {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    case 'symbol' as any: {
+      // backward compat: legacy symbol component type in existing project data
+      const c = comp as any
       const id = `${entityIdPrefix}:symbol`
-      const labelColor = comp.color
-        ? Cesium.Color.fromCssColorString(comp.color)
-        : resolveColor(resolvedStyle)
-      const outlineColor = comp.outlineColor
-        ? Cesium.Color.fromCssColorString(comp.outlineColor)
-        : Cesium.Color.BLACK
+      const labelColor = c.color ? Cesium.Color.fromCssColorString(c.color) : resolveColor(resolvedStyle)
+      const outlineColor = c.outlineColor ? Cesium.Color.fromCssColorString(c.outlineColor) : Cesium.Color.BLACK
       const state: LabelState = {
         lon,
         lat,
         height: transform.height ?? 0,
-        text: componentProps.text ?? comp.symbol,
+        text: componentProps.text ?? c.symbol,
         color: labelColor,
         outlineColor,
-        outlineWidth: comp.outlineWidth ?? 2,
-        font: `${comp.fontWeight ?? 700} ${componentProps.fontSize ?? comp.fontSize ?? 30}px sans-serif`,
+        outlineWidth: c.outlineWidth ?? 2,
+        font: `${c.fontWeight ?? 700} ${componentProps.fontSize ?? c.fontSize ?? 30}px sans-serif`,
+        visibilityMode: c.visibilityMode ?? 'fixed',
+        nearDistance: c.nearDistance ?? 50000,
+        farDistance:  c.farDistance  ?? 650000,
+        farScale:     c.farScale     ?? 0.45,
+        fadeOut:      c.fadeOut      ?? false,
+        pixelOffsetX: c.offset?.x   ?? 0,
+        pixelOffsetY: c.offset?.y   ?? 0,
       }
       stateMap.set(id, state)
       viewer.entities.add({
@@ -1222,14 +1383,23 @@ function createComponent(
           outlineWidth: new Cesium.CallbackProperty(() => state.outlineWidth, false),
           style: new Cesium.CallbackProperty(() =>
             state.outlineWidth > 0 ? Cesium.LabelStyle.FILL_AND_OUTLINE : Cesium.LabelStyle.FILL, false) as any,
-          pixelOffset: new Cesium.Cartesian2(comp.offset?.x ?? 0, comp.offset?.y ?? 0),
+          pixelOffset: new Cesium.CallbackProperty(() => new Cesium.Cartesian2(state.pixelOffsetX, state.pixelOffsetY), false),
           verticalOrigin: Cesium.VerticalOrigin.CENTER,
           horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
           disableDepthTestDistance: Number.POSITIVE_INFINITY,
-          showBackground: comp.background ?? false,
-          backgroundColor: comp.backgroundColor
-            ? Cesium.Color.fromCssColorString(comp.backgroundColor).withAlpha(0.55)
+          showBackground: c.background ?? false,
+          backgroundColor: c.backgroundColor
+            ? Cesium.Color.fromCssColorString(c.backgroundColor).withAlpha(0.55)
             : new Cesium.Color(0, 0, 0, 0.5),
+          scaleByDistance: new Cesium.CallbackProperty(() => {
+            if (state.visibilityMode === 'fixed' || state.visibilityMode === 'hide') return new Cesium.NearFarScalar(0, 1, 1e15, 1)
+            return new Cesium.NearFarScalar(state.nearDistance, 1.0, state.farDistance, state.farScale)
+          }, false) as any,
+          translucencyByDistance: new Cesium.CallbackProperty(() => {
+            if (state.visibilityMode === 'hide')  return new Cesium.NearFarScalar(state.nearDistance, 1.0, state.farDistance, 0.0)
+            if (!state.fadeOut) return new Cesium.NearFarScalar(0, 1, 1e15, 1)
+            return new Cesium.NearFarScalar(state.farDistance, 1.0, state.farDistance * 1.3, 0.0)
+          }, false) as any,
         }
       })
       break
@@ -1245,7 +1415,7 @@ function createComponent(
       const color = compColor(comp.color, resolvedStyle)
       const coreColor = Cesium.Color.fromCssColorString(comp.secondaryColor ?? '#f5f5f5')
       const outlineColor = Cesium.Color.fromCssColorString(comp.outlineColor ?? '#111111')
-      const railPattern = (comp as any).railPattern ?? 'alternating'
+      const railPattern = (comp.railPattern ?? 'alternating') as RailState['railPattern']
       const railCoreWidth = Math.max(comp.width ?? 2.5, 2.25)
       const outlineStroke = Math.max(comp.outlineWidth ?? 1.25, 0)
       const outerWidth = Math.max(railCoreWidth + outlineStroke * 2, railCoreWidth)
@@ -1266,30 +1436,33 @@ function createComponent(
         sleeperColor: Cesium.Color.fromCssColorString(comp.sleeperColor ?? comp.color ?? '#111111'),
         sleeperWidth: comp.sleeperWidth ?? 2.2,
         sleeperLength: comp.sleeperLength ?? 18,
-        patternLength: comp.dashLength ?? 18,
+        railGauge: comp.railGauge ?? comp.sleeperLength ?? 18,
+        patternLength: comp.patternLength ?? comp.dashLength ?? 18,
       }
       stateMap.set(id, state)
-      viewer.entities.add({
-        id,
-        polyline: {
-          positions: new Cesium.CallbackProperty(() =>
-            Cesium.Cartesian3.fromDegreesArray(state.pts.flatMap(p => [p.lon, p.lat])), false),
-          width: new Cesium.CallbackProperty(() => state.width, false),
-          material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => state.color, false)),
-          clampToGround: true,
-        }
-      })
-      viewer.entities.add({
-        id: `${id}:core`,
-        polyline: {
-          positions: new Cesium.CallbackProperty(() =>
-            Cesium.Cartesian3.fromDegreesArray(state.pts.flatMap(p => [p.lon, p.lat])), false),
-          width: new Cesium.CallbackProperty(() => Math.max(state.width - state.outlineWidth * 2, 2.25), false),
-          material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => state.secondaryColor, false)),
-          clampToGround: true,
-          zIndex: 1,
-        }
-      })
+      if (state.railPattern !== 'double') {
+        viewer.entities.add({
+          id,
+          polyline: {
+            positions: new Cesium.CallbackProperty(() =>
+              Cesium.Cartesian3.fromDegreesArray(state.pts.flatMap(p => [p.lon, p.lat])), false),
+            width: new Cesium.CallbackProperty(() => state.width, false),
+            material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => state.color, false)),
+            clampToGround: true,
+          }
+        })
+        viewer.entities.add({
+          id: `${id}:core`,
+          polyline: {
+            positions: new Cesium.CallbackProperty(() =>
+              Cesium.Cartesian3.fromDegreesArray(state.pts.flatMap(p => [p.lon, p.lat])), false),
+            width: new Cesium.CallbackProperty(() => Math.max(state.width - state.outlineWidth * 2, 2.25), false),
+            material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => state.secondaryColor, false)),
+            clampToGround: true,
+            zIndex: 1,
+          }
+        })
+      }
       if (state.railPattern === 'alternating') {
         const blackSegments = sampleAlternatingPolylineSegments(state.pts, state.railAlternatingLength * 220)
         blackSegments.forEach((segment, segmentIndex) => {
@@ -1315,6 +1488,55 @@ function createComponent(
             clampToGround: true,
             zIndex: 2,
           }
+        })
+      } else if (state.railPattern === 'double') {
+        // 双轨枕木：两条平行轨 + 枕木横条
+        const gaugeMeters  = Math.max(250, state.railGauge * 180)
+        const spacingMeters = Math.max(250, state.patternLength * 180)
+        const sleeperLengthMeters = Math.max(gaugeMeters, state.sleeperLength * 180)
+        const totalMeters  = state.pts.reduce((sum, p, i) => i === 0 ? 0 : sum + pointDistance(state.pts[i - 1], p), 0)
+        const safeSpacing  = Math.max(spacingMeters, totalMeters / 500)
+        viewer.entities.add({
+          id: `${id}:double:left`,
+          polyline: {
+            positions: new Cesium.CallbackProperty(() => {
+              const leftRail = sampleOffsetPolyline(state.pts, -Math.max(250, state.railGauge * 180) / 2)
+              return Cesium.Cartesian3.fromDegreesArray(leftRail.flatMap(p => [p.lon, p.lat]))
+            }, false),
+            width: new Cesium.CallbackProperty(() => Math.max(state.width - state.outlineWidth * 2, 1.8), false),
+            material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => state.color, false)),
+            clampToGround: true,
+            zIndex: 2,
+          }
+        })
+        viewer.entities.add({
+          id: `${id}:double:right`,
+          polyline: {
+            positions: new Cesium.CallbackProperty(() => {
+              const rightRail = sampleOffsetPolyline(state.pts, Math.max(250, state.railGauge * 180) / 2)
+              return Cesium.Cartesian3.fromDegreesArray(rightRail.flatMap(p => [p.lon, p.lat]))
+            }, false),
+            width: new Cesium.CallbackProperty(() => Math.max(state.width - state.outlineWidth * 2, 1.8), false),
+            material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => state.color, false)),
+            clampToGround: true,
+            zIndex: 2,
+          }
+        })
+        const sleepers = samplePerpendicularMarks(state.pts, safeSpacing, sleeperLengthMeters).slice(0, 500)
+        sleepers.forEach((sleeper, sleeperIndex) => {
+          viewer.entities.add({
+            id: `${id}:double:sleeper:${sleeperIndex}`,
+            polyline: {
+              positions: Cesium.Cartesian3.fromDegreesArray([
+                sleeper.start.lon, sleeper.start.lat,
+                sleeper.end.lon, sleeper.end.lat,
+              ]),
+              width: new Cesium.CallbackProperty(() => Math.max(state.sleeperWidth, 0.2), false),
+              material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => state.sleeperColor, false)),
+              clampToGround: true,
+              zIndex: 1,
+            }
+          })
         })
       } else {
         const sleeperSpacingMeters = Math.max(250, state.patternLength * 180)
@@ -1451,8 +1673,25 @@ function createComponent(
     case 'model': {
       if (!comp.assetId) break
       const id = `${entityIdPrefix}:model`
-      const initScale = (comp.scale ?? 1) * (transform.scale ?? 1)
-      const placed = resolveModelPlacement(lon, lat, transform.height ?? 0, transform, comp)
+
+      // 叠加资产校准：asset 库的校准是"基准"，场景对象的设置是"追加"
+      const cal = assetCalibrationMap.get(comp.assetId)
+      const assetScale = cal?.scale ?? 1
+      const initScale  = assetScale * (comp.scale ?? 1) * (transform.scale ?? 1)
+
+      // 合并旋转（度数相加）和偏移
+      // 注意：asset.offsetY 是 GLTF Y-up 方向（垂直），映射到 Cesium ENU 的 offsetZ（Up=Z）
+      const blendedComp = cal ? {
+        ...comp,
+        rotationX: (comp.rotationX ?? 0) + cal.rotationX,
+        rotationY: (comp.rotationY ?? 0) + cal.rotationY,
+        rotationZ: (comp.rotationZ ?? 0) + cal.rotationZ,
+        offsetX:   (comp.offsetX   ?? 0) + cal.offsetX,
+        offsetY:   (comp.offsetY   ?? 0) + cal.offsetZ,   // ENU Y = North
+        offsetZ:   (comp.offsetZ   ?? 0) + cal.offsetY,   // ENU Z = Up ← asset offsetY 垂直抬升
+      } : comp
+
+      const placed = resolveModelPlacement(lon, lat, transform.height ?? 0, transform, blendedComp)
       const initColor = modelColor(comp, resolvedStyle)
       const state: ModelState = {
         lon: placed.lon,
@@ -1716,7 +1955,7 @@ function buildTrendArrowGeometry(
     const cur  = sections[i]
     const next = sections[i + 1]
     const tMid = (i + 0.5) / (sections.length - 1)
-    const alpha = 0.04 + smoothstep(tMid) * 0.74
+    const alpha = 0.10 + smoothstep(tMid) * 0.55
     bodyBands.push({
       alpha,
       polygon: [cur.left, next.left, next.right, cur.right],
@@ -1789,6 +2028,7 @@ function createTacticalComponent(
     })
     if (!geo) return
 
+    const nBands = geo.bodyBands.length
     const state: TacticalTrendState = {
       bands: geo.bodyBands,
       head: geo.head,
@@ -1796,10 +2036,14 @@ function createTacticalComponent(
       mainColor,
       outlineColor,
       outlineWidth,
+      flow:      componentProps.flow      !== undefined ? !!componentProps.flow      : (comp.flow ?? false),
+      flowSpeed: componentProps.flowSpeed !== undefined ? componentProps.flowSpeed    : (comp.flowSpeed ?? 0.6),
     }
     stateMap.set(`${prefix}:trend`, state)
 
     geo.bodyBands.forEach((band, i) => {
+      // tMid: 0 = 尾部，1 = 箭头颈部
+      const tMid = (i + 0.5) / nBands
       viewer.entities.add({
         id: `${prefix}:band:${i}`,
         polygon: {
@@ -1808,7 +2052,17 @@ function createTacticalComponent(
               Cesium.Cartesian3.fromDegreesArray((state.bands[i]?.polygon ?? band.polygon).flatMap(p => [p.lon, p.lat]))
             ), false),
           material: new Cesium.ColorMaterialProperty(
-            new Cesium.CallbackProperty(() => state.mainColor.withAlpha(state.bands[i]?.alpha ?? band.alpha), false)
+            new Cesium.CallbackProperty(() => {
+              const base = state.bands[i]?.alpha ?? band.alpha
+              if (!state.flow) return state.mainColor.withAlpha(base)
+              // 单个高斯脉冲从尾向头流动，叠加在暗底上
+              const t = performance.now() * 0.001 * state.flowSpeed
+              const cyclePos = t % 1.0
+              const dist = tMid - cyclePos
+              const wrapped = dist - Math.round(dist)
+              const pulse = Math.exp(-wrapped * wrapped / 0.04)
+              return state.mainColor.withAlpha(Math.min(0.92, base * 0.4 + 0.06 + pulse * 0.80))
+            }, false)
           ),
           outline: false,
         }
@@ -1821,7 +2075,16 @@ function createTacticalComponent(
           new Cesium.PolygonHierarchy(
             Cesium.Cartesian3.fromDegreesArray(state.head.flatMap(p => [p.lon, p.lat]))
           ), false),
-        material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => state.mainColor.withAlpha(0.86), false)),
+        material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(() => {
+          if (!state.flow) return state.mainColor.withAlpha(0.86)
+          // 头部 tMid=1.05，与身体最后一段 Gaussian 脉冲连续
+          const t = performance.now() * 0.001 * state.flowSpeed
+          const cyclePos = t % 1.0
+          const dist = 1.05 - cyclePos
+          const wrapped = dist - Math.round(dist)
+          const pulse = Math.exp(-wrapped * wrapped / 0.04)
+          return state.mainColor.withAlpha(Math.min(0.96, 0.32 + pulse * 0.80))
+        }, false)),
         outline: false,
       }
     })
@@ -1928,6 +2191,12 @@ function updateComponent(
       })
       state.width = componentProps.width ?? comp.width ?? 2
       state.color = compColor(comp.color, resolvedStyle)
+      if (state.outlineColor !== undefined) {
+        state.outlineColor = Cesium.Color.fromCssColorString(comp.outlineColor ?? '#000000')
+      }
+      if (state.outlineWidth !== undefined) {
+        state.outlineWidth = comp.outlineWidth ?? 4
+      }
       const nextKey = lineMaterialKey(comp)
       if (state.materialKey !== nextKey) {
         removeComponentEntities(viewer, entityIdPrefix)
@@ -1940,32 +2209,49 @@ function updateComponent(
     case 'label': {
       const state = stateMap.get(`${entityIdPrefix}:label`) as LabelState | undefined
       if (!state) return
+      const symbolChar = comp.symbol
+      const isSymbol   = !!symbolChar
+      const fontWeight = comp.fontWeight ?? (isSymbol ? 700 : 400)
+      const fontSize   = componentProps.fontSize ?? comp.fontSize ?? (isSymbol ? 30 : 14)
       state.lon    = lon
       state.lat    = lat
       state.height = transform.height ?? 0
-      state.text   = componentProps.labelText ?? comp.text
+      state.text   = isSymbol ? symbolChar! : (componentProps.labelText ?? comp.text)
       state.color  = comp.color ? Cesium.Color.fromCssColorString(comp.color) : Cesium.Color.WHITE
       state.outlineColor = Cesium.Color.fromCssColorString(comp.outlineColor ?? '#111111')
-      state.outlineWidth = Math.max(comp.outlineWidth ?? 0, 0)
-      state.font = `${componentProps.fontSize ?? comp.fontSize ?? 14}px sans-serif`
+      state.outlineWidth = Math.max(comp.outlineWidth ?? (isSymbol ? 2 : 0), 0)
+      state.font = `${fontWeight} ${fontSize}px sans-serif`
+      state.visibilityMode = comp.visibilityMode ?? 'fixed'
+      state.nearDistance   = comp.nearDistance ?? 50000
+      state.farDistance    = comp.farDistance  ?? 650000
+      state.farScale       = comp.farScale     ?? 0.45
+      state.fadeOut        = comp.fadeOut      ?? false
+      state.pixelOffsetX   = comp.offset?.x    ?? 0
+      state.pixelOffsetY   = comp.offset?.y    ?? 0
       break
     }
 
-    case 'symbol': {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    case 'symbol' as any: {
+      // backward compat: legacy symbol component type in existing project data
+      const c = comp as any
       const state = stateMap.get(`${entityIdPrefix}:symbol`) as LabelState | undefined
       if (!state) return
       state.lon    = lon
       state.lat    = lat
       state.height = transform.height ?? 0
-      state.text   = componentProps.text ?? comp.symbol
-      state.color = comp.color
-        ? Cesium.Color.fromCssColorString(comp.color)
-        : resolveColor(resolvedStyle)
-      state.outlineColor = comp.outlineColor
-        ? Cesium.Color.fromCssColorString(comp.outlineColor)
-        : Cesium.Color.BLACK
-      state.outlineWidth = Math.max(comp.outlineWidth ?? 2, 0)
-      state.font = `${comp.fontWeight ?? 700} ${componentProps.fontSize ?? comp.fontSize ?? 30}px sans-serif`
+      state.text   = componentProps.text ?? c.symbol
+      state.color  = c.color ? Cesium.Color.fromCssColorString(c.color) : resolveColor(resolvedStyle)
+      state.outlineColor = c.outlineColor ? Cesium.Color.fromCssColorString(c.outlineColor) : Cesium.Color.BLACK
+      state.outlineWidth = Math.max(c.outlineWidth ?? 2, 0)
+      state.font = `${c.fontWeight ?? 700} ${componentProps.fontSize ?? c.fontSize ?? 30}px sans-serif`
+      state.visibilityMode = c.visibilityMode ?? 'fixed'
+      state.nearDistance   = c.nearDistance   ?? 50000
+      state.farDistance    = c.farDistance    ?? 650000
+      state.farScale       = c.farScale       ?? 0.45
+      state.fadeOut        = c.fadeOut        ?? false
+      state.pixelOffsetX   = c.offset?.x     ?? 0
+      state.pixelOffsetY   = c.offset?.y     ?? 0
       break
     }
 
@@ -1973,22 +2259,11 @@ function updateComponent(
       const state = stateMap.get(`${entityIdPrefix}:railway`) as RailState | undefined
       if (!state) return
       if (!comp.points?.length || comp.points.length < 2) return
-      if (componentProps.points || componentProps.drawProgress !== undefined) {
-        removeComponentEntities(viewer, entityIdPrefix)
-        createComponent(viewer, comp, transform, resolvedStyle, componentProps, entityIdPrefix)
-      } else {
-        state.color = Cesium.Color.fromCssColorString(comp.outlineColor ?? '#111111')
-        state.secondaryColor = Cesium.Color.fromCssColorString(comp.secondaryColor ?? '#f5f5f5')
-        state.outlineColor = state.color
-        state.outlineWidth = Math.max(comp.outlineWidth ?? 1.25, 0)
-        state.width = Math.max((comp.width ?? 2.5) + state.outlineWidth * 2, comp.width ?? 2.5)
-        state.railAlternatingWidth = Math.max(
-          Math.min(comp.railAlternatingWidth ?? Math.max((comp.width ?? 2.5) - 0.15, (comp.width ?? 2.5) * 0.96), comp.width ?? 2.5),
-          1.25
-        )
-        state.sleeperColor = Cesium.Color.fromCssColorString(comp.sleeperColor ?? comp.color ?? '#111111')
-        state.sleeperWidth = comp.sleeperWidth ?? 2.2
-      }
+      // Pattern segments (alternating) and sleepers (double) are static entities created once;
+      // they cannot be patched in place. Always recreate so path/length/color changes take effect.
+      removeComponentEntities(viewer, entityIdPrefix)
+      createComponent(viewer, comp, transform, resolvedStyle, componentProps, entityIdPrefix)
+      renderSignatureMap.set(entityIdPrefix, componentRenderSignature(comp, transform, resolvedStyle, componentProps))
       break
     }
 
@@ -2053,11 +2328,21 @@ function updateComponent(
     case 'model': {
       const state = stateMap.get(`${entityIdPrefix}:model`) as ModelState | undefined
       if (!state) return
-      const placed = resolveModelPlacement(lon, lat, transform.height ?? 0, transform, comp)
+      const calU = assetCalibrationMap.get(comp.assetId)
+      const blendedCompU = calU ? {
+        ...comp,
+        rotationX: (comp.rotationX ?? 0) + calU.rotationX,
+        rotationY: (comp.rotationY ?? 0) + calU.rotationY,
+        rotationZ: (comp.rotationZ ?? 0) + calU.rotationZ,
+        offsetX:   (comp.offsetX   ?? 0) + calU.offsetX,
+        offsetY:   (comp.offsetY   ?? 0) + calU.offsetZ,
+        offsetZ:   (comp.offsetZ   ?? 0) + calU.offsetY,
+      } : comp
+      const placed = resolveModelPlacement(lon, lat, transform.height ?? 0, transform, blendedCompU)
       state.lon    = placed.lon
       state.lat    = placed.lat
       state.height = placed.height
-      state.scale  = (comp.scale ?? 1) * (transform.scale ?? 1)
+      state.scale  = (calU?.scale ?? 1) * (comp.scale ?? 1) * (transform.scale ?? 1)
       state.orientation = placed.orientation
       state.color = modelColor(comp, resolvedStyle)
       break
@@ -2098,6 +2383,9 @@ function updateComponent(
         state.mainColor = mainColor
         state.outlineColor = outlineColor
         state.outlineWidth = comp.outlineWidth ?? 2
+        // componentProps.flow 来自关键帧，优先级高于 comp.flow（属性面板）
+        state.flow      = componentProps.flow      !== undefined ? !!componentProps.flow      : (comp.flow ?? false)
+        state.flowSpeed = componentProps.flowSpeed !== undefined ? componentProps.flowSpeed    : (comp.flowSpeed ?? 0.6)
         setEntitiesByPrefix(viewer, entityIdPrefix, true)
       }
       break
@@ -2131,85 +2419,83 @@ function updateComponent(
 }
 
 // ─── 渲染单个对象（递归） ─────────────────────────────────
+// followParent=true 的子对象在渲染时叠加父对象相对于其静态基准（transform.lon/lat）的移动增量，
+// 实现关键帧路径运动时编队整体跟随父对象。
 
 function renderObject(
   viewer: Cesium.Viewer,
   obj: SceneObject,
   currentTime: number,
   parentStyle: Style | undefined,
-  parentTransform: Transform | undefined,
   mode: 'create' | 'update',
   visibleIds: Set<string>,
-  showAllObjects = false
+  showAllObjects = false,
+  parentDelta?: { dLon: number; dLat: number }
 ) {
   if (obj.space === 'screen') {
+    // screen 空间对象无世界坐标，不向子对象传递增量
     obj.children?.forEach(child => {
-      renderObject(viewer, child, currentTime, parentStyle, parentTransform, mode, visibleIds, showAllObjects)
+      renderObject(viewer, child, currentTime, parentStyle, mode, visibleIds, showAllObjects)
     })
     return
   }
 
-  const node = getActiveTrackNode(obj, currentTime)
-  const hasTrack = !!obj.track?.length
+  const hasKfs = !!(obj.keyframes?.length) || !!(obj.track?.length)
 
   // 收集所有 entity id（用于 update 模式的 show 控制）
   const entityIds = collectEntityIds(obj)
 
-  if (hasTrack && !node && !showAllObjects) {
+  const state = getObjectStateAtTime(obj, currentTime)
+
+  // 若 followParent，将父对象的移动增量叠加到当前对象的渲染坐标
+  const { transform: stateTransform, style } = state
+  const followsParent = !!parentDelta
+    && obj.followParent !== false
+    && obj.follow?.position !== false
+    && obj.space !== 'camera'
+  // followParent=true 时位置严格由 obj.transform（用户设定的静态基准）+ parentDelta 决定，
+  // 完全忽略子对象自身的位置关键帧，避免双重叠加。
+  const transform: Transform = followsParent
+    ? { ...stateTransform, lon: (obj.transform.lon ?? 0) + parentDelta!.dLon, lat: (obj.transform.lat ?? 0) + parentDelta!.dLat }
+    : stateTransform
+
+  // 计算传递给子对象的增量：当前有效位置相对于静态基准的偏移
+  const baseLon = obj.transform?.lon ?? 0
+  const baseLat = obj.transform?.lat ?? 0
+  const curLon = transform.lon ?? baseLon
+  const curLat = transform.lat ?? baseLat
+  const childDelta = (curLon !== baseLon || curLat !== baseLat)
+    ? { dLon: curLon - baseLon, dLat: curLat - baseLat }
+    : undefined
+
+  if (!state.visible && !showAllObjects) {
     if (mode === 'update') {
       hideOwnEntities(viewer, obj)
     }
     obj.children?.forEach(child => {
-      renderObject(viewer, child, currentTime, parentStyle, parentTransform, mode, visibleIds, showAllObjects)
+      renderObject(viewer, child, currentTime, parentStyle, mode, visibleIds, showAllObjects, childDelta)
     })
     return
   }
 
   for (const id of entityIds) visibleIds.add(id)
 
-  const relativeTime = node ? currentTime - node.startTime : 0
-  const { transform, style, componentProps: resolvedComponentProps } = node
-    ? computeNodeState(node, obj.transform, obj.style, relativeTime)
-    : { transform: obj.transform, style: obj.style, componentProps: {} }
-  const componentProps = showAllObjects && hasTrack
-    ? { ...resolvedComponentProps, drawProgress: undefined }
-    : resolvedComponentProps
-
-  // motion 路径：有路径点，且（无父对象 或 follow.position=false）时生效
-  const followPos = obj.follow?.position !== false
-  let finalTransform = transform
-  const hasMotion = !!node?.motion?.points?.length && (!parentTransform || !followPos)
-  if (hasMotion) {
-    const progress = node!.duration > 0 ? relativeTime / node!.duration : 0
-    const pos = interpolateOnPath(node!.motion!, progress)
-    finalTransform = {
-      ...transform,
-      lon:    pos.lon,
-      lat:    pos.lat,
-      height: pos.height,
-      ...(pos.heading !== undefined && node!.motion!.followHeading
-        ? { rotation: pos.heading }
-        : {}),
-      ...(pos.pitch !== undefined && node!.motion!.followHeading
-        ? { pitch: pos.pitch }
-        : {}),
-    }
+  const flatComponentProps: ComponentProps = {}
+  for (const [, props] of state.componentProps) {
+    Object.assign(flatComponentProps, props)
   }
+  const componentProps: ComponentProps = showAllObjects && hasKfs
+    ? { ...flatComponentProps, drawProgress: undefined }
+    : flatComponentProps
 
-  // offset 插值：有父对象 + follow.position=true + 无 motion 时才用
-  const offsetAtTime = (node && parentTransform && followPos)
-    ? computeOffsetAtTime(node, relativeTime)
-    : null
-
-  const worldTransform = resolveWorldTransform(finalTransform, obj, parentTransform, offsetAtTime, hasMotion)
-  const resolvedStyle  = mergeStyle(parentStyle, style)
+  const resolvedStyle = mergeStyle(parentStyle, style)
 
   obj.components?.forEach((comp, i) => {
     const prefix = `${obj.id}:${i}`
     if (mode === 'create') {
-      createComponent(viewer, comp, worldTransform, resolvedStyle, componentProps, prefix)
+      createComponent(viewer, comp, transform, resolvedStyle, componentProps, prefix)
       if (isComplexStaticComponent(comp.type)) {
-        renderSignatureMap.set(prefix, componentRenderSignature(comp, worldTransform, resolvedStyle, componentProps))
+        renderSignatureMap.set(prefix, componentRenderSignature(comp, transform, resolvedStyle, componentProps))
       }
     } else {
       const entity = viewer.entities.getById(getMainEntityId(comp, prefix))
@@ -2219,27 +2505,22 @@ function renderObject(
             const e = viewer.entities.getById(`${prefix}:ring:${ri}`)
             if (e) e.show = true
           })
-        } else if (comp.type === 'tactical') {
-          // tactical 由多个 entity 组成，全部恢复
-          setEntitiesByPrefix(viewer, prefix, true)
-        } else if (comp.type === 'railway') {
-          setEntitiesByPrefix(viewer, prefix, true)
-        } else if (comp.type === 'blockade') {
+        } else if (comp.type === 'tactical' || comp.type === 'railway' || comp.type === 'blockade') {
           setEntitiesByPrefix(viewer, prefix, true)
         } else {
           entity.show = true
         }
         if (isComplexStaticComponent(comp.type)) {
-          const signature = componentRenderSignature(comp, worldTransform, resolvedStyle, componentProps)
+          const signature = componentRenderSignature(comp, transform, resolvedStyle, componentProps)
           if (renderSignatureMap.get(prefix) === signature) return
           renderSignatureMap.set(prefix, signature)
         }
-        updateComponent(viewer, comp, worldTransform, resolvedStyle, componentProps, prefix)
+        updateComponent(viewer, comp, transform, resolvedStyle, componentProps, prefix)
       } else {
         removeComponentEntities(viewer, prefix)
-        createComponent(viewer, comp, worldTransform, resolvedStyle, componentProps, prefix)
+        createComponent(viewer, comp, transform, resolvedStyle, componentProps, prefix)
         if (isComplexStaticComponent(comp.type)) {
-          renderSignatureMap.set(prefix, componentRenderSignature(comp, worldTransform, resolvedStyle, componentProps))
+          renderSignatureMap.set(prefix, componentRenderSignature(comp, transform, resolvedStyle, componentProps))
         }
       }
     }
@@ -2247,17 +2528,20 @@ function renderObject(
 
   // update 模式：恢复 trail entity 可见性
   if (mode === 'update') {
-    obj.track?.forEach(node => {
-      const base = `__motion__${obj.id}:${node.id}`
+    const motionIds: string[] = []
+    obj.track?.forEach(node => motionIds.push(node.id))
+    obj.keyframes?.forEach(kf => { if (kf.position?.incomingPath) motionIds.push(kf.id) })
+    for (const nid of motionIds) {
+      const base = `__motion__${obj.id}:${nid}`
       for (const tid of [base, `${base}:trail`, `${base}:trail:history`, `${base}:start`, `${base}:end`]) {
         const e = viewer.entities.getById(tid)
         if (e) e.show = true
       }
-    })
+    }
   }
 
   obj.children?.forEach(child => {
-    renderObject(viewer, child, currentTime, resolvedStyle, worldTransform, mode, visibleIds, showAllObjects)
+    renderObject(viewer, child, currentTime, resolvedStyle, mode, visibleIds, showAllObjects, childDelta)
   })
 }
 
@@ -2282,13 +2566,16 @@ function setEntitiesByPrefix(viewer: Cesium.Viewer, prefix: string, show: boolea
 
 function hideOwnEntities(viewer: Cesium.Viewer, obj: SceneObject) {
   obj.components?.forEach((_, i) => setEntitiesByPrefix(viewer, `${obj.id}:${i}`, false))
-  obj.track?.forEach(node => {
-    const base = `__motion__${obj.id}:${node.id}`
+  const motionIds: string[] = []
+  obj.track?.forEach(node => motionIds.push(node.id))
+  obj.keyframes?.forEach(kf => { if (kf.position?.incomingPath) motionIds.push(kf.id) })
+  for (const nid of motionIds) {
+    const base = `__motion__${obj.id}:${nid}`
     for (const id of [base, `${base}:trail`, `${base}:trail:history`, `${base}:start`, `${base}:end`]) {
       const e = viewer.entities.getById(id)
       if (e) e.show = false
     }
-  })
+  }
 }
 
 // 获取组件对应的主 entity id（用于判断是否已存在）
@@ -2297,10 +2584,11 @@ function getMainEntityId(comp: Component, prefix: string): string {
     case 'circle':   return `${prefix}:circle`
     case 'polygon':  return `${prefix}:polygon`
     case 'line':     return `${prefix}:line`
-    case 'railway':  return `${prefix}:railway`
+    case 'railway':  return comp.railPattern === 'double' ? `${prefix}:railway:double:left` : `${prefix}:railway`
     case 'blockade': return `${prefix}:blockade`
     case 'label':    return `${prefix}:label`
-    case 'symbol':   return `${prefix}:symbol`
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    case 'symbol' as any: return `${prefix}:symbol`
     case 'icon':     return `${prefix}:icon`
     case 'model':    return `${prefix}:model`
     case 'rings':    return `${prefix}:ring:0`
@@ -2320,12 +2608,13 @@ function collectEntityIds(obj: SceneObject): string[] {
       case 'polygon':  ids.push(`${prefix}:polygon`); break
       case 'line':     ids.push(`${prefix}:line`); break
       case 'railway': {
-        ids.push(`${prefix}:railway`, `${prefix}:railway:core`, `${prefix}:railway:pattern`)
+        ids.push(`${prefix}:railway`, `${prefix}:railway:core`, `${prefix}:railway:pattern`, `${prefix}:railway:double:left`, `${prefix}:railway:double:right`)
         for (const entity of stateMap.keys()) {
           if (entity.startsWith(`${prefix}:railway:sleeper:`)) ids.push(entity)
         }
         for (let i = 0; i < 900; i++) ids.push(`${prefix}:railway:pattern:${i}`)
         for (let i = 0; i < 700; i++) ids.push(`${prefix}:railway:sleeper:${i}`)
+        for (let i = 0; i < 700; i++) ids.push(`${prefix}:railway:double:sleeper:${i}`)
         break
       }
       case 'blockade': {
@@ -2337,7 +2626,8 @@ function collectEntityIds(obj: SceneObject): string[] {
         break
       }
       case 'label':    ids.push(`${prefix}:label`); break
-      case 'symbol':   ids.push(`${prefix}:symbol`); break
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      case 'symbol' as any: ids.push(`${prefix}:symbol`); break
       case 'icon':     ids.push(`${prefix}:icon`); break
       case 'model':    ids.push(`${prefix}:model`); break
       case 'rings':    comp.radii.forEach((_, ri) => ids.push(`${prefix}:ring:${ri}`)); break
@@ -2381,94 +2671,6 @@ function hideDescendants(viewer: Cesium.Viewer, obj: SceneObject) {
 }
 
 // ─── 世界坐标计算 ─────────────────────────────────────────
-
-// 计算 offset 关键帧在当前时间的插值结果
-// 所有关键帧都参与插值，没有 offset 字段的当作 {lon:0, lat:0, rotation:0}
-function computeOffsetAtTime(
-  node: TrackNode,
-  relativeTime: number
-): { lon: number; lat: number; rotation: number } | null {
-  const kfs = node.keyframes
-  if (!kfs?.length) return null
-
-  // 按时间排序（应该已经排好，但保险起见）
-  const sorted = [...kfs].sort((a, b) => a.time - b.time)
-
-  // 找前后帧
-  let prevIdx = 0
-  for (let i = 0; i < sorted.length; i++) {
-    if (sorted[i].time <= relativeTime) prevIdx = i
-    else break
-  }
-  const prev = sorted[prevIdx]
-  const next = sorted[prevIdx + 1]
-
-  // 提取 offset，没有则当作 {lon:0, lat:0, rotation:0}
-  const getOffset = (kf: Keyframe) => ({
-    lon:      kf.offset?.lon      ?? 0,
-    lat:      kf.offset?.lat      ?? 0,
-    rotation: kf.offset?.rotation ?? 0,
-  })
-
-  if (!next) {
-    return getOffset(prev)
-  }
-
-  const span = next.time - prev.time
-  const raw  = span > 0 ? (relativeTime - prev.time) / span : 0
-  const t    = applyEasing(Math.max(0, Math.min(1, raw)), prev.easing)
-
-  const prevOffset = getOffset(prev)
-  const nextOffset = getOffset(next)
-
-  return {
-    lon:      lerp(prevOffset.lon,      nextOffset.lon,      t),
-    lat:      lerp(prevOffset.lat,      nextOffset.lat,      t),
-    rotation: lerp(prevOffset.rotation, nextOffset.rotation, t),
-  }
-}
-
-// 根据 follow 配置计算最终世界坐标
-function resolveWorldTransform(
-  transform: Transform,
-  obj: SceneObject,
-  parentTransform: Transform | undefined,
-  offsetAtTime: { lon: number; lat: number; rotation: number } | null,
-  hasMotion = false
-): Transform {
-  const followPos = obj.follow?.position !== false  // 默认 true
-  const followRot = obj.follow?.rotation !== false  // 默认 true
-
-  // 无父对象，或不跟随位置，或有 motion（路径已是绝对坐标）：直接用自身 transform
-  if (!parentTransform || !followPos || hasMotion) {
-    // 有父对象且跟随旋转时，仍叠加父对象朝向
-    if (parentTransform && followRot && !hasMotion) {
-      return {
-        ...transform,
-        rotation: (parentTransform.rotation ?? 0) + (transform.rotation ?? 0),
-      }
-    }
-    return transform
-  }
-
-  // 跟随父对象位置：父对象当前位置 + offset 插值
-  const baseLon = parentTransform.lon ?? 0
-  const baseLat = parentTransform.lat ?? 0
-  const offLon  = offsetAtTime?.lon ?? 0
-  const offLat  = offsetAtTime?.lat ?? 0
-
-  const rotation = followRot
-    ? (parentTransform.rotation ?? 0) + (transform.rotation ?? 0)
-    : (transform.rotation ?? 0)
-
-  return {
-    lon:      baseLon + offLon,
-    lat:      baseLat + offLat,
-    height:   transform.height ?? parentTransform.height ?? 0,
-    scale:    transform.scale ?? 1,
-    rotation,
-  }
-}
 
 // ─── 路径预览线 & Trail ────────────────────────────────────
 
@@ -2687,6 +2889,42 @@ function renderNodeMotionPath(
   })
 }
 
+// 渲染新关键帧系统的位置路径（incomingPath）trail
+function renderKeyframePaths(viewer: Cesium.Viewer, obj: SceneObject, currentTime: number, isPlaying: boolean) {
+  const kfs = obj.keyframes
+  if (!kfs?.length) return
+  const posKFs = [...kfs].filter(k => k.position !== undefined).sort((a, b) => a.time - b.time)
+  for (let i = 0; i < posKFs.length; i++) {
+    const cur = posKFs[i]
+    const path = cur.position?.incomingPath
+    if (!path || !path.showTrail || path.showTrail === 'none') continue
+    const prev = posKFs[i - 1]
+    if (!prev?.position) continue
+
+    // 构造完整路径点：[起点, ...中间点, 终点]
+    const fullPoints = [
+      { lon: prev.position.lon, lat: prev.position.lat, height: prev.position.height },
+      ...(path.points ?? []),
+      { lon: cur.position!.lon, lat: cur.position!.lat, height: cur.position!.height },
+    ]
+    if (fullPoints.length < 2) continue
+
+    // 复用 renderNodeMotionPath：把 PathConfig 包装成 MotionPath 形态
+    const pseudoMotion: MotionPath = {
+      points:        fullPoints,
+      interpolation: path.interpolation,
+      followHeading: path.followHeading,
+      showTrail:     path.showTrail,
+      trailStyle:    path.trailStyle,
+    }
+    renderNodeMotionPath(
+      viewer, obj,
+      { id: cur.id, motion: pseudoMotion, startTime: prev.time, duration: Math.max(0.001, cur.time - prev.time) },
+      currentTime, isPlaying,
+    )
+  }
+}
+
 // 渲染所有对象的路径预览线（rebuild 时调用）
 function renderMotionPaths(viewer: Cesium.Viewer, objects: SceneObject[], currentTime: number, isPlaying: boolean) {
   for (const obj of objects) {
@@ -2694,8 +2932,14 @@ function renderMotionPaths(viewer: Cesium.Viewer, objects: SceneObject[], curren
       if (obj.children?.length) renderMotionPaths(viewer, obj.children, currentTime, isPlaying)
       continue
     }
-    for (const node of obj.track ?? []) {
-      renderNodeMotionPath(viewer, obj, node, currentTime, isPlaying)
+    if (obj.keyframes?.length) {
+      // 新关键帧系统
+      renderKeyframePaths(viewer, obj, currentTime, isPlaying)
+    } else {
+      // 旧 track 系统
+      for (const node of obj.track ?? []) {
+        renderNodeMotionPath(viewer, obj, node, currentTime, isPlaying)
+      }
     }
     if (obj.children?.length) renderMotionPaths(viewer, obj.children, currentTime, isPlaying)
   }
@@ -2708,13 +2952,23 @@ function updateMotionTrails(viewer: Cesium.Viewer, objects: SceneObject[], curre
       if (obj.children?.length) updateMotionTrails(viewer, obj.children, currentTime)
       continue
     }
-    for (const node of obj.track ?? []) {
-      const showTrail = node.motion?.showTrail
-      if (showTrail === 'history' || showTrail === 'navigation') {
-        const key = `__motion__${obj.id}:${node.id}:trail`
-        const ref = trailTimeRefs.get(key)
-        if (ref) {
-          ref.current = currentTime
+    if (obj.keyframes?.length) {
+      for (const kf of obj.keyframes) {
+        const showTrail = kf.position?.incomingPath?.showTrail
+        if (showTrail === 'history') {
+          const ref = trailTimeRefs.get(`__motion__${obj.id}:${kf.id}:trail`)
+          if (ref) ref.current = currentTime
+        }
+      }
+    } else {
+      for (const node of obj.track ?? []) {
+        const showTrail = node.motion?.showTrail
+        if (showTrail === 'history' || showTrail === 'navigation') {
+          const key = `__motion__${obj.id}:${node.id}:trail`
+          const ref = trailTimeRefs.get(key)
+          if (ref) {
+            ref.current = currentTime
+          }
         }
       }
     }
@@ -2746,7 +3000,7 @@ export function rebuildScene(
   trailTimeRefs.clear()
   const visibleIds = new Set<string>()
   for (const obj of objects) {
-    renderObject(viewer, obj, currentTime, undefined, undefined, 'create', visibleIds, showAllObjects)
+    renderObject(viewer, obj, currentTime, undefined, 'create', visibleIds, showAllObjects)
   }
   renderMotionPaths(viewer, objects, currentTime, isPlaying)
 }
@@ -2761,7 +3015,7 @@ export function updateScene(
 ) {
   const visibleIds = new Set<string>()
   for (const obj of objects) {
-    renderObject(viewer, obj, currentTime, undefined, undefined, 'update', visibleIds, showAllObjects)
+    renderObject(viewer, obj, currentTime, undefined, 'update', visibleIds, showAllObjects)
   }
   // history/navigation trail 需要每帧更新
   updateMotionTrails(viewer, objects, currentTime)

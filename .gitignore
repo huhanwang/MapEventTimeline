@@ -36,7 +36,3 @@ pro.txt
 *.njsproj
 *.sln
 *.sw?
-
-# Large raw geo datasets; generated/runtime GeoJSON stays tracked.
-public/data/geo/全国水系数据【shp】/
-public/data/geo/【915186359751】2025年全国道路铁路数据/

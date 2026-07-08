@@ -36,6 +36,32 @@
       <label class="field-label">叠加色</label>
       <ColorPicker :model-value="comp.color" @update:model-value="emit('update', { color: $event })" />
     </div>
+    <div class="field-row">
+      <label class="field-label">显示策略</label>
+      <select class="field-input" :value="comp.visibilityMode ?? 'fixed'" @change="emit('update', visibilityPreset(($event.target as HTMLSelectElement).value))">
+        <option value="fixed">固定大小</option>
+        <option value="scale">距离缩放</option>
+        <option value="fade">缩放淡出</option>
+        <option value="hide">远距隐藏</option>
+      </select>
+    </div>
+    <template v-if="(comp.visibilityMode ?? 'fixed') !== 'fixed'">
+      <div class="field-row">
+        <label class="field-label">近距</label>
+        <input type="number" class="field-input" min="0" step="1000" :value="comp.nearDistance ?? 50000"
+          @change="emit('update', { nearDistance: num($event) })" />
+      </div>
+      <div class="field-row">
+        <label class="field-label">远距</label>
+        <input type="number" class="field-input" min="1000" step="10000" :value="comp.farDistance ?? 550000"
+          @change="emit('update', { farDistance: num($event) })" />
+      </div>
+      <div class="field-row">
+        <label class="field-label">远缩放</label>
+        <input type="number" class="field-input" min="0.05" max="1" step="0.05" :value="comp.farScale ?? 0.45"
+          @change="emit('update', { farScale: num($event) })" />
+      </div>
+    </template>
   </div>
 
   <AssetBrowser
@@ -78,6 +104,13 @@ function onSelect(item: Asset | { id: string; name: string; thumbnail?: string }
 }
 
 function num(e: Event) { return Number((e.target as HTMLInputElement).value) }
+
+function visibilityPreset(mode: string): Partial<IconComponent> {
+  if (mode === 'fixed') return { visibilityMode: 'fixed' }
+  if (mode === 'scale') return { visibilityMode: 'scale', nearDistance: 50000, farDistance: 650000, farScale: 0.45, fadeOut: false }
+  if (mode === 'fade') return { visibilityMode: 'fade', nearDistance: 50000, farDistance: 650000, farScale: 0.45, fadeOut: true }
+  return { visibilityMode: 'hide', nearDistance: 50000, farDistance: 550000, farScale: 0.35, fadeOut: true }
+}
 </script>
 
 <style scoped>

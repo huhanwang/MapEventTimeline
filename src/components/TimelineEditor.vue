@@ -11,8 +11,8 @@
       </button>
       <button
         class="ctrl-btn ctrl-btn-kf"
-        :disabled="!activeTrackId"
-        :title="activeTrackId ? '在当前时间添加关键帧' : '请先选中一个轨道块'"
+        :disabled="!selectedObject"
+        :title="selectedObject ? '在当前时间为选中对象添加关键帧' : '请先选中一个对象'"
         @click="onAddKeyframe"
       >◆ 关键帧</button>
       <div class="ctrl-sep"></div>
@@ -98,51 +98,79 @@
       <!-- 对象轨道区（选中对象时显示） -->
       <template v-if="objectRows.length">
         <div class="track-section-divider">
-          <span class="track-section-label">{{ selectedObject?.name }}</span>
+          <span class="track-section-label">{{ objectRows.length === 1 ? objectRows[0].obj.name : '对象时间轴' }}</span>
         </div>
         <div
           v-for="row in objectRows"
           :key="row.obj.id"
           class="track track-obj"
+          :class="{ active: isObjectRowActive(row.obj) }"
         >
           <div
             class="track-label track-label-obj"
             :style="{ paddingLeft: `${8 + row.depth * 12}px` }"
+            :class="{ active: isObjectRowActive(row.obj) }"
             :title="row.obj.name"
           >
             <span class="obj-label-icon">{{ objIcon(row.obj) }}</span>
             <span class="obj-label-name">{{ row.obj.name }}</span>
           </div>
-          <div class="track-content" @mousedown="onObjTrackBgClick(row.obj.id, $event)">
-            <div
-              v-for="node in (row.obj.track ?? [])"
-              :key="node.id"
-              class="track-block obj-block"
-              :class="{ selected: selectedType === 'track' && selectedId === `${row.obj.id}:${node.id}` }"
-              :style="blockStyle(node.startTime, node.duration)"
-              @mousedown.stop="startDragTrack(row.obj.id, node.id, node.startTime, node.duration, $event)"
-              @click.stop="emit('select-track', { objectId: row.obj.id, trackId: node.id })"
-            >
-              <span class="block-label">{{ node.meta?.actSeq ? `幕${node.meta.actSeq}` : '' }}</span>
-              <!-- 关键帧菱形标记 -->
+          <div class="track-content" :class="{ active: isObjectRowActive(row.obj) }" @dblclick="onObjTrackDblClick(row.obj.id, $event)">
+            <!-- 轨道中心线 -->
+            <div class="kf-rail"></div>
+            <template v-if="isCameraObject(row.obj)">
               <div
-                v-for="(kf, ki) in (node.keyframes ?? [])"
-                :key="ki"
+                v-for="kf in cameraTrackKeyframes(row.obj)"
+                :key="`${kf.trackId}:${kf.index}:${kf.time}`"
                 class="kf-diamond"
                 :class="{
-                  selected: selectedType === 'keyframe' && selectedId === `${row.obj.id}:${node.id}:${ki}`,
-                  hovered: hoveredKfId === `${row.obj.id}:${node.id}:${ki}`
+                  loop: false,
+                  selected: selectedType === 'keyframe' && selectedId === `${row.obj.id}:${kf.trackId}:${kf.index}`,
+                  hovered: hoveredKfId === `${row.obj.id}:${kf.trackId}:${kf.index}`
                 }"
-                :style="{ left: `${(kf.time / node.duration) * 100}%` }"
-                :title="`关键帧 ${kf.time.toFixed(2)}s`"
-                @mousedown.stop
-                @mouseenter="hoveredKfId = `${row.obj.id}:${node.id}:${ki}`"
+                :style="{ left: `${timeToPercent(kf.absTime)}%` }"
+                :title="cameraKfTitle(kf)"
+                @mouseenter="hoveredKfId = `${row.obj.id}:${kf.trackId}:${kf.index}`"
                 @mouseleave="hoveredKfId = null"
-                @click.stop="emit('select-keyframe', { objectId: row.obj.id, trackId: node.id, index: ki })"
-                @dblclick.stop="emit('seek', node.startTime + kf.time)"
+                @mousedown.stop="emit('select-keyframe', { objectId: row.obj.id, trackId: kf.trackId, index: kf.index })"
+                @click.stop="emit('select-keyframe', { objectId: row.obj.id, trackId: kf.trackId, index: kf.index })"
+                @dblclick.stop="emit('seek', kf.absTime)"
               ></div>
-              <div class="resize-handle" @mousedown.stop="startResizeTrack(row.obj.id, node.id, node.startTime, node.duration, $event)"></div>
-            </div>
+            </template>
+            <template v-else>
+              <!-- 可见窗口高亮段 -->
+              <div
+                v-for="(win, wi) in visibleWindows(row.obj)"
+                :key="'win-' + wi"
+                class="kf-visible-window"
+                :style="{ left: `${timeToPercent(win.start)}%`, width: `${((win.end - win.start) / viewDuration) * 100}%` }"
+              ></div>
+              <!-- 循环对连线 -->
+              <div
+                v-for="(seg, si) in loopSegments(row.obj)"
+                :key="'loop-' + si"
+                class="kf-loop-line"
+                :style="{ left: `${timeToPercent(seg.start)}%`, width: `${((seg.end - seg.start) / viewDuration) * 100}%` }"
+              ></div>
+              <!-- 关键帧菱形 -->
+              <div
+                v-for="kf in objectKeyframes(row.obj)"
+                :key="kf.id"
+                class="kf-diamond"
+                :class="{
+                  loop: !!kf.loop,
+                  selected: isObjectKeyframeSelected(row.obj.id, kf.id),
+                  hovered: hoveredKfId === `${row.obj.id}:${kf.id}`
+                }"
+                :style="{ left: `${timeToPercent(kf.time)}%` }"
+                :title="kfTitle(kf)"
+                @mouseenter="hoveredKfId = `${row.obj.id}:${kf.id}`"
+                @mouseleave="hoveredKfId = null"
+                @mousedown.stop="startDragKF(row.obj.id, kf, $event)"
+                @click.stop="emit('select-keyframe-id', { objectId: row.obj.id, kfId: kf.id })"
+                @dblclick.stop="emit('seek', kf.time)"
+              ></div>
+            </template>
             <div class="playhead-line" :style="{ left: `${timeToPercent(currentTime)}%` }"></div>
           </div>
         </div>
@@ -170,7 +198,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { CameraNode, Act, SceneObject } from '../types/project'
+import type { CameraNode, Act, SceneObject, ObjectKF, Keyframe, TrackNode } from '../types/project'
 
 const props = defineProps<{
   currentTime:    number
@@ -181,6 +209,8 @@ const props = defineProps<{
   selectedType:   string | null
   selectedId:     string | null
   selectedObject: SceneObject | null   // 选中对象，显示其 track
+  timelineRootObject?: SceneObject | null // 时间轴上下文根：展开其子树用于同组对比
+  pinnedObjects?: SceneObject[]        // 锚定到时间轴的对象，常驻显示
 }>()
 
 const emit = defineEmits<{
@@ -197,6 +227,10 @@ const emit = defineEmits<{
   'select-track':     [payload: { objectId: string; trackId: string }]
   'select-keyframe':  [payload: { objectId: string; trackId: string; index: number }]
   'add-keyframe-at':  [payload: { objectId: string; trackId: string; time: number }]
+  // 新关键帧系统
+  'select-keyframe-id': [payload: { objectId: string; kfId: string }]
+  'move-keyframe':      [payload: { objectId: string; kfId: string; time: number; preview?: boolean }]
+  'add-object-keyframe':[payload: { objectId: string; time: number }]
   'fly-to':           [id: string]
   'resize-track':     [payload: { objectId: string; trackId: string; duration: number; preview?: boolean }]
   'move-track':       [payload: { objectId: string; trackId: string; startTime: number; preview?: boolean }]
@@ -270,9 +304,24 @@ function isCameraBlockSelected(cam: CameraNode): boolean {
   return cam.id === `${trackId}:kf-${index}`
 }
 
+const activeObjectId = computed(() => {
+  if (!props.selectedId) return null
+  if (props.selectedType === 'object') return props.selectedId
+  if (props.selectedType === 'track' || props.selectedType === 'keyframe') {
+    return props.selectedId.includes('::')
+      ? props.selectedId.split('::')[0]
+      : props.selectedId.split(':')[0]
+  }
+  return null
+})
+
+function isObjectRowActive(obj: SceneObject): boolean {
+  return activeObjectId.value === obj.id
+}
+
 // ─── 对象轨道 ─────────────────────────────────────────────
 
-// 把选中对象及其所有 children 展平，带缩进深度
+// 时间轴对象行：展开上下文根对象的子树，用于父子/兄弟对象横向对比
 interface FlatObjectRow {
   obj:   SceneObject
   depth: number
@@ -289,8 +338,24 @@ function flattenObject(obj: SceneObject, depth: number): FlatObjectRow[] {
 }
 
 const objectRows = computed<FlatObjectRow[]>(() => {
-  if (!props.selectedObject) return []
-  return flattenObject(props.selectedObject, 0)
+  const rows: FlatObjectRow[] = []
+  const seen = new Set<string>()
+  for (const obj of props.pinnedObjects ?? []) {
+    for (const row of flattenObject(obj, 0)) {
+      if (seen.has(row.obj.id)) continue
+      seen.add(row.obj.id)
+      rows.push(row)
+    }
+  }
+  const root = props.timelineRootObject ?? props.selectedObject
+  if (root) {
+    for (const row of flattenObject(root, 0)) {
+      if (seen.has(row.obj.id)) continue
+      seen.add(row.obj.id)
+      rows.push(row)
+    }
+  }
+  return rows
 })
 
 function objIcon(obj: SceneObject): string {
@@ -304,6 +369,120 @@ function objIcon(obj: SceneObject): string {
   if (types.includes('icon')) return '🖼'
   if (types.includes('label')) return '🏷'
   return '◆'
+}
+
+// ─── 新关键帧系统：对象行 ─────────────────────────────────
+
+function objectKeyframes(obj: SceneObject): ObjectKF[] {
+  return [...(obj.keyframes ?? [])].sort((a, b) => a.time - b.time)
+}
+
+function isCameraObject(obj: SceneObject): boolean {
+  return obj.space === 'camera' || !!obj.components?.some(c => c.type === 'camera')
+}
+
+function cameraTrackFor(obj: SceneObject): TrackNode | null {
+  return obj.track?.find(t => (t.keyframes?.some(kf => !!kf.cameraState) ?? false)) ?? null
+}
+
+function cameraTrackKeyframes(obj: SceneObject): Array<Keyframe & { absTime: number; trackId: string; index: number }> {
+  const track = cameraTrackFor(obj)
+  if (!track?.keyframes?.length) return []
+  return track.keyframes
+    .map((kf, index) => ({ ...kf, absTime: track.startTime + kf.time, trackId: track.id, index }))
+    .filter(kf => !!kf.cameraState)
+}
+
+function kfTitle(kf: ObjectKF): string {
+  const parts: string[] = [`${kf.time.toFixed(2)}s`]
+  if (kf.visible !== undefined) parts.push(kf.visible ? '显示' : '隐藏')
+  if (kf.position) parts.push('位置')
+  if (kf.style) parts.push('样式')
+  if (kf.components?.length) parts.push('组件')
+  if (kf.loop) parts.push(kf.loop.role === 'start' ? '循环起' : '循环止')
+  return parts.join(' · ')
+}
+
+function isObjectKeyframeSelected(objectId: string, kfId: string): boolean {
+  if (props.selectedType !== 'keyframe' || !props.selectedId) return false
+  return props.selectedId === `${objectId}::${kfId}` || props.selectedId === `${objectId}:${kfId}`
+}
+
+function cameraKfTitle(kf: Keyframe & { absTime: number; trackId: string; index: number }): string {
+  const parts = [`${kf.absTime.toFixed(2)}s`]
+  if (kf.cameraState?.transition?.type === 'fly') parts.push(`飞行 ${kf.cameraState.transition.duration ?? 0}s`)
+  if (kf.cameraState?.transition?.type === 'cut') parts.push('切换')
+  return parts.join(' · ')
+}
+
+// 可见窗口：成对的 visible:true → visible:false 区间
+function visibleWindows(obj: SceneObject): { start: number; end: number }[] {
+  const visKFs = objectKeyframes(obj).filter(k => k.visible !== undefined)
+  const wins: { start: number; end: number }[] = []
+  let openStart: number | null = null
+  for (const k of visKFs) {
+    if (k.visible && openStart === null) openStart = k.time
+    else if (!k.visible && openStart !== null) {
+      wins.push({ start: openStart, end: k.time })
+      openStart = null
+    }
+  }
+  if (openStart !== null) wins.push({ start: openStart, end: props.totalDuration })
+  return wins
+}
+
+// 循环对：start/end 配对的连线区间
+function loopSegments(obj: SceneObject): { start: number; end: number }[] {
+  const kfs = objectKeyframes(obj)
+  const segs: { start: number; end: number }[] = []
+  for (const start of kfs.filter(k => k.loop?.role === 'start')) {
+    const end = kfs.find(k => k.loop?.role === 'end' && k.loop.pairId === start.id)
+    if (end) segs.push({ start: start.time, end: end.time })
+  }
+  return segs
+}
+
+let lastDblClickTime = 0
+function onObjTrackDblClick(objectId: string, e: MouseEvent) {
+  const target = e.target as HTMLElement
+  // 不在菱形上、且距上次拖拽结束超过 300ms 才新建关键帧
+  if (target.closest('.kf-diamond')) return
+  const now = Date.now()
+  if (now - lastKFDragEndTime < 300) return
+  if (now - lastDblClickTime < 400) return   // 防连击
+  lastDblClickTime = now
+  const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  const time = Math.max(0, viewStart.value + ((e.clientX - rect.left) / rect.width) * viewDuration.value)
+  const obj = objectRows.value.find(row => row.obj.id === objectId)?.obj
+  const cameraTrack = obj ? cameraTrackFor(obj) : null
+  if (obj && cameraTrack) {
+    emit('add-keyframe-at', {
+      objectId,
+      trackId: cameraTrack.id,
+      time: parseFloat(Math.max(0, Math.min(time - cameraTrack.startTime, cameraTrack.duration)).toFixed(3)),
+    })
+    return
+  }
+  emit('add-object-keyframe', { objectId, time: parseFloat(time.toFixed(3)) })
+}
+
+// 拖拽关键帧菱形
+let lastKFDragEndTime = 0
+const kfDragObjectId = ref('')
+const kfDragId = ref('')
+const kfDragOrigTime = ref(0)
+
+function startDragKF(objectId: string, kf: ObjectKF, e: MouseEvent) {
+  isDragging.value = true
+  dragKind.value = 'move-kf'
+  kfDragObjectId.value = objectId
+  kfDragId.value = kf.id
+  kfDragOrigTime.value = kf.time
+  dragStartX.value = e.clientX
+  dragCurrentX.value = e.clientX
+  emit('select-keyframe-id', { objectId, kfId: kf.id })
+  document.addEventListener('mousemove', onMouseMove)
+  document.addEventListener('mouseup', onMouseUp)
 }
 
 const timelineTicks = computed(() => {
@@ -363,7 +542,7 @@ function onObjTrackBgClick(objectId: string, e: MouseEvent) {
 
 // 拖拽
 const isDragging = ref(false)
-const dragKind = ref<'playhead' | 'move' | 'move-track' | 'move-act' | 'resize' | 'resize-track' | 'resize-act'>('playhead')
+const dragKind = ref<'playhead' | 'move' | 'move-track' | 'move-act' | 'resize' | 'resize-track' | 'resize-act' | 'move-kf'>('playhead')
 const dragId = ref('')
 const dragSeq = ref(0)
 const dragObjectId = ref('')
@@ -471,14 +650,17 @@ const activeTrackId = computed(() => {
 })
 
 function onAddKeyframe() {
-  if (!activeTrackId.value) return
-  const [objectId, trackId] = activeTrackId.value.split(':')
-  // 找到对应 track 的 startTime，计算相对时间
-  const row = objectRows.value.find(r => r.obj.id === objectId)
-  const node = row?.obj.track?.find(n => n.id === trackId)
-  if (!node) return
-  const relTime = Math.max(0, parseFloat((props.currentTime - node.startTime).toFixed(3)))
-  emit('add-keyframe-at', { objectId, trackId, time: relTime })
+  if (!props.selectedObject) return
+  const cameraTrack = cameraTrackFor(props.selectedObject)
+  if (cameraTrack) {
+    emit('add-keyframe-at', {
+      objectId: props.selectedObject.id,
+      trackId: cameraTrack.id,
+      time: parseFloat(Math.max(0, Math.min(props.currentTime - cameraTrack.startTime, cameraTrack.duration)).toFixed(3)),
+    })
+    return
+  }
+  emit('add-object-keyframe', { objectId: props.selectedObject.id, time: parseFloat(props.currentTime.toFixed(3)) })
 }
 
 function onMouseMove(e: MouseEvent) {
@@ -500,14 +682,22 @@ function onMouseMove(e: MouseEvent) {
   } else if (dragKind.value === 'move-track') {
     const newStartTime = Math.max(0, dragOrigStart.value + delta)
     emit('move-track', { objectId: dragObjectId.value, trackId: dragId.value, startTime: newStartTime, preview: true })
+  } else if (dragKind.value === 'move-kf') {
+    const newTime = Math.max(0, parseFloat((kfDragOrigTime.value + delta).toFixed(3)))
+    emit('move-keyframe', { objectId: kfDragObjectId.value, kfId: kfDragId.value, time: newTime, preview: true })
   }
 }
 
 function onMouseUp() {
   const needsHistoryCommit =
     isDragging.value &&
-    ['resize', 'move', 'resize-track', 'move-track'].includes(dragKind.value) &&
+    ['resize', 'move', 'resize-track', 'move-track', 'move-kf'].includes(dragKind.value) &&
     Math.abs(dragCurrentX.value - dragStartX.value) > 0.5
+  if (isDragging.value && dragKind.value === 'move-kf' && Math.abs(dragCurrentX.value - dragStartX.value) > 0.5) {
+    const delta = pxToTime(dragCurrentX.value - dragStartX.value)
+    const newTime = Math.max(0, parseFloat((kfDragOrigTime.value + delta).toFixed(3)))
+    emit('move-keyframe', { objectId: kfDragObjectId.value, kfId: kfDragId.value, time: newTime })
+  }
   if (isDragging.value && dragKind.value === 'move-act' && Math.abs(dragCurrentX.value - dragStartX.value) > 3) {
     const delta = pxToTime(dragCurrentX.value - dragStartX.value)
     emit('move-act', { seq: dragSeq.value, targetTime: Math.max(0, dragOrigStart.value + delta) })
@@ -519,6 +709,7 @@ function onMouseUp() {
     }
   }
   if (needsHistoryCommit) emit('commit-history')
+  if (isDragging.value && dragKind.value === 'move-kf') lastKFDragEndTime = Date.now()
   isDragging.value = false
   document.removeEventListener('mousemove', onMouseMove)
   document.removeEventListener('mouseup', onMouseUp)
@@ -607,7 +798,18 @@ function onMouseUp() {
   border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 .track-obj {
-  height: 56px;
+  height: 28px;
+}
+.track-obj.active .track-label,
+.track-obj.active .track-content {
+  background: rgba(255,224,102,0.06);
+}
+.track-obj.active .track-label {
+  color: #ffe8a3;
+  border-right-color: rgba(255,224,102,0.22);
+}
+.track-obj.active .track-content {
+  box-shadow: inset 0 0 0 1px rgba(255,224,102,0.18);
 }
 .track-label {
   width: 80px;
@@ -625,6 +827,9 @@ function onMouseUp() {
   position: relative;
   overflow: hidden;
   cursor: crosshair;
+}
+.track-content.active {
+  background: linear-gradient(90deg, rgba(255,224,102,0.04), transparent 18%);
 }
 .playhead-line {
   position: absolute;
@@ -730,6 +935,9 @@ function onMouseUp() {
   gap: 4px;
   overflow: hidden;
 }
+.track-label-obj.active {
+  background: rgba(255,224,102,0.1);
+}
 .obj-label-icon { font-size: 11px; flex-shrink: 0; }
 .obj-label-name {
   font-size: 11px;
@@ -767,28 +975,74 @@ function onMouseUp() {
 /* 关键帧菱形 */
 .kf-diamond {
   position: absolute;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   background: #ffe066;
   transform: translateX(-50%) rotate(45deg);
   top: 50%;
-  margin-top: -6px;
-  cursor: pointer;
+  margin-top: -5px;
+  cursor: grab;
   z-index: 4;
-  border: 1px solid rgba(0,0,0,0.3);
-  transition: transform 0.1s, background 0.1s;
+  border: 1.5px solid rgba(0,0,0,0.5);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  transition: transform 0.08s, background 0.08s;
 }
+.kf-diamond:active { cursor: grabbing; }
 .kf-diamond.hovered {
-  background: #fff;
-  transform: translateX(-50%) rotate(45deg) scale(1.6);
+  background: #fff8cc;
+  transform: translateX(-50%) rotate(45deg) scale(1.5);
 }
 .kf-diamond.selected {
-  background: #ff9f43;
-  border-color: #fff;
-  transform: translateX(-50%) rotate(45deg) scale(1.4);
+  background: #fff;
+  border-color: #ff9f43;
+  transform: translateX(-50%) rotate(45deg) scale(1.9);
+  box-shadow: 0 0 0 2px rgba(255,159,67,0.5), 0 0 8px rgba(255,159,67,0.6);
 }
 .kf-diamond.selected.hovered {
-  transform: translateX(-50%) rotate(45deg) scale(1.7);
+  transform: translateX(-50%) rotate(45deg) scale(2.1);
+}
+.kf-diamond.loop {
+  background: #4a9eff;
+  border-color: rgba(255,255,255,0.4);
+}
+.kf-diamond.loop.hovered { background: #8ec5ff; }
+.kf-diamond.loop.selected { background: #2d7fff; border-color: #fff; }
+
+/* 轨道中心线 */
+.kf-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 可见段：高亮轨道线，不撑满整行 */
+.kf-visible-window {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  background: rgba(46,204,113,0.55);
+  border-radius: 2px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 循环对连线 */
+.kf-loop-line {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(90deg, rgba(74,158,255,0.7) 0 6px, transparent 6px 12px);
+  z-index: 2;
+  pointer-events: none;
 }
 
 .scrollbar-row {

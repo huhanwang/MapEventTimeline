@@ -52,22 +52,6 @@
     "scope": "global"
   },
   {
-    "id": "JJtLrGv4RW",
-    "name": "兵团",
-    "type": "icon",
-    "filename": "JJtLrGv4RW.png",
-    "thumbnail": "/uploads/thumbnails/JJtLrGv4RW_thumb.png",
-    "url": "/uploads/icons/JJtLrGv4RW.png",
-    "size": 2627838,
-    "tags": {
-      "primary": "军事"
-    },
-    "scale": 1,
-    "rotation": 0,
-    "uploadedAt": "2026-04-24T14:58:26.794Z",
-    "scope": "global"
-  },
-  {
     "id": "iicAF3P8J-",
     "name": "林彪",
     "type": "video",
@@ -99,11 +83,11 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.163,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 3.4,
-    "offsetZ": -2.1,
+    "offsetY": 0.488,
+    "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
     "rotationZ": 0,
@@ -121,10 +105,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.178,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 5,
+    "offsetY": 0.25,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -143,11 +127,11 @@
     "tags": {
       "primary": ""
     },
-    "scale": 1,
+    "scale": 0.215,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 4.1,
-    "offsetZ": 0.8,
+    "offsetY": 0.823,
+    "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
     "rotationZ": 0,
@@ -165,10 +149,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.176,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 4.8,
+    "offsetY": 0.339,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -187,10 +171,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.177,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 5.1,
+    "offsetY": 0.62,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -209,10 +193,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.179,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 5,
+    "offsetY": 0.557,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -231,10 +215,10 @@
     "tags": {
       "primary": ""
     },
-    "scale": 1,
+    "scale": 0.174,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 4.5,
+    "offsetY": 0.877,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -253,10 +237,10 @@
     "tags": {
       "primary": ""
     },
-    "scale": 1,
+    "scale": 0.13,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 1,
+    "offsetY": 0.385,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -275,10 +259,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.17,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 4.9,
+    "offsetY": 0.873,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -297,10 +281,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.178,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 4.9,
+    "offsetY": 0.402,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -319,10 +303,10 @@
     "tags": {
       "primary": ""
     },
-    "scale": 1,
+    "scale": 0.177,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 5,
+    "offsetY": 0.39,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -341,10 +325,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 1.08,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 1.9,
+    "offsetY": 2.155,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -363,10 +347,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 0.3,
+    "scale": 0.201,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 2.1,
+    "offsetY": 2.194,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -385,10 +369,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.00563,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 5.3,
+    "offsetY": 0.522,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -407,10 +391,10 @@
     "tags": {
       "primary": "军事"
     },
-    "scale": 1,
+    "scale": 0.0101,
     "rotation": 0,
     "offsetX": 0,
-    "offsetY": 1.1,
+    "offsetY": 1.261,
     "offsetZ": 0,
     "rotationX": 0,
     "rotationY": 0,
@@ -440,28 +424,6 @@
     "scope": "global"
   },
   {
-    "id": "AGUyonn0ST",
-    "name": "weilihuang",
-    "type": "icon",
-    "filename": "AGUyonn0ST.jpeg",
-    "thumbnail": "/uploads/thumbnails/AGUyonn0ST_thumb.png",
-    "url": "/uploads/icons/AGUyonn0ST.jpeg",
-    "size": 7538,
-    "tags": {
-      "primary": ""
-    },
-    "scale": 1,
-    "rotation": 0,
-    "offsetX": 0,
-    "offsetY": 0,
-    "offsetZ": 0,
-    "rotationX": 0,
-    "rotationY": 0,
-    "rotationZ": 0,
-    "uploadedAt": "2026-06-08T14:03:09.089Z",
-    "scope": "global"
-  },
-  {
     "id": "6L272kH0Gi",
     "name": "刘亚楼",
     "type": "video",
@@ -481,5 +443,1601 @@
     "rotationZ": 0,
     "uploadedAt": "2026-06-08T14:10:52.805Z",
     "scope": "global"
+  },
+  {
+    "id": "xr8JhehL5T",
+    "name": "AOS-5201",
+    "type": "model",
+    "filename": "xr8JhehL5T.glb",
+    "thumbnail": "/uploads/thumbnails/xr8JhehL5T_thumb.png",
+    "url": "/uploads/models/xr8JhehL5T.glb",
+    "size": 15606008,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:02.299Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "gJWp-zDfK5",
+    "name": "CG-63",
+    "type": "model",
+    "filename": "gJWp-zDfK5.glb",
+    "thumbnail": "/uploads/thumbnails/gJWp-zDfK5_thumb.png",
+    "url": "/uploads/models/gJWp-zDfK5.glb",
+    "size": 145539268,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 20,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:02.973Z",
+    "scope": "global",
+    "description": "美国 护卫舰"
+  },
+  {
+    "id": "cvVvs-Ua8C",
+    "name": "CVN-76",
+    "type": "model",
+    "filename": "cvVvs-Ua8C.glb",
+    "thumbnail": "/uploads/thumbnails/cvVvs-Ua8C_thumb.png",
+    "url": "/uploads/models/cvVvs-Ua8C.glb",
+    "size": 171154096,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 15.1,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:04.541Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "8nhFATzL1h",
+    "name": "CVN-78",
+    "type": "model",
+    "filename": "8nhFATzL1h.glb",
+    "thumbnail": "/uploads/thumbnails/8nhFATzL1h_thumb.png",
+    "url": "/uploads/models/8nhFATzL1h.glb",
+    "size": 203842680,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 3.7154,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 8.98,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:10.254Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "M8fKZxw3qc",
+    "name": "DD-110",
+    "type": "model",
+    "filename": "M8fKZxw3qc.glb",
+    "thumbnail": "/uploads/thumbnails/M8fKZxw3qc_thumb.png",
+    "url": "/uploads/models/M8fKZxw3qc.glb",
+    "size": 93093732,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 16.53,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:13.015Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "ugrk4vk7z_",
+    "name": "DD-119",
+    "type": "model",
+    "filename": "ugrk4vk7z_.glb",
+    "thumbnail": "/uploads/thumbnails/ugrk4vk7z__thumb.png",
+    "url": "/uploads/models/ugrk4vk7z_.glb",
+    "size": 130582616,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 14.29,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:16.931Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "wSJRU9etqE",
+    "name": "DD-151",
+    "type": "model",
+    "filename": "wSJRU9etqE.glb",
+    "thumbnail": "/uploads/thumbnails/wSJRU9etqE_thumb.png",
+    "url": "/uploads/models/wSJRU9etqE.glb",
+    "size": 130885188,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "驱逐舰"
+    },
+    "scale": 0.00785,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 13.745,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:20.621Z",
+    "scope": "global"
+  },
+  {
+    "id": "hhUKhLPpRl",
+    "name": "DDG-125",
+    "type": "model",
+    "filename": "hhUKhLPpRl.glb",
+    "thumbnail": "/uploads/thumbnails/hhUKhLPpRl_thumb.png",
+    "url": "/uploads/models/hhUKhLPpRl.glb",
+    "size": 23324808,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 100,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 17.14,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:21.258Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "46uJ4gNH0E",
+    "name": "DDG-173",
+    "type": "model",
+    "filename": "46uJ4gNH0E.glb",
+    "thumbnail": "/uploads/thumbnails/46uJ4gNH0E_thumb.png",
+    "url": "/uploads/models/46uJ4gNH0E.glb",
+    "size": 47857904,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "导弹驱逐舰"
+    },
+    "scale": 0.678,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 12.913,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:22.518Z",
+    "scope": "global"
+  },
+  {
+    "id": "MPxX-HRqDl",
+    "name": "DDG-1801",
+    "type": "model",
+    "filename": "MPxX-HRqDl.glb",
+    "thumbnail": "/uploads/thumbnails/MPxX-HRqDl_thumb.png",
+    "url": "/uploads/models/MPxX-HRqDl.glb",
+    "size": 82856620,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "导弹驱逐舰"
+    },
+    "scale": 0.00795,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 21.476,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:24.543Z",
+    "scope": "global"
+  },
+  {
+    "id": "Qi5GMvl7cX",
+    "name": "DDG-991",
+    "type": "model",
+    "filename": "Qi5GMvl7cX.glb",
+    "thumbnail": "/uploads/thumbnails/Qi5GMvl7cX_thumb.png",
+    "url": "/uploads/models/Qi5GMvl7cX.glb",
+    "size": 19512712,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "导弹驱逐舰"
+    },
+    "scale": 0.0082,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 77.481,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:25.004Z",
+    "scope": "global"
+  },
+  {
+    "id": "PPPV4fCbKa",
+    "name": "DDH-183",
+    "type": "model",
+    "filename": "PPPV4fCbKa.glb",
+    "thumbnail": "/uploads/thumbnails/PPPV4fCbKa_thumb.png",
+    "url": "/uploads/models/PPPV4fCbKa.glb",
+    "size": 45878912,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 11.22,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:26.195Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "UflAv5monH",
+    "name": "FFM-1",
+    "type": "model",
+    "filename": "UflAv5monH.glb",
+    "thumbnail": "/uploads/thumbnails/UflAv5monH_thumb.png",
+    "url": "/uploads/models/UflAv5monH.glb",
+    "size": 11122264,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "护卫舰"
+    },
+    "scale": 0.0234,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 13.309,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:26.506Z",
+    "scope": "global"
+  },
+  {
+    "id": "BUMUXSfgt-",
+    "name": "LHA-6",
+    "type": "model",
+    "filename": "BUMUXSfgt-.glb",
+    "thumbnail": "/uploads/thumbnails/BUMUXSfgt-_thumb.png",
+    "url": "/uploads/models/BUMUXSfgt-.glb",
+    "size": 147683072,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 2.4547,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 7.76,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:28.747Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "j-BF2ev29t",
+    "name": "LHD-1",
+    "type": "model",
+    "filename": "j-BF2ev29t.glb",
+    "thumbnail": "/uploads/thumbnails/j-BF2ev29t_thumb.png",
+    "url": "/uploads/models/j-BF2ev29t.glb",
+    "size": 64348540,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "两栖攻击舰"
+    },
+    "scale": 0.00745,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 14.559,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:29.280Z",
+    "scope": "global"
+  },
+  {
+    "id": "JJuLhWLqmH",
+    "name": "LPH-6111",
+    "type": "model",
+    "filename": "JJuLhWLqmH.glb",
+    "thumbnail": "/uploads/thumbnails/JJuLhWLqmH_thumb.png",
+    "url": "/uploads/models/JJuLhWLqmH.glb",
+    "size": 93610240,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 0.0445,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 23.409,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:30.081Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "XgOhE6tprx",
+    "name": "PFG-1101",
+    "type": "model",
+    "filename": "XgOhE6tprx.glb",
+    "thumbnail": "/uploads/thumbnails/XgOhE6tprx_thumb.png",
+    "url": "/uploads/models/XgOhE6tprx.glb",
+    "size": 31503148,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "护卫舰"
+    },
+    "scale": 0.0578,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 68.947,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:30.264Z",
+    "scope": "global"
+  },
+  {
+    "id": "V6PNAKM2Mw",
+    "name": "SS-501",
+    "type": "model",
+    "filename": "V6PNAKM2Mw.glb",
+    "thumbnail": "/uploads/thumbnails/V6PNAKM2Mw_thumb.png",
+    "url": "/uploads/models/V6PNAKM2Mw.glb",
+    "size": 21265460,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "潜艇"
+    },
+    "scale": 0.00754,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 14.07,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:30.377Z",
+    "scope": "global"
+  },
+  {
+    "id": "UjUNmjlA6a",
+    "name": "SSN-773",
+    "type": "model",
+    "filename": "UjUNmjlA6a.glb",
+    "thumbnail": "/uploads/thumbnails/UjUNmjlA6a_thumb.png",
+    "url": "/uploads/models/UjUNmjlA6a.glb",
+    "size": 17807332,
+    "tags": {
+      "primary": "舰船",
+      "secondary": "核潜艇"
+    },
+    "scale": 1,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 10.645,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:30.471Z",
+    "scope": "global"
+  },
+  {
+    "id": "kp6hCGoMnc",
+    "name": "T-AGOS-19",
+    "type": "model",
+    "filename": "kp6hCGoMnc.glb",
+    "thumbnail": "/uploads/thumbnails/kp6hCGoMnc_thumb.png",
+    "url": "/uploads/models/kp6hCGoMnc.glb",
+    "size": 21318248,
+    "tags": {
+      "primary": "舰船"
+    },
+    "scale": 2.1878,
+    "rotation": 0,
+    "offsetX": 0,
+    "offsetY": 7.76,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-23T02:22:30.580Z",
+    "scope": "global",
+    "description": ""
+  },
+  {
+    "id": "QCYeQCqvIb",
+    "name": "铠甲-S1",
+    "type": "model",
+    "filename": "QCYeQCqvIb.glb",
+    "thumbnail": "/uploads/thumbnails/QCYeQCqvIb_thumb.png",
+    "url": "/uploads/models/QCYeQCqvIb.glb",
+    "size": 26792908,
+    "tags": {
+      "primary": "防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.299Z",
+    "scope": "global",
+    "description": "",
+    "scale": 14.4544,
+    "offsetX": 0,
+    "offsetY": 3.27,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "Q4GpxVSjqJ",
+    "name": "S-300 防空导弹系统（SA-10）",
+    "type": "model",
+    "filename": "Q4GpxVSjqJ.glb",
+    "thumbnail": "/uploads/thumbnails/Q4GpxVSjqJ_thumb.png",
+    "url": "/uploads/models/Q4GpxVSjqJ.glb",
+    "size": 1519196,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.329Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · S-300"
+  },
+  {
+    "id": "r7xCZaAu_p",
+    "name": "S-350 勇士防空导弹系统",
+    "type": "model",
+    "filename": "r7xCZaAu_p.glb",
+    "thumbnail": "/uploads/thumbnails/r7xCZaAu_p_thumb.png",
+    "url": "/uploads/models/r7xCZaAu_p.glb",
+    "size": 2734104,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.362Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · S-350"
+  },
+  {
+    "id": "XXuv20ttUj",
+    "name": "S-400 凯旋防空导弹系统（SA-21）",
+    "type": "model",
+    "filename": "XXuv20ttUj.glb",
+    "thumbnail": "/uploads/thumbnails/XXuv20ttUj_thumb.png",
+    "url": "/uploads/models/XXuv20ttUj.glb",
+    "size": 2305336,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.391Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · S-400"
+  },
+  {
+    "id": "L1ywOVynyD",
+    "name": "山毛榉 SA-11 中程防空系统",
+    "type": "model",
+    "filename": "L1ywOVynyD.glb",
+    "thumbnail": "/uploads/thumbnails/L1ywOVynyD_thumb.png",
+    "url": "/uploads/models/L1ywOVynyD.glb",
+    "size": 2921012,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.420Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-11-Buk"
+  },
+  {
+    "id": "Hq_e_hm8Xy",
+    "name": "SA-12a 格里森防空系统",
+    "type": "model",
+    "filename": "Hq_e_hm8Xy.glb",
+    "thumbnail": "/uploads/thumbnails/Hq_e_hm8Xy_thumb.png",
+    "url": "/uploads/models/Hq_e_hm8Xy.glb",
+    "size": 3121664,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.446Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-12a"
+  },
+  {
+    "id": "qVPaG1FOud",
+    "name": "SA-12b 巨人防空系统",
+    "type": "model",
+    "filename": "qVPaG1FOud.glb",
+    "thumbnail": "/uploads/thumbnails/qVPaG1FOud_thumb.png",
+    "url": "/uploads/models/qVPaG1FOud.glb",
+    "size": 2883364,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.477Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-12b"
+  },
+  {
+    "id": "pNMWOHQ-MW",
+    "name": "SA-13 地鼠短程防空系统",
+    "type": "model",
+    "filename": "pNMWOHQ-MW.glb",
+    "thumbnail": "/uploads/thumbnails/pNMWOHQ-MW_thumb.png",
+    "url": "/uploads/models/pNMWOHQ-MW.glb",
+    "size": 2846532,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.508Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-13"
+  },
+  {
+    "id": "cVQCYQNxcL",
+    "name": "山毛榉-M2 SA-17 防空系统",
+    "type": "model",
+    "filename": "cVQCYQNxcL.glb",
+    "thumbnail": "/uploads/thumbnails/cVQCYQNxcL_thumb.png",
+    "url": "/uploads/models/cVQCYQNxcL.glb",
+    "size": 2953752,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.538Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-17-Buk-M2"
+  },
+  {
+    "id": "0VrM3JzI9i",
+    "name": "SA-19 通古斯卡弹炮合一防空系统",
+    "type": "model",
+    "filename": "0VrM3JzI9i.glb",
+    "thumbnail": "/uploads/thumbnails/0VrM3JzI9i_thumb.png",
+    "url": "/uploads/models/0VrM3JzI9i.glb",
+    "size": 3639592,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.564Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-19-Tunguska"
+  },
+  {
+    "id": "FODnhHJgBk",
+    "name": "SA-1 纪尔德防空系统",
+    "type": "model",
+    "filename": "FODnhHJgBk.glb",
+    "thumbnail": "/uploads/thumbnails/FODnhHJgBk_thumb.png",
+    "url": "/uploads/models/FODnhHJgBk.glb",
+    "size": 556724,
+    "tags": {
+      "primary": "防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.586Z",
+    "scope": "global",
+    "description": "",
+    "scale": 4.1687,
+    "offsetX": 0,
+    "offsetY": 1.84,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "TgIceBheJf",
+    "name": "SA-2 指南针防空导弹系统",
+    "type": "model",
+    "filename": "TgIceBheJf.glb",
+    "thumbnail": "/uploads/thumbnails/TgIceBheJf_thumb.png",
+    "url": "/uploads/models/TgIceBheJf.glb",
+    "size": 1278272,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.609Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-2"
+  },
+  {
+    "id": "plmckBOn-d",
+    "name": "SA-3 果阿中低空防空系统",
+    "type": "model",
+    "filename": "plmckBOn-d.glb",
+    "thumbnail": "/uploads/thumbnails/plmckBOn-d_thumb.png",
+    "url": "/uploads/models/plmckBOn-d.glb",
+    "size": 1607572,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.633Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-3"
+  },
+  {
+    "id": "UD6vf3zV5B",
+    "name": "SA-4 加涅夫防空系统",
+    "type": "model",
+    "filename": "UD6vf3zV5B.glb",
+    "thumbnail": "/uploads/thumbnails/UD6vf3zV5B_thumb.png",
+    "url": "/uploads/models/UD6vf3zV5B.glb",
+    "size": 3076356,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.658Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-4"
+  },
+  {
+    "id": "wi6C5eke1W",
+    "name": "SA-5 甘蒙远程防空系统",
+    "type": "model",
+    "filename": "wi6C5eke1W.glb",
+    "thumbnail": "/uploads/thumbnails/wi6C5eke1W_thumb.png",
+    "url": "/uploads/models/wi6C5eke1W.glb",
+    "size": 2093944,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.686Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-5"
+  },
+  {
+    "id": "Rwf-ErfuA6",
+    "name": "SA-6 库柏自行防空系统",
+    "type": "model",
+    "filename": "Rwf-ErfuA6.glb",
+    "thumbnail": "/uploads/thumbnails/Rwf-ErfuA6_thumb.png",
+    "url": "/uploads/models/Rwf-ErfuA6.glb",
+    "size": 2730312,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.711Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-6-Kub"
+  },
+  {
+    "id": "kVU0qmQ8YA",
+    "name": "SA-7 圣杯单兵便携防空导弹",
+    "type": "model",
+    "filename": "kVU0qmQ8YA.glb",
+    "thumbnail": "/uploads/thumbnails/kVU0qmQ8YA_thumb.png",
+    "url": "/uploads/models/kVU0qmQ8YA.glb",
+    "size": 1561532,
+    "tags": {
+      "primary": "防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.735Z",
+    "scope": "global",
+    "description": "",
+    "scale": 38.9045,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "vgrbTEZrjD",
+    "name": "SA-8 壁虎短程自行防空系统",
+    "type": "model",
+    "filename": "vgrbTEZrjD.glb",
+    "thumbnail": "/uploads/thumbnails/vgrbTEZrjD_thumb.png",
+    "url": "/uploads/models/vgrbTEZrjD.glb",
+    "size": 3392736,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.765Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-8"
+  },
+  {
+    "id": "7dUNxIQNE1",
+    "name": "SA-9 加斯金自行防空系统",
+    "type": "model",
+    "filename": "7dUNxIQNE1.glb",
+    "thumbnail": "/uploads/thumbnails/7dUNxIQNE1_thumb.png",
+    "url": "/uploads/models/7dUNxIQNE1.glb",
+    "size": 3690572,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.791Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · SA-9"
+  },
+  {
+    "id": "TCwAW12bxU",
+    "name": "道尔-M1 防空系统（SA-15）",
+    "type": "model",
+    "filename": "TCwAW12bxU.glb",
+    "thumbnail": "/uploads/thumbnails/TCwAW12bxU_thumb.png",
+    "url": "/uploads/models/TCwAW12bxU.glb",
+    "size": 4892400,
+    "tags": {
+      "primary": "防空",
+      "secondary": "现代防空"
+    },
+    "uploadedAt": "2026-06-23T13:49:59.817Z",
+    "scope": "global",
+    "description": "M00196 防空反导武器装备集 · Tor-M1"
+  },
+  {
+    "id": "ljPFhZ741z",
+    "name": "现代军事装备-01",
+    "type": "model",
+    "filename": "ljPFhZ741z.glb",
+    "thumbnail": "/uploads/thumbnails/ljPFhZ741z_thumb.png",
+    "url": "/uploads/models/ljPFhZ741z.glb",
+    "size": 1659760,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.378Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "XNsUXbRhdG",
+    "name": "现代军事装备-03",
+    "type": "model",
+    "filename": "XNsUXbRhdG.glb",
+    "thumbnail": "/uploads/thumbnails/XNsUXbRhdG_thumb.png",
+    "url": "/uploads/models/XNsUXbRhdG.glb",
+    "size": 5874768,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.439Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "A3iSS8VqpB",
+    "name": "现代军事装备-04",
+    "type": "model",
+    "filename": "A3iSS8VqpB.glb",
+    "thumbnail": "/uploads/thumbnails/A3iSS8VqpB_thumb.png",
+    "url": "/uploads/models/A3iSS8VqpB.glb",
+    "size": 1283080,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.464Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "PqBrCQhPF-",
+    "name": "现代军事装备-05",
+    "type": "model",
+    "filename": "PqBrCQhPF-.glb",
+    "thumbnail": "/uploads/thumbnails/PqBrCQhPF-_thumb.png",
+    "url": "/uploads/models/PqBrCQhPF-.glb",
+    "size": 509108,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.487Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "DvxPYbi1NE",
+    "name": "现代军事装备-06",
+    "type": "model",
+    "filename": "DvxPYbi1NE.glb",
+    "thumbnail": "/uploads/thumbnails/DvxPYbi1NE_thumb.png",
+    "url": "/uploads/models/DvxPYbi1NE.glb",
+    "size": 432932,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.510Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "qGoX8CxeRs",
+    "name": "现代军事装备-07",
+    "type": "model",
+    "filename": "qGoX8CxeRs.glb",
+    "thumbnail": "/uploads/thumbnails/qGoX8CxeRs_thumb.png",
+    "url": "/uploads/models/qGoX8CxeRs.glb",
+    "size": 21438428,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.554Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "uVQ4HjFiDN",
+    "name": "现代军事装备-08",
+    "type": "model",
+    "filename": "uVQ4HjFiDN.glb",
+    "thumbnail": "/uploads/thumbnails/uVQ4HjFiDN_thumb.png",
+    "url": "/uploads/models/uVQ4HjFiDN.glb",
+    "size": 26304,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.577Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "Rc_XKg5rI6",
+    "name": "现代军事装备-09",
+    "type": "model",
+    "filename": "Rc_XKg5rI6.glb",
+    "thumbnail": "/uploads/thumbnails/Rc_XKg5rI6_thumb.png",
+    "url": "/uploads/models/Rc_XKg5rI6.glb",
+    "size": 24884,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.600Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "fElz_cAM85",
+    "name": "现代军事装备-10",
+    "type": "model",
+    "filename": "fElz_cAM85.glb",
+    "thumbnail": "/uploads/thumbnails/fElz_cAM85_thumb.png",
+    "url": "/uploads/models/fElz_cAM85.glb",
+    "size": 5828184,
+    "tags": {
+      "primary": "军事",
+      "secondary": "现代军事装备"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.629Z",
+    "scope": "global",
+    "description": "M00226 现代军事武器装备 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "qxhAhcQJPM",
+    "name": "舰载导弹-01",
+    "type": "model",
+    "filename": "qxhAhcQJPM.glb",
+    "thumbnail": "/uploads/thumbnails/qxhAhcQJPM_thumb.png",
+    "url": "/uploads/models/qxhAhcQJPM.glb",
+    "size": 21072,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.653Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "LSsFzulCAi",
+    "name": "舰载导弹-02",
+    "type": "model",
+    "filename": "LSsFzulCAi.glb",
+    "thumbnail": "/uploads/thumbnails/LSsFzulCAi_thumb.png",
+    "url": "/uploads/models/LSsFzulCAi.glb",
+    "size": 16508,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.682Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "u1B6L2_pD5",
+    "name": "舰载导弹-03",
+    "type": "model",
+    "filename": "u1B6L2_pD5.glb",
+    "thumbnail": "/uploads/thumbnails/u1B6L2_pD5_thumb.png",
+    "url": "/uploads/models/u1B6L2_pD5.glb",
+    "size": 22052,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.704Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "LnW7YkP8DA",
+    "name": "舰载导弹-04",
+    "type": "model",
+    "filename": "LnW7YkP8DA.glb",
+    "thumbnail": "/uploads/thumbnails/LnW7YkP8DA_thumb.png",
+    "url": "/uploads/models/LnW7YkP8DA.glb",
+    "size": 23764,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.730Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "-rglL8nI2Z",
+    "name": "舰载导弹-05",
+    "type": "model",
+    "filename": "-rglL8nI2Z.glb",
+    "thumbnail": "/uploads/thumbnails/-rglL8nI2Z_thumb.png",
+    "url": "/uploads/models/-rglL8nI2Z.glb",
+    "size": 21176,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.753Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "punJoF589A",
+    "name": "舰载导弹-06",
+    "type": "model",
+    "filename": "punJoF589A.glb",
+    "thumbnail": "/uploads/thumbnails/punJoF589A_thumb.png",
+    "url": "/uploads/models/punJoF589A.glb",
+    "size": 26676,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.775Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "vliGc8nmTQ",
+    "name": "舰载导弹-07",
+    "type": "model",
+    "filename": "vliGc8nmTQ.glb",
+    "thumbnail": "/uploads/thumbnails/vliGc8nmTQ_thumb.png",
+    "url": "/uploads/models/vliGc8nmTQ.glb",
+    "size": 22464,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.797Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "yO7KSk5-nI",
+    "name": "舰载导弹-08",
+    "type": "model",
+    "filename": "yO7KSk5-nI.glb",
+    "thumbnail": "/uploads/thumbnails/yO7KSk5-nI_thumb.png",
+    "url": "/uploads/models/yO7KSk5-nI.glb",
+    "size": 44016,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.820Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "e3eN-F45dX",
+    "name": "舰载导弹-09",
+    "type": "model",
+    "filename": "e3eN-F45dX.glb",
+    "thumbnail": "/uploads/thumbnails/e3eN-F45dX_thumb.png",
+    "url": "/uploads/models/e3eN-F45dX.glb",
+    "size": 23660,
+    "tags": {
+      "primary": "军事",
+      "secondary": "舰载导弹"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.843Z",
+    "scope": "global",
+    "description": "舰载导弹+制导导弹+巡航导弹集合 · 待命名，请看缩略图后重命名"
+  },
+  {
+    "id": "qRyi8HxZCe",
+    "name": "舰载导弹-10",
+    "type": "model",
+    "filename": "qRyi8HxZCe.glb",
+    "thumbnail": "/uploads/thumbnails/qRyi8HxZCe_thumb.png",
+    "url": "/uploads/models/qRyi8HxZCe.glb",
+    "size": 20880,
+    "tags": {
+      "primary": "军事"
+    },
+    "uploadedAt": "2026-06-23T13:55:44.867Z",
+    "scope": "global",
+    "description": "",
+    "scale": 5.77,
+    "offsetX": 0,
+    "offsetY": 0,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "27x4fQbdlR",
+    "name": "山东舰 CV-17 航空母舰",
+    "type": "model",
+    "filename": "27x4fQbdlR.glb",
+    "thumbnail": "/uploads/thumbnails/27x4fQbdlR_thumb.png",
+    "url": "/uploads/models/27x4fQbdlR.glb",
+    "size": 34658860,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:08:39.801Z",
+    "scope": "global",
+    "description": "",
+    "scale": 33.1131,
+    "offsetX": 0,
+    "offsetY": 8.57,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "l_B8DDwSRX",
+    "name": "E-2D 鹰眼舰载预警机（美军）",
+    "type": "model",
+    "filename": "l_B8DDwSRX.glb",
+    "thumbnail": "/uploads/thumbnails/l_B8DDwSRX_thumb.png",
+    "url": "/uploads/models/l_B8DDwSRX.glb",
+    "size": 4300276,
+    "tags": {
+      "primary": "航空",
+      "secondary": "中国军事"
+    },
+    "uploadedAt": "2026-06-23T14:08:40.212Z",
+    "scope": "global",
+    "description": "E-2D鹰眼预警机",
+    "scale": 1.01,
+    "offsetX": 0,
+    "offsetY": 3.136,
+    "offsetZ": 0
+  },
+  {
+    "id": "XMnz4_21Q1",
+    "name": "翼龙-1 无人作战机",
+    "type": "model",
+    "filename": "XMnz4_21Q1.glb",
+    "thumbnail": "/uploads/thumbnails/XMnz4_21Q1_thumb.png",
+    "url": "/uploads/models/XMnz4_21Q1.glb",
+    "size": 747808,
+    "tags": {
+      "primary": "航空",
+      "secondary": "中国军事"
+    },
+    "uploadedAt": "2026-06-23T14:08:40.506Z",
+    "scope": "global",
+    "description": "翼龙-1无人机",
+    "scale": 0.996,
+    "offsetX": 0,
+    "offsetY": 4.811,
+    "offsetZ": 0
+  },
+  {
+    "id": "MFw8l-9EbW",
+    "name": "轰-6K 战略轰炸机",
+    "type": "model",
+    "filename": "MFw8l-9EbW.glb",
+    "thumbnail": "/uploads/thumbnails/MFw8l-9EbW_thumb.png",
+    "url": "/uploads/models/MFw8l-9EbW.glb",
+    "size": 21281532,
+    "tags": {
+      "primary": "航空",
+      "secondary": "中国军事"
+    },
+    "uploadedAt": "2026-06-23T14:08:41.013Z",
+    "scope": "global",
+    "description": "轰-6K战略轰炸机",
+    "scale": 0.928,
+    "offsetX": 0,
+    "offsetY": 4.649,
+    "offsetZ": 0
+  },
+  {
+    "id": "H1VBBnH36y",
+    "name": "歼-11B 制空战斗机",
+    "type": "model",
+    "filename": "H1VBBnH36y.glb",
+    "thumbnail": "/uploads/thumbnails/H1VBBnH36y_thumb.png",
+    "url": "/uploads/models/H1VBBnH36y.glb",
+    "size": 2727656,
+    "tags": {
+      "primary": "航空",
+      "secondary": "中国军事"
+    },
+    "uploadedAt": "2026-06-23T14:08:41.716Z",
+    "scope": "global",
+    "description": "歼-11B战斗机",
+    "scale": 0.969,
+    "offsetX": 0,
+    "offsetY": 2.413,
+    "offsetZ": 0
+  },
+  {
+    "id": "AL0jdDdOi4",
+    "name": "空警-600 舰载预警机",
+    "type": "model",
+    "filename": "AL0jdDdOi4.glb",
+    "thumbnail": "/uploads/thumbnails/AL0jdDdOi4_thumb.png",
+    "url": "/uploads/models/AL0jdDdOi4.glb",
+    "size": 25133252,
+    "tags": {
+      "primary": "航空",
+      "secondary": "中国军事"
+    },
+    "uploadedAt": "2026-06-23T14:08:42.085Z",
+    "scope": "global",
+    "description": "空警-600预警机",
+    "scale": 1.14,
+    "offsetX": 0,
+    "offsetY": 7.307,
+    "offsetZ": 0
+  },
+  {
+    "id": "Eucx_lQL3G",
+    "name": "056型护卫舰（轻型护卫舰）",
+    "type": "model",
+    "filename": "Eucx_lQL3G.glb",
+    "thumbnail": "/uploads/thumbnails/Eucx_lQL3G_thumb.png",
+    "url": "/uploads/models/Eucx_lQL3G.glb",
+    "size": 272984,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:08:42.384Z",
+    "scope": "global",
+    "description": "",
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 6.12,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "7llJVa4DZh",
+    "name": "055型万吨大驱",
+    "type": "model",
+    "filename": "7llJVa4DZh.glb",
+    "thumbnail": "/uploads/thumbnails/7llJVa4DZh_thumb.png",
+    "url": "/uploads/models/7llJVa4DZh.glb",
+    "size": 21384532,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:13:04.607Z",
+    "scope": "global",
+    "description": "",
+    "scale": 0.1318,
+    "offsetX": 0,
+    "offsetY": 20,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "i28PuR1ozf",
+    "name": "辽宁舰 CV-16 航空母舰",
+    "type": "model",
+    "filename": "i28PuR1ozf.glb",
+    "thumbnail": "/uploads/thumbnails/i28PuR1ozf_thumb.png",
+    "url": "/uploads/models/i28PuR1ozf.glb",
+    "size": 14233572,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:13:04.969Z",
+    "scope": "global",
+    "description": "",
+    "scale": 100,
+    "offsetX": 0,
+    "offsetY": 8.78,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "SAggZXhWlS",
+    "name": "052D 导弹驱逐舰",
+    "type": "model",
+    "filename": "SAggZXhWlS.glb",
+    "thumbnail": "/uploads/thumbnails/SAggZXhWlS_thumb.png",
+    "url": "/uploads/models/SAggZXhWlS.glb",
+    "size": 10388376,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:13:05.418Z",
+    "scope": "global",
+    "description": "",
+    "scale": 0.0112,
+    "offsetX": 0,
+    "offsetY": 13.88,
+    "offsetZ": 0,
+    "rotationX": -90,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "38ZJC_CQ_o",
+    "name": "歼-20 隐身战斗机",
+    "type": "model",
+    "filename": "38ZJC_CQ_o.glb",
+    "thumbnail": "/uploads/thumbnails/38ZJC_CQ_o_thumb.png",
+    "url": "/uploads/models/38ZJC_CQ_o.glb",
+    "size": 1796112,
+    "tags": {
+      "primary": "航空",
+      "secondary": "解放军"
+    },
+    "uploadedAt": "2026-06-23T14:13:05.695Z",
+    "scope": "global",
+    "description": "中国第五代隐身战斗机",
+    "scale": 1.66,
+    "offsetX": 0,
+    "offsetY": 10.167,
+    "offsetZ": 0
+  },
+  {
+    "id": "KAiP4nIkzY",
+    "name": "福建舰 CV-18",
+    "type": "model",
+    "filename": "KAiP4nIkzY.glb",
+    "thumbnail": "/uploads/thumbnails/KAiP4nIkzY_thumb.png",
+    "url": "/uploads/models/KAiP4nIkzY.glb",
+    "size": 5112492,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:13:06.000Z",
+    "scope": "global",
+    "description": "",
+    "scale": 0.005,
+    "offsetX": 0,
+    "offsetY": -2.65,
+    "offsetZ": 0,
+    "rotationX": -90,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "LRf2XtHK_i",
+    "name": "094A 战略核潜艇",
+    "type": "model",
+    "filename": "LRf2XtHK_i.glb",
+    "thumbnail": "/uploads/thumbnails/LRf2XtHK_i_thumb.png",
+    "url": "/uploads/models/LRf2XtHK_i.glb",
+    "size": 763780,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:13:06.395Z",
+    "scope": "global",
+    "description": "",
+    "scale": 0.0158,
+    "offsetX": 0,
+    "offsetY": -1.84,
+    "offsetZ": 0,
+    "rotationX": -90,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "4giBz0Xx49",
+    "name": "歼-35A 舰载战斗机",
+    "type": "model",
+    "filename": "4giBz0Xx49.glb",
+    "thumbnail": "/uploads/thumbnails/4giBz0Xx49_thumb.png",
+    "url": "/uploads/models/4giBz0Xx49.glb",
+    "size": 49762016,
+    "tags": {
+      "primary": "航空",
+      "secondary": "解放军"
+    },
+    "uploadedAt": "2026-06-23T14:13:06.965Z",
+    "scope": "global",
+    "description": "中国新型隐身舰载战斗机，搭载于福建舰",
+    "scale": 1.28,
+    "offsetX": 0,
+    "offsetY": 8.646,
+    "offsetZ": 0
+  },
+  {
+    "id": "1wdZ4wCfaM",
+    "name": "054A 型护卫舰",
+    "type": "model",
+    "filename": "1wdZ4wCfaM.glb",
+    "thumbnail": "/uploads/thumbnails/1wdZ4wCfaM_thumb.png",
+    "url": "/uploads/models/1wdZ4wCfaM.glb",
+    "size": 5437400,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:27:12.416Z",
+    "scope": "global",
+    "description": "",
+    "scale": 0.989,
+    "offsetX": 0,
+    "offsetY": 12.24,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "bFy0tnhht1",
+    "name": "歼-15 舰载战斗机",
+    "type": "model",
+    "filename": "bFy0tnhht1.glb",
+    "thumbnail": "/uploads/thumbnails/bFy0tnhht1_thumb.png",
+    "url": "/uploads/models/bFy0tnhht1.glb",
+    "size": 1522456,
+    "tags": {
+      "primary": "航空",
+      "secondary": "解放军"
+    },
+    "uploadedAt": "2026-06-23T14:27:12.698Z",
+    "scope": "global",
+    "description": "中国歼-15，搭载于辽宁舰/山东舰",
+    "scale": 0.000326,
+    "offsetX": 0,
+    "offsetY": 2.984,
+    "offsetZ": 0
+  },
+  {
+    "id": "5tWLnaX9F1",
+    "name": "F/A-18E/F 超级大黄蜂舰载战斗机",
+    "type": "model",
+    "filename": "5tWLnaX9F1.glb",
+    "thumbnail": "/uploads/thumbnails/5tWLnaX9F1_thumb.png",
+    "url": "/uploads/models/5tWLnaX9F1.glb",
+    "size": 12301908,
+    "tags": {
+      "primary": "航空"
+    },
+    "uploadedAt": "2026-06-23T14:29:41.236Z",
+    "scope": "global",
+    "description": "美国战机",
+    "scale": 0.0128,
+    "offsetX": 0,
+    "offsetY": 2.45,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "7N8A8V-Fu2",
+    "name": "EA-18G 咆哮者电子战机",
+    "type": "model",
+    "filename": "7N8A8V-Fu2.glb",
+    "thumbnail": "/uploads/thumbnails/7N8A8V-Fu2_thumb.png",
+    "url": "/uploads/models/7N8A8V-Fu2.glb",
+    "size": 21119876,
+    "tags": {
+      "primary": "航空",
+      "secondary": "美军"
+    },
+    "uploadedAt": "2026-06-23T14:41:22.820Z",
+    "scope": "global",
+    "description": "EA-18G Growler，美军航母舰载电子战机，F/A-18F改型",
+    "scale": 0.0101,
+    "offsetX": 0,
+    "offsetY": 2.673,
+    "offsetZ": 0
+  },
+  {
+    "id": "eb21D-WAgd",
+    "name": "尼米兹级航母",
+    "type": "model",
+    "filename": "eb21D-WAgd.glb",
+    "thumbnail": "/uploads/thumbnails/eb21D-WAgd_thumb.png",
+    "url": "/uploads/models/eb21D-WAgd.glb",
+    "size": 1817848,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:53:49.998Z",
+    "scope": "global",
+    "description": "",
+    "scale": 1,
+    "offsetX": 0,
+    "offsetY": 20,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "Qh39q1MLox",
+    "name": "美军快速战斗支援舰 AOE",
+    "type": "model",
+    "filename": "Qh39q1MLox.glb",
+    "thumbnail": "/uploads/thumbnails/Qh39q1MLox_thumb.png",
+    "url": "/uploads/models/Qh39q1MLox.glb",
+    "size": 322304,
+    "tags": {
+      "primary": "舰船"
+    },
+    "uploadedAt": "2026-06-23T14:53:50.286Z",
+    "scope": "global",
+    "description": "",
+    "scale": 0.8128,
+    "offsetX": 0,
+    "offsetY": 13.47,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0
+  },
+  {
+    "id": "3WAR4IS_Q7",
+    "name": "歼6",
+    "type": "model",
+    "filename": "3WAR4IS_Q7.glb",
+    "url": "/uploads/models/3WAR4IS_Q7.glb",
+    "size": 688088,
+    "tags": {
+      "primary": "航空"
+    },
+    "scale": 10.2329,
+    "offsetX": 0,
+    "offsetY": 0.61,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-24T03:29:38.337Z",
+    "scope": "global",
+    "description": "",
+    "thumbnail": "/uploads/thumbnails/3WAR4IS_Q7_thumb.png"
+  },
+  {
+    "id": "MU-1p5eEVh",
+    "name": "歼20白模",
+    "type": "model",
+    "filename": "MU-1p5eEVh.glb",
+    "url": "/uploads/models/MU-1p5eEVh.glb",
+    "size": 639672,
+    "tags": {
+      "primary": "航空"
+    },
+    "scale": 9.5499,
+    "offsetX": 0,
+    "offsetY": 1.02,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-24T03:29:38.370Z",
+    "scope": "global",
+    "description": "",
+    "thumbnail": "/uploads/thumbnails/MU-1p5eEVh_thumb.png"
+  },
+  {
+    "id": "2vDGfDzhxu",
+    "name": "歼11",
+    "type": "model",
+    "filename": "2vDGfDzhxu.glb",
+    "url": "/uploads/models/2vDGfDzhxu.glb",
+    "size": 657556,
+    "tags": {
+      "primary": "航空"
+    },
+    "scale": 6.3096,
+    "offsetX": 0,
+    "offsetY": 0.41,
+    "offsetZ": 0,
+    "rotationX": 0,
+    "rotationY": 0,
+    "rotationZ": 0,
+    "uploadedAt": "2026-06-24T03:29:38.406Z",
+    "scope": "global",
+    "description": "",
+    "thumbnail": "/uploads/thumbnails/2vDGfDzhxu_thumb.png"
   }
 ]

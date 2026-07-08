@@ -57,6 +57,15 @@
         @click.stop
       />
 
+      <!-- 锁图标（锚定到时间轴） -->
+      <span
+        v-if="!isCamera"
+        class="pin-btn"
+        :class="{ 'is-pinned': isPinned }"
+        :title="isPinned ? '取消时间轴锚定' : '锚定到时间轴'"
+        @click.stop="emit('toggle-pinned', object.id)"
+      >{{ isPinned ? '🔒' : '🔓' }}</span>
+
       <!-- 眼睛图标（hover 时显示，隐藏时常驻） -->
       <span
         class="eye-btn"
@@ -76,6 +85,8 @@
         :search-query="searchQuery"
         :depth="depth + 1"
         :hidden-ids="hiddenIds"
+        :pinned-ids="pinnedIds"
+        :is-top-level="false"
         @select="emit('select', $event)"
         @focus="emit('focus', $event)"
         @create-object="emit('create-object', $event)"
@@ -83,6 +94,7 @@
         @rename="emit('rename', $event)"
         @reparent="emit('reparent', $event)"
         @toggle-hidden="emit('toggle-hidden', $event)"
+        @toggle-pinned="emit('toggle-pinned', $event)"
         @create-prefab="emit('create-prefab', $event)"
         @update-prefab="emit('update-prefab', $event)"
         @detach-prefab="emit('detach-prefab', $event)"
@@ -127,11 +139,13 @@ import { ref, computed, nextTick, watch, onMounted, onUnmounted } from 'vue'
 import type { SceneObject } from '../types/project'
 
 const props = defineProps<{
-  object:      SceneObject
-  selectedId:  string | null
-  searchQuery: string
-  depth:       number
-  hiddenIds:   Set<string>
+  object:       SceneObject
+  selectedId:   string | null
+  searchQuery:  string
+  depth:        number
+  hiddenIds:    Set<string>
+  pinnedIds?:   Set<string>
+  isTopLevel?:  boolean   // 是否为顶层对象（可以显示锚定图标）
 }>()
 
 const emit = defineEmits<{
@@ -142,6 +156,7 @@ const emit = defineEmits<{
   'rename':          [payload: [id: string, name: string]]
   'reparent':        [payload: { id: string; targetId: string; position: 'before' | 'after' | 'inside' }]
   'toggle-hidden':   [id: string]
+  'toggle-pinned':   [id: string]
   'create-prefab':   [id: string]
   'update-prefab':   [id: string]
   'detach-prefab':   [id: string]
@@ -151,8 +166,9 @@ const emit = defineEmits<{
 const hasChildren = computed(() => !!props.object.children?.length)
 const expanded = ref(true)
 
-const isHidden = computed(() => props.hiddenIds.has(props.object.id))
-const isCamera = computed(() => props.object.space === 'camera' || !!props.object.components?.some(c => c.type === 'camera'))
+const isHidden  = computed(() => props.hiddenIds.has(props.object.id))
+const isCamera  = computed(() => props.object.space === 'camera' || !!props.object.components?.some(c => c.type === 'camera'))
+const isPinned  = computed(() => props.pinnedIds?.has(props.object.id) ?? false)
 
 // 搜索时自动展开有匹配子孙的节点
 watch(() => props.searchQuery, (q) => {
@@ -411,6 +427,22 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
 .node-row.selected .node-name { color: #fff; }
 .node-row.is-hidden .node-name { opacity: 0.4; }
 .node-row.is-hidden .node-icon { opacity: 0.4; }
+
+/* 锚定图标：锚定时常驻，否则 hover 显示 */
+.pin-btn {
+  font-size: 10px;
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.1s;
+  line-height: 1;
+  filter: grayscale(1);
+}
+.node-row:hover .pin-btn { opacity: 0.45; filter: grayscale(0.5); }
+.node-row:hover .pin-btn:hover { opacity: 1; filter: grayscale(0); }
+.pin-btn.is-pinned { opacity: 1; filter: grayscale(0); }
 
 /* 眼睛按钮：默认隐藏，hover 行时显示；隐藏状态时常驻 */
 .eye-btn {

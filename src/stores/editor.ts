@@ -1,8 +1,10 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import type { ProjectFile, Act, SceneObject, TrackNode, Keyframe } from '../types/project'
+import type { ProjectFile, Act, SceneObject, ObjectKF, Keyframe, TrackNode } from '../types/project'
 import { cameraNodesFromObject, ensureCameraObject, findCameraObject, isCameraObject, pinCameraObjectToTop, syncMainCameraTrackDuration } from '../utils/cameraObject'
 import { createTimelinePlayer } from '../utils/timelinePlayer'
+import { getObjectStateAtTime } from '../utils/objectState'
+import { normalizeRailwayStylesInObjects } from '../utils/railwayStyle'
 
 interface DirtyOptions {
   history?: boolean
@@ -25,28 +27,8 @@ function serializeProjectForSave(data: ProjectFile): ProjectFile {
   const { camera: _deprecatedCamera, ...rest } = data as ProjectFile & { camera?: unknown }
   return {
     ...rest,
-    objects: data.objects.map(stripRuntimeGeoCacheFromObject),
+    objects: normalizeRailwayStylesInObjects(data.objects).map(stripRuntimeGeoCacheFromObject),
   }
-}
-
-function syncExtendToEndTracksInObject(obj: SceneObject, endTime: number) {
-  if (obj.track?.length) {
-    for (const track of obj.track) {
-      if (!track.extendToEnd) continue
-      const previousDuration = track.duration
-      track.duration = Math.max(0.1, endTime - track.startTime)
-      syncEndKeyframeForTrack(track, previousDuration)
-    }
-  }
-  obj.children?.forEach(child => syncExtendToEndTracksInObject(child, endTime))
-}
-
-function syncEndKeyframeForTrack(track: TrackNode, previousDuration: number) {
-  if (!track.keyframes?.length) return
-  const maxTime = Math.max(...track.keyframes.map(k => k.time))
-  if (Math.abs(maxTime - previousDuration) > 0.001) return
-  const endIdx = track.keyframes.findIndex(k => k.time === maxTime)
-  if (endIdx >= 0) track.keyframes[endIdx] = { ...track.keyframes[endIdx], time: track.duration }
 }
 
 export const useEditorStore = defineStore('editor', () => {
@@ -118,6 +100,7 @@ export const useEditorStore = defineStore('editor', () => {
     const res = await fetch(`/api/projects/${projectId}`)
     if (!res.ok) throw new Error('Failed to load project')
     const loaded: ProjectFile = await res.json()
+    loaded.objects = normalizeRailwayStylesInObjects(loaded.objects)
     const camera = ensureCameraObject(loaded.objects)
     pinCameraObjectToTop(loaded.objects, camera.id)
     project.value = loaded
@@ -131,7 +114,6 @@ export const useEditorStore = defineStore('editor', () => {
   async function saveProject() {
     if (!currentProjectId.value || !project.value) return
     normalizeActTimeline()
-    syncExtendToEndTracks()
     isSaving.value = true
     try {
       const res = await fetch(`/api/projects/${currentProjectId.value}`, {
@@ -207,13 +189,6 @@ export const useEditorStore = defineStore('editor', () => {
       cursor = act.startTime + act.duration
     }
     syncMainCameraTrackDuration(findCameraObject(project.value.objects), getActsEnd())
-    syncExtendToEndTracks()
-  }
-
-  function syncExtendToEndTracks() {
-    if (!project.value) return
-    const endTime = getActsEnd()
-    project.value.objects.forEach(obj => syncExtendToEndTracksInObject(obj, endTime))
   }
 
   function updateActDuration(seq: number, duration: number) {
@@ -377,56 +352,84 @@ export const useEditorStore = defineStore('editor', () => {
     return { parent: null, index: -1 }
   }
 
-  function updateObjectTrack(objectId: string, track: TrackNode[]) {
+  function addObjectKeyframe(objectId: string, kf: ObjectKF) {
+    if (!project.value) return
+    const obj = findObjectById(project.value.objects, objectId)
+    if (!obj) return
+    const kfs = [...(obj.keyframes ?? [])]
+    kfs.push(kf)
+    kfs.sort((a, b) => a.time - b.time)
+    obj.keyframes = kfs
+    markDirty()
+  }
+
+  // 新增：更新一个关键帧
+  function updateObjectKeyframe(objectId: string, kfId: string, patch: Partial<ObjectKF>, options: DirtyOptions = {}) {
+    if (!project.value) return
+    const obj = findObjectById(project.value.objects, objectId)
+    if (!obj) return
+    const kfs = (obj.keyframes ?? []).map(k => k.id === kfId ? { ...k, ...patch } : k)
+    kfs.sort((a, b) => a.time - b.time)
+    obj.keyframes = kfs
+    markDirty(options)
+  }
+
+  // 新增：删除一个关键帧
+  function deleteObjectKeyframe(objectId: string, kfId: string) {
+    if (!project.value) return
+    const obj = findObjectById(project.value.objects, objectId)
+    if (!obj) return
+    obj.keyframes = (obj.keyframes ?? []).filter(k => k.id !== kfId)
+    markDirty()
+  }
+
+  function updateObjectTrack(objectId: string, track: TrackNode[], options: DirtyOptions = {}) {
     if (!project.value) return
     const obj = findObjectById(project.value.objects, objectId)
     if (!obj) return
     obj.track = track
-    markDirty()
+    markDirty(options)
   }
 
   function updateTrackNode(objectId: string, trackId: string, patch: Partial<TrackNode>, options: DirtyOptions = {}) {
     if (!project.value) return
     const obj = findObjectById(project.value.objects, objectId)
-    if (!obj?.track) return
-    const idx = obj.track.findIndex(n => n.id === trackId)
-    if (idx < 0) return
-    // 替换整个节点引用，确保 Vue deep watch 能检测到变化
-    obj.track[idx] = { ...obj.track[idx], ...patch }
+    const track = obj?.track?.find(t => t.id === trackId)
+    if (!track) return
+    Object.assign(track, patch)
+    if (track.keyframes?.length) {
+      track.keyframes = [...track.keyframes].sort((a, b) => a.time - b.time)
+    }
     markDirty(options)
   }
 
-  function addKeyframe(objectId: string, trackId: string, kf: Keyframe) {
+  function addKeyframe(objectId: string, trackId: string, keyframe: Keyframe, options: DirtyOptions = {}) {
     if (!project.value) return
     const obj = findObjectById(project.value.objects, objectId)
-    if (!obj?.track) return
-    const node = obj.track.find(n => n.id === trackId)
-    if (!node) return
-    if (!node.keyframes) node.keyframes = []
-    node.keyframes.push(kf)
-    node.keyframes.sort((a, b) => a.time - b.time)
-    markDirty()
+    const track = obj?.track?.find(t => t.id === trackId)
+    if (!track) return
+    track.keyframes = [...(track.keyframes ?? []), keyframe].sort((a, b) => a.time - b.time)
+    markDirty(options)
   }
 
   function updateKeyframe(objectId: string, trackId: string, index: number, patch: Partial<Keyframe>, options: DirtyOptions = {}) {
     if (!project.value) return
     const obj = findObjectById(project.value.objects, objectId)
-    if (!obj?.track) return
-    const node = obj.track.find(n => n.id === trackId)
-    if (!node?.keyframes?.[index]) return
-    Object.assign(node.keyframes[index], patch)
-    node.keyframes.sort((a, b) => a.time - b.time)
+    const track = obj?.track?.find(t => t.id === trackId)
+    const keyframe = track?.keyframes?.[index]
+    if (!track || !keyframe) return
+    track.keyframes![index] = { ...keyframe, ...patch }
+    track.keyframes = [...track.keyframes!].sort((a, b) => a.time - b.time)
     markDirty(options)
   }
 
-  function deleteKeyframe(objectId: string, trackId: string, index: number) {
+  function deleteKeyframe(objectId: string, trackId: string, index: number, options: DirtyOptions = {}) {
     if (!project.value) return
     const obj = findObjectById(project.value.objects, objectId)
-    if (!obj?.track) return
-    const node = obj.track.find(n => n.id === trackId)
-    if (!node?.keyframes) return
-    node.keyframes.splice(index, 1)
-    markDirty()
+    const track = obj?.track?.find(t => t.id === trackId)
+    if (!track?.keyframes?.[index]) return
+    track.keyframes = track.keyframes.filter((_, i) => i !== index)
+    markDirty(options)
   }
 
   // 递归查找对象（支持 children）
@@ -440,53 +443,28 @@ export const useEditorStore = defineStore('editor', () => {
     }
   }
 
-  // 移动对象：更新自身坐标，并递归同步 follow.position=true 且无位置关键帧的子孙
+  // 移动对象：更新自身坐标，并递归同步 followParent=true 的子孙
+  // 无论对象本身是否有父对象，一律用绝对坐标处理；followParent 仅决定子对象是否跟随
   function moveObject(id: string, newLon: number, newLat: number) {
     if (!project.value) return
     const obj = findObjectById(project.value.objects, id)
     if (!obj) return
-    const parentInfo = findParentAndIndex(project.value.objects, id)
-    const followsParent = !!parentInfo.parent && obj.follow?.position !== false
     const currentPos = currentWorldPosition(obj, currentTime.value)
     const dLon = newLon - currentPos.lon
     const dLat = newLat - currentPos.lat
     if (dLon === 0 && dLat === 0) return
-    if (followsParent) {
-      const parentPos = currentWorldPosition(parentInfo.parent!, currentTime.value)
-      const currentOffsetPos = currentOffset(obj, currentTime.value)
-      const nextOffset = {
-        lon: newLon - parentPos.lon,
-        lat: newLat - parentPos.lat,
-      }
-      const offsetDelta = {
-        lon: nextOffset.lon - currentOffsetPos.lon,
-        lat: nextOffset.lat - currentOffsetPos.lat,
-      }
-      if (offsetDelta.lon === 0 && offsetDelta.lat === 0) return
-      translateFollowOffsets(obj, offsetDelta.lon, offsetDelta.lat)
-      markDirty()
-      return
-    }
 
-    const hasMotion = obj.track?.some(node => (node.motion?.points?.length ?? 0) > 0) ?? false
     const hasPositionKf = hasPositionKeyframe(obj)
-    if (!hasMotion && !hasPositionKf) {
+    if (!hasPositionKf) {
       const oldLon = obj.transform.lon ?? currentPos.lon
       const oldLat = obj.transform.lat ?? currentPos.lat
       const directDLon = newLon - oldLon
       const directDLat = newLat - oldLat
       obj.transform.lon = newLon
       obj.transform.lat = newLat
-      if (obj.track) {
-        for (const node of obj.track) {
-          if (node.baseTransform) {
-            if (node.baseTransform.lon !== undefined) node.baseTransform.lon = newLon
-            if (node.baseTransform.lat !== undefined) node.baseTransform.lat = newLat
-          }
-        }
-      }
+      translateKeyframeGeometry(obj, directDLon, directDLat)
       translateObjectGeometry(obj, directDLon, directDLat)
-      translateDetachedDescendants(obj.children ?? [], directDLon, directDLat)
+      translateFollowingChildren(obj.children ?? [], directDLon, directDLat)
       markDirty()
       return
     }
@@ -494,17 +472,8 @@ export const useEditorStore = defineStore('editor', () => {
     obj.transform.lon = (obj.transform.lon ?? currentPos.lon) + dLon
     obj.transform.lat = (obj.transform.lat ?? currentPos.lat) + dLat
     translateObjectGeometry(obj, dLon, dLat)
-    // 同步 baseTransform
-    if (obj.track) {
-      for (const node of obj.track) {
-        if (node.baseTransform) {
-          if (node.baseTransform.lon !== undefined) node.baseTransform.lon += dLon
-          if (node.baseTransform.lat !== undefined) node.baseTransform.lat += dLat
-        }
-        translateTrackGeometry(node, dLon, dLat)
-      }
-    }
-    translateDetachedDescendants(obj.children ?? [], dLon, dLat)
+    translateKeyframeGeometry(obj, dLon, dLat)
+    translateFollowingChildren(obj.children ?? [], dLon, dLat)
     markDirty()
   }
 
@@ -515,139 +484,24 @@ export const useEditorStore = defineStore('editor', () => {
   }
 
   function currentWorldPosition(obj: SceneObject, time: number): { lon: number; lat: number } {
-    if (!project.value) return currentObjectPosition(obj, time)
-    const parentInfo = findParentAndIndex(project.value.objects, obj.id)
-    const parent = parentInfo.parent
-    const followsParent = !!parent && obj.follow?.position !== false
-    if (!parent || !followsParent) return currentObjectPosition(obj, time)
-    const parentPos = currentWorldPosition(parent, time)
-    const offset = currentOffset(obj, time)
-    return {
-      lon: parentPos.lon + offset.lon,
-      lat: parentPos.lat + offset.lat,
-    }
+    return currentObjectPosition(obj, time)
   }
 
   function currentObjectPosition(obj: SceneObject, time: number): { lon: number; lat: number } {
-    const node = obj.track?.find(track => time >= track.startTime && time < track.startTime + track.duration)
-    if (!node) return { lon: obj.transform.lon ?? 0, lat: obj.transform.lat ?? 0 }
-    const rel = time - node.startTime
-    const kfs = [...(node.keyframes ?? [])].filter(kf => kf.transform?.lon !== undefined || kf.transform?.lat !== undefined)
-      .sort((a, b) => a.time - b.time)
-    if (!kfs.length) {
-      return {
-        lon: node.baseTransform?.lon ?? obj.transform.lon ?? 0,
-        lat: node.baseTransform?.lat ?? obj.transform.lat ?? 0,
-      }
-    }
-    let prev = kfs[0]
-    let next = kfs[kfs.length - 1]
-    for (let i = 0; i < kfs.length; i++) {
-      if (kfs[i].time <= rel) prev = kfs[i]
-      if (kfs[i].time >= rel) {
-        next = kfs[i]
-        break
-      }
-    }
-    const span = Math.max(0.0001, next.time - prev.time)
-    const t = prev === next ? 0 : Math.max(0, Math.min(1, (rel - prev.time) / span))
-    const lonA = prev.transform?.lon ?? node.baseTransform?.lon ?? obj.transform.lon ?? 0
-    const latA = prev.transform?.lat ?? node.baseTransform?.lat ?? obj.transform.lat ?? 0
-    const lonB = next.transform?.lon ?? lonA
-    const latB = next.transform?.lat ?? latA
-    return {
-      lon: lonA + (lonB - lonA) * t,
-      lat: latA + (latB - latA) * t,
-    }
+    const st = getObjectStateAtTime(obj, time)
+    return { lon: st.transform.lon ?? obj.transform.lon ?? 0, lat: st.transform.lat ?? obj.transform.lat ?? 0 }
   }
 
-  function currentOffset(obj: SceneObject, time: number): { lon: number; lat: number } {
-    const node = currentTrackForTime(obj, time)
-    if (!node?.keyframes?.length) return { lon: 0, lat: 0 }
-    const rel = Math.max(0, Math.min(node.duration, time - node.startTime))
-    const sorted = [...node.keyframes].sort((a, b) => a.time - b.time)
-    let prev = sorted[0]
-    let next = sorted[sorted.length - 1]
-    for (let i = 0; i < sorted.length; i++) {
-      if (sorted[i].time <= rel) prev = sorted[i]
-      if (sorted[i].time >= rel) {
-        next = sorted[i]
-        break
-      }
-    }
-    const prevLon = prev.offset?.lon ?? 0
-    const prevLat = prev.offset?.lat ?? 0
-    if (prev === next) return { lon: prevLon, lat: prevLat }
-    const nextLon = next.offset?.lon ?? 0
-    const nextLat = next.offset?.lat ?? 0
-    const span = Math.max(0.0001, next.time - prev.time)
-    const t = Math.max(0, Math.min(1, (rel - prev.time) / span))
-    return {
-      lon: prevLon + (nextLon - prevLon) * t,
-      lat: prevLat + (nextLat - prevLat) * t,
-    }
-  }
-
-  function currentTrackForTime(obj: SceneObject, time: number): TrackNode | undefined {
-    const tracks = [...(obj.track ?? [])].sort((a, b) => a.startTime - b.startTime)
-    if (!tracks.length) return undefined
-    const active = tracks.find(track => time >= track.startTime && time < track.startTime + track.duration)
-    if (active) return active
-    let previous: TrackNode | undefined
-    for (const track of tracks) {
-      if (time < track.startTime) return previous ?? track
-      previous = track
-    }
-    return previous
-  }
-
-  function translateFollowOffsets(obj: SceneObject, dLon: number, dLat: number) {
-    if (!obj.track?.length) {
-      obj.track = [{
-        id: `track-${Date.now()}`,
-        startTime: 0,
-        duration: totalDuration.value,
-        keyframes: [{ time: 0, offset: { lon: dLon, lat: dLat }, easing: 'linear' }],
-      }]
-      return
-    }
-    for (const node of obj.track) {
-      if (!node.keyframes?.length) {
-        node.keyframes = [{ time: 0, offset: { lon: dLon, lat: dLat }, easing: 'linear' }]
-        continue
-      }
-      for (const kf of node.keyframes) {
-        kf.offset = {
-          ...kf.offset,
-          lon: (kf.offset?.lon ?? 0) + dLon,
-          lat: (kf.offset?.lat ?? 0) + dLat,
-        }
-      }
-    }
-  }
-
-  // 父对象移动时，follow.position=true 的子对象由渲染层按父位置自然跟随；
-  // 这里只平移不跟随父位置的子孙，避免跟随子对象被重复偏移。
-  function translateDetachedDescendants(children: SceneObject[], dLon: number, dLat: number) {
+  // 递归平移 followParent=true 的子对象（含其子孙）
+  function translateFollowingChildren(children: SceneObject[], dLon: number, dLat: number) {
     for (const child of children) {
-      const followPos = child.follow?.position !== false  // 默认 true
-      if (followPos) {
-        translateDetachedDescendants(child.children ?? [], dLon, dLat)
-        continue
-      }
+      const follows = child.followParent !== false && child.follow?.position !== false
+      if (!follows) continue
       child.transform.lon = (child.transform.lon ?? 0) + dLon
       child.transform.lat = (child.transform.lat ?? 0) + dLat
       translateObjectGeometry(child, dLon, dLat)
-      if (child.track) {
-        for (const node of child.track) {
-          if (node.baseTransform) {
-            if (node.baseTransform.lon !== undefined) node.baseTransform.lon += dLon
-            if (node.baseTransform.lat !== undefined) node.baseTransform.lat += dLat
-          }
-          translateTrackGeometry(node, dLon, dLat)
-        }
-      }
-      translateDetachedDescendants(child.children ?? [], dLon, dLat)
+      translateKeyframeGeometry(child, dLon, dLat)
+      translateFollowingChildren(child.children ?? [], dLon, dLat)
     }
   }
 
@@ -663,33 +517,25 @@ export const useEditorStore = defineStore('editor', () => {
     }
   }
 
-  function translateTrackGeometry(node: TrackNode, dLon: number, dLat: number) {
-    if (node.motion?.points?.length) {
-      node.motion.points = node.motion.points.map(pt => ({ ...pt, lon: pt.lon + dLon, lat: pt.lat + dLat }))
-    }
-    for (const kf of node.keyframes ?? []) {
-      if (kf.transform?.lon !== undefined) kf.transform.lon += dLon
-      if (kf.transform?.lat !== undefined) kf.transform.lat += dLat
-      if (kf.componentProps?.points?.length) {
-        kf.componentProps.points = kf.componentProps.points.map(pt => ({ ...pt, lon: pt.lon + dLon, lat: pt.lat + dLat }))
+  function translateKeyframeGeometry(obj: SceneObject, dLon: number, dLat: number) {
+    for (const kf of obj.keyframes ?? []) {
+      if (kf.position) {
+        kf.position.lon += dLon
+        kf.position.lat += dLat
+        if (kf.position.incomingPath?.points?.length) {
+          kf.position.incomingPath.points = kf.position.incomingPath.points.map(pt => ({ ...pt, lon: pt.lon + dLon, lat: pt.lat + dLat }))
+        }
       }
+      kf.components?.forEach(c => {
+        if (c.props.points?.length) {
+          c.props.points = c.props.points.map(pt => ({ ...pt, lon: pt.lon + dLon, lat: pt.lat + dLat }))
+        }
+      })
     }
   }
 
-  // 判断对象是否有位置关键帧（transform.lon 或 lat）
   function hasPositionKeyframe(obj: SceneObject): boolean {
-    return obj.track?.some(node =>
-      node.keyframes?.some(kf =>
-        kf.transform?.lon !== undefined || kf.transform?.lat !== undefined
-      )
-    ) ?? false
-  }
-
-  // 判断对象是否有旋转关键帧
-  function hasRotationKeyframe(obj: SceneObject): boolean {
-    return obj.track?.some(node =>
-      node.keyframes?.some(kf => kf.transform?.rotation !== undefined)
-    ) ?? false
+    return (obj.keyframes ?? []).filter(k => k.position !== undefined).length > 1
   }
 
   // ─── 导出 ─────────────────────────────────────────────────
@@ -704,8 +550,9 @@ export const useEditorStore = defineStore('editor', () => {
     undo, redo,
     recalcActStartTimes: normalizeActTimeline,
     updateAct, updateActDuration, addAct, moveAct, deleteAct,
-    upsertObject, deleteObject, reparentObject, updateObjectTrack, updateTrackNode,
-    addKeyframe, updateKeyframe, deleteKeyframe,
-    findObjectById, moveObject, getObjectWorldPosition, hasPositionKeyframe, hasRotationKeyframe,
+    upsertObject, deleteObject, reparentObject,
+    addObjectKeyframe, updateObjectKeyframe, deleteObjectKeyframe,
+    updateObjectTrack, updateTrackNode, addKeyframe, updateKeyframe, deleteKeyframe,
+    findObjectById, moveObject, getObjectWorldPosition, hasPositionKeyframe,
   }
 })

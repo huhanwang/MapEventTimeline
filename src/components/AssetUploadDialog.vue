@@ -67,9 +67,14 @@
               <button class="aud-btn-mini" @click="resetView">重置视角</button>
             </div>
             <div class="aud-field">
-              <label>缩放 {{ scale.toFixed(1) }}x</label>
-              <input type="range" class="aud-slider" v-model.number="scale"
-                min="0.1" max="10" step="0.1" @input="applyTransform" />
+              <label>缩放 <span>{{ scale < 0.01 ? scale.toFixed(4) : scale < 1 ? scale.toFixed(3) : scale.toFixed(2) }}x</span></label>
+              <div class="aud-scale-wrap">
+                <input type="range" class="aud-slider" v-model.number="scaleLog"
+                  min="-3" max="2" step="0.01" @input="onScaleLogInput" />
+                <div class="aud-scale-center-mark" title="1x（原始大小）"></div>
+              </div>
+              <input type="number" class="aud-num" v-model.number="scale"
+                min="0.001" step="0.001" @change="onScaleNumInput" />
             </div>
             <div class="aud-field">
               <label>旋转 X {{ rotationX }}°</label>
@@ -174,6 +179,18 @@ const group    = ref('')
 const newGroup = ref('')
 const groups   = ref<string[]>([])
 const scale    = ref(1.0)
+const scaleLog = ref(0)    // log10(scale)
+
+function onScaleLogInput() {
+  scale.value = parseFloat(Math.pow(10, scaleLog.value).toFixed(4))
+  applyTransform()
+}
+function onScaleNumInput() {
+  if (scale.value <= 0) scale.value = 0.001
+  scaleLog.value = Math.log10(scale.value)
+  applyTransform()
+}
+
 const rotationX = ref(0)
 const rotationY = ref(0)
 const rotationZ = ref(0)
@@ -242,7 +259,8 @@ function disposePreview() {
 }
 
 function resetCalibration() {
-  scale.value = 1
+  scale.value    = 1
+  scaleLog.value = 0
   rotationX.value = 0
   rotationY.value = 0
   rotationZ.value = 0
@@ -299,7 +317,8 @@ function reset() {
   name.value = ''
   group.value = ''
   newGroup.value = ''
-  scale.value = 1.0
+  scale.value    = 1.0
+  scaleLog.value = 0
   rotationX.value = 0
   rotationY.value = 0
   rotationZ.value = 0
@@ -384,6 +403,33 @@ onUnmounted(() => {
 .aud-group-row { display: flex; gap: 6px; }
 .aud-group-row .aud-select { flex: 1; }
 .aud-slider { width: 100%; accent-color: #4a9eff; }
+
+.aud-scale-wrap {
+  position: relative; display: flex; align-items: center;
+}
+.aud-scale-wrap .aud-slider { flex: 1; }
+.aud-scale-center-mark {
+  position: absolute;
+  left: calc(60% - 1px);
+  top: 50%; transform: translateY(-50%);
+  width: 2px; height: 10px;
+  background: rgba(74,158,255,0.6);
+  border-radius: 1px; pointer-events: none;
+}
+.aud-scale-center-mark::after {
+  content: '1x';
+  position: absolute;
+  top: 12px; left: 50%; transform: translateX(-50%);
+  font-size: 9px; color: rgba(74,158,255,0.7); white-space: nowrap;
+}
+.aud-num {
+  width: 100%; margin-top: 4px; padding: 4px 6px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px; color: #ddd; font-size: 12px; outline: none;
+  box-sizing: border-box;
+}
+.aud-num:focus { border-color: rgba(74,158,255,0.5); }
 .aud-calibration-actions { display: flex; gap: 6px; }
 .aud-btn-mini {
   flex: 1; padding: 5px 6px;

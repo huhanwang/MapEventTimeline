@@ -46,10 +46,16 @@ event_timeline/
 
 **运行方式：**
 ```bash
-npm run dev
+npm run dev:all
 ```
 
 访问 http://localhost:5174/
+
+同时会启动：
+- 前端编辑器：http://localhost:5174/
+- 本项目服务端：http://localhost:3001/
+
+地理数据选择与完整 GeoJSON 加载由外部 Geo Explorer 服务提供，默认地址为 http://localhost:5173/ ，也可通过 `VITE_GEO_BASE_URL` 覆盖。
 
 - `/` - 主页
 - `/studio/:id` - AI 生成工作台

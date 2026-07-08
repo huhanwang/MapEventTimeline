@@ -94,6 +94,27 @@
           "label": "主相机"
         }
       ],
+      "meta": {
+        "semanticType": "camera",
+        "_origin": "human"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-camera-track-main",
+          "time": 0,
+          "visible": true,
+          "position": {
+            "lon": 120.03966852920625,
+            "lat": 20.143405963035686,
+            "height": 4785230.237899999
+          }
+        },
+        {
+          "id": "kf-disappear-camera-track-main",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ],
       "track": [
         {
           "id": "camera-track-main",
@@ -150,42 +171,21 @@
               "componentProps": {}
             },
             {
-              "time": 6.059045383590943,
+              "time": 3.952,
               "cameraState": {
                 "position": {
-                  "lon": 120.70527294325629,
-                  "lat": 39.74874168294269,
-                  "height": 172714.17169289244
+                  "lon": 122.47346393747915,
+                  "lat": 41.926147891180605,
+                  "height": 171972.69511808167
                 },
                 "orientation": {
-                  "heading": 30.892199294921316,
-                  "pitch": -22.36128468209135,
-                  "roll": 359.9767060166808
+                  "heading": 5.1072493392470975,
+                  "pitch": -70.03619318357127,
+                  "roll": 0.004852653007721812
                 },
                 "transition": {
-                  "type": "fly",
-                  "duration": 5
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 22,
-              "cameraState": {
-                "position": {
-                  "lon": 120.97199177962244,
-                  "lat": 40.30223289636155,
-                  "height": 20440.56512236844
-                },
-                "orientation": {
-                  "heading": 353.29336734184733,
-                  "pitch": -18.340154308114304,
-                  "roll": 359.985133398168
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 3
+                  "type": "cut",
+                  "duration": 1
                 }
               },
               "easing": "linear",
@@ -194,248 +194,65 @@
               "componentProps": {}
             },
             {
-              "time": 33.733,
+              "time": 18,
               "cameraState": {
                 "position": {
-                  "lon": 121.18121742604339,
-                  "lat": 40.67363014717752,
-                  "height": 25430.207838026465
+                  "lon": 120.95664646846998,
+                  "lat": 40.40516466620403,
+                  "height": 43817.85613458742
                 },
                 "orientation": {
-                  "heading": 3.713463340117731,
-                  "pitch": -23.745721022488073,
-                  "roll": 359.9990353403792
+                  "heading": 348.15804831593624,
+                  "pitch": -47.12028995976257,
+                  "roll": 0.0037573037312378333
                 },
                 "transition": {
                   "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
+                  "flyMode": "arc",
+                  "duration": 2
                 }
               },
-              "easing": "linear"
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
             },
             {
-              "time": 44.841,
+              "time": 36,
               "cameraState": {
                 "position": {
-                  "lon": 121.81189573997598,
-                  "lat": 41.174988559425124,
-                  "height": 30183.80296388508
+                  "lon": 121.18484091503657,
+                  "lat": 40.78639361017592,
+                  "height": 52866.24992595835
                 },
                 "orientation": {
-                  "heading": 39.4751000823523,
-                  "pitch": -21.95563241179994,
-                  "roll": 0.08184305171417038
+                  "heading": 357.9338276828571,
+                  "pitch": -42.1666279368652,
+                  "roll": 359.996885629506
                 },
                 "transition": {
                   "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
+                  "flyMode": "dive",
+                  "duration": 2
                 }
               },
-              "easing": "linear"
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
             },
             {
-              "time": 51.1,
+              "time": 54,
               "cameraState": {
                 "position": {
-                  "lon": 125.11015990382639,
-                  "lat": 43.45508363142454,
-                  "height": 11938.21753855379
+                  "lon": 123.18322674355414,
+                  "lat": 41.0196439991835,
+                  "height": 82842.98098470128
                 },
                 "orientation": {
-                  "heading": 18.653238682883856,
-                  "pitch": -10.819540317671805,
-                  "roll": 0.08346169973950097
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 59.14,
-              "cameraState": {
-                "position": {
-                  "lon": 123.70687899444789,
-                  "lat": 41.26345396669874,
-                  "height": 42810.72826338932
-                },
-                "orientation": {
-                  "heading": 339.5737268038339,
-                  "pitch": -19.961187821741227,
-                  "roll": 0.08502383504525195
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 64.966,
-              "cameraState": {
-                "position": {
-                  "lon": 121.36936298889277,
-                  "lat": 40.57885602674635,
-                  "height": 30117.48601846895
-                },
-                "orientation": {
-                  "heading": 326.910297747845,
-                  "pitch": -31.029647682184663,
-                  "roll": 0.052245643912143445
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 72,
-              "cameraState": {
-                "position": {
-                  "lon": 121.02379261440595,
-                  "lat": 40.48385799847124,
-                  "height": 21930.50161837273
-                },
-                "orientation": {
-                  "heading": 335.1487059396135,
-                  "pitch": -33.41425397775213,
-                  "roll": 0.05214860766521731
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 0.5
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 75.802,
-              "cameraState": {
-                "position": {
-                  "lon": 121.24668248283368,
-                  "lat": 40.76034543503913,
-                  "height": 19615.188139379068
-                },
-                "orientation": {
-                  "heading": 358.8886613783738,
-                  "pitch": -20.793265936853018,
-                  "roll": 0.0000329662932480789
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 79.319,
-              "cameraState": {
-                "position": {
-                  "lon": 122.36797780537846,
-                  "lat": 41.216333547168325,
-                  "height": 34776.52457425548
-                },
-                "orientation": {
-                  "heading": 347.9395070561387,
-                  "pitch": -34.876104207282836,
-                  "roll": 0.051122808750076354
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 83.682,
-              "cameraState": {
-                "position": {
-                  "lon": 125.42605849353794,
-                  "lat": 43.5048381239185,
-                  "height": 45489.99800395707
-                },
-                "orientation": {
-                  "heading": 347.93973565322335,
-                  "pitch": -34.87456910598424,
-                  "roll": 0.050723018663831505
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 86.476,
-              "cameraState": {
-                "position": {
-                  "lon": 123.45592976623166,
-                  "lat": 41.450953893349194,
-                  "height": 51934.45600799811
-                },
-                "orientation": {
-                  "heading": 340.02232678955517,
-                  "pitch": -33.78490689621079,
-                  "roll": 0.05116999303315255
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 89.384,
-              "cameraState": {
-                "position": {
-                  "lon": 121.18455828684023,
-                  "lat": 40.72552674454362,
-                  "height": 26339.84345369845
-                },
-                "orientation": {
-                  "heading": 340.02211633459655,
-                  "pitch": -33.78577215356747,
-                  "roll": 0.05154845266871573
-                },
-                "transition": {
-                  "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 1
-                }
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 94,
-              "cameraState": {
-                "position": {
-                  "lon": 121.33528653401093,
-                  "lat": 40.86635971588349,
-                  "height": 37479.445913610885
-                },
-                "orientation": {
-                  "heading": 340.0221675755995,
-                  "pitch": -33.7855614865642,
-                  "roll": 0.05145630712774729
+                  "heading": 2.363584683764072e-9,
+                  "pitch": -19.6804793067799,
+                  "roll": 1.1375190207160638e-9
                 },
                 "transition": {
                   "type": "fly",
@@ -443,39 +260,89 @@
                   "duration": 2
                 }
               },
-              "easing": "linear"
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
             },
             {
-              "time": 101.1,
+              "time": 68,
               "cameraState": {
                 "position": {
-                  "lon": 121.68395392906709,
-                  "lat": 39.35745556524886,
-                  "height": 285850.8338913038
+                  "lon": 120.95,
+                  "lat": 41.05,
+                  "height": 700000
                 },
                 "orientation": {
-                  "heading": 9.516164507559344,
-                  "pitch": -41.30877431439868,
-                  "roll": 0.04855038128938746
+                  "heading": 15,
+                  "pitch": -57,
+                  "roll": 0
                 },
                 "transition": {
                   "type": "fly",
-                  "flyMode": "direct",
-                  "duration": 3
+                  "flyMode": "orbit",
+                  "duration": 2
                 }
               },
-              "easing": "linear"
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 82,
+              "cameraState": {
+                "position": {
+                  "lon": 122,
+                  "lat": 42,
+                  "height": 1200000
+                },
+                "orientation": {
+                  "heading": 0,
+                  "pitch": -60,
+                  "roll": 0
+                },
+                "transition": {
+                  "type": "fly",
+                  "flyMode": "zoom-out-in",
+                  "duration": 2
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
+            },
+            {
+              "time": 115.98656323430993,
+              "cameraState": {
+                "position": {
+                  "lon": 122,
+                  "lat": 42,
+                  "height": 1200000
+                },
+                "orientation": {
+                  "heading": 0,
+                  "pitch": -60,
+                  "roll": 0
+                },
+                "transition": {
+                  "type": "fly",
+                  "flyMode": "zoom-out-in",
+                  "duration": 2
+                }
+              },
+              "easing": "linear",
+              "transform": {},
+              "style": {},
+              "componentProps": {}
             }
           ],
           "meta": {
             "_origin": "human"
           }
         }
-      ],
-      "meta": {
-        "semanticType": "camera",
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "obj-jinzhou",
@@ -496,9 +363,14 @@
           "fontSize": 20,
           "offset": {
             "x": 0,
-            "y": -22
+            "y": 0
           },
-          "background": true
+          "background": false,
+          "visibilityMode": "scale",
+          "nearDistance": 80000,
+          "farDistance": 1200000,
+          "farScale": 0.58,
+          "fadeOut": false
         },
         {
           "type": "symbol",
@@ -511,13 +383,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 70000,
+          "farDistance": 1100000,
+          "farScale": 0.48,
+          "fadeOut": false
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "strategic-city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -541,7 +419,12 @@
             "x": 0,
             "y": -22
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "scale",
+          "nearDistance": 80000,
+          "farDistance": 1200000,
+          "farScale": 0.58,
+          "fadeOut": false
         },
         {
           "type": "symbol",
@@ -554,13 +437,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 70000,
+          "farDistance": 1100000,
+          "farScale": 0.48,
+          "fadeOut": false
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "strategic-city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -585,7 +474,12 @@
             "x": 0,
             "y": -30
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "scale",
+          "nearDistance": 80000,
+          "farDistance": 1200000,
+          "farScale": 0.58,
+          "fadeOut": false
         },
         {
           "type": "symbol",
@@ -598,13 +492,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 70000,
+          "farDistance": 1100000,
+          "farScale": 0.48,
+          "fadeOut": false
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "strategic-city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -627,7 +527,12 @@
             "x": 0,
             "y": -25
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "scale",
+          "nearDistance": 80000,
+          "farDistance": 1200000,
+          "farScale": 0.58,
+          "fadeOut": false
         },
         {
           "type": "symbol",
@@ -640,13 +545,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 70000,
+          "farDistance": 1100000,
+          "farScale": 0.48,
+          "fadeOut": false
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -668,7 +579,12 @@
           "offset": {
             "x": 0,
             "y": -18
-          }
+          },
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -681,13 +597,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 45000,
+          "farDistance": 650000,
+          "farScale": 0.42,
+          "fadeOut": false
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -710,7 +632,12 @@
             "x": 0,
             "y": -25
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -723,13 +650,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 45000,
+          "farDistance": 650000,
+          "farScale": 0.42,
+          "fadeOut": false
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -752,7 +685,12 @@
             "x": 0,
             "y": -30
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -765,7 +703,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 45000,
+          "farDistance": 650000,
+          "farScale": 0.42,
+          "fadeOut": false
         },
         {
           "type": "effect",
@@ -777,7 +720,8 @@
       "track": [],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -801,7 +745,12 @@
             "x": 0,
             "y": -24
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -814,13 +763,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -843,7 +798,12 @@
             "x": 0,
             "y": -18
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -856,13 +816,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -880,31 +846,55 @@
         {
           "type": "label",
           "text": "营口",
-          "fontSize": 12,
+          "fontSize": 16,
           "offset": {
             "x": 0,
             "y": -18
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 50000,
+          "farDistance": 650000,
+          "farScale": 0.45,
+          "fadeOut": false,
+          "color": "#ffffff",
+          "background": true
         },
         {
-          "type": "rings",
-          "radii": [
-            1000,
-            2000
-          ]
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-yingkou-1",
-          "startTime": 0,
-          "duration": 98
+          "type": "symbol",
+          "symbol": "◉",
+          "fontSize": 20,
+          "color": "#4a9eff",
+          "outlineColor": "#111111",
+          "outlineWidth": 2,
+          "fontWeight": 700,
+          "offset": {
+            "x": 0,
+            "y": 0
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 50000,
+          "farDistance": 650000,
+          "farScale": 0.45,
+          "fadeOut": false
         }
       ],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "地理背景"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-yingkou-1",
+          "time": 0,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-yingkou-1",
+          "time": 98,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-tieling",
@@ -925,7 +915,12 @@
           "offset": {
             "x": 0,
             "y": -18
-          }
+          },
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -938,20 +933,31 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-tieling-1",
-          "startTime": 0,
-          "duration": 98
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 45000,
+          "farDistance": 650000,
+          "farScale": 0.42,
+          "fadeOut": false
         }
       ],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "地理背景"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-tieling-1",
+          "time": 0,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-tieling-1",
+          "time": 98,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-xinmin",
@@ -973,7 +979,12 @@
             "x": 0,
             "y": -18
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -986,13 +997,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 45000,
+          "farDistance": 650000,
+          "farScale": 0.42,
+          "fadeOut": false
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "city",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -1015,7 +1032,12 @@
             "x": 0,
             "y": -18
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -1028,13 +1050,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "terrain",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -1058,7 +1086,12 @@
             "x": 0,
             "y": -20
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -1071,13 +1104,19 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         }
       ],
       "track": [],
       "meta": {
         "semanticType": "terrain",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "地理背景"
       }
     },
     {
@@ -1101,38 +1140,18 @@
             "x": 0,
             "y": 18
           },
-          "background": false
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-tashan-line-1",
-          "startTime": 30.623769707273738,
-          "duration": 71.7712819997037,
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              }
-            },
-            {
-              "time": 71.7712819997037,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 1
-              },
-              "transform": {},
-              "style": {}
-            }
-          ],
-          "extendToEnd": true
+          "background": false,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         }
       ],
       "meta": {
         "semanticType": "defense-line",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "战术符号"
       },
       "children": [
         {
@@ -1184,37 +1203,6 @@
               "interpolation": "chaikin"
             }
           ],
-          "track": [
-            {
-              "id": "trk-tashan-line-1-blockade-1-0",
-              "startTime": 30.58087927351005,
-              "duration": 71.81417243346739,
-              "keyframes": [
-                {
-                  "time": 0,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 71.81417243346739,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 1
-                  },
-                  "transform": {},
-                  "style": {}
-                }
-              ],
-              "baseTransform": {
-                "lon": 120.93900687091555,
-                "lat": 40.85478366711969,
-                "height": 0
-              },
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -1225,7 +1213,42 @@
             "parentObjectId": "obj-tashan-line",
             "migratedFromComponent": 1
           },
-          "hidden": false
+          "hidden": false,
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-tashan-line-1-blockade-1-0",
+              "time": 30.58087927351005,
+              "visible": true,
+              "position": {
+                "lon": 120.93900687091555,
+                "lat": 40.85478366711969,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-tashan-line-1-blockade-1-0-71.81417243346739",
+              "time": 102.39505170697744,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ],
+              "visible": false
+            }
+          ]
         },
         {
           "id": "blockade-1780023163962",
@@ -1312,52 +1335,67 @@
               "interpolation": "smooth"
             }
           ],
-          "track": [
+          "meta": {
+            "_origin": "human"
+          },
+          "hidden": false,
+          "keyframes": [
             {
-              "id": "track-1780023163962",
-              "startTime": 30.580879273510046,
-              "duration": 71.81417243346739,
-              "baseTransform": {
+              "id": "kf-appear-track-1780023163962",
+              "time": 30.581,
+              "visible": true,
+              "position": {
                 "lon": 120.82442028252092,
                 "lat": 40.91749408555193,
                 "height": 0
               },
-              "baseStyle": {
-                "color": "#e74c3c",
-                "opacity": 1
+              "style": {
+                "opacity": 1,
+                "color": "#e74c3c"
+              }
+            },
+            {
+              "id": "kf-inner-track-1780023163962-71.81417243346739",
+              "time": 102.39505170697744,
+              "position": {
+                "lon": 120.82442028252092,
+                "lat": 40.91749408555193,
+                "height": 0,
+                "easing": "linear"
               },
-              "keyframes": [
-                {
-                  "time": 0,
-                  "transform": {
-                    "lon": 120.82442028252092,
-                    "lat": 40.91749408555193,
-                    "height": 0
-                  },
-                  "easing": "linear"
-                },
-                {
-                  "time": 71.81417243346739,
-                  "transform": {
-                    "lon": 120.82442028252092,
-                    "lat": 40.91749408555193,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "style": {},
-                  "componentProps": {}
-                }
-              ],
-              "meta": {
-                "actSeq": 1
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-tashan-line-1",
+          "time": 30.623769707273738,
+          "visible": true,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
               },
-              "extendToEnd": true
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-tashan-line-1-71.7712819997037",
+          "time": 102.39505170697744,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "linear"
             }
           ],
-          "meta": {
-            "_origin": "human"
-          },
-          "hidden": false
+          "visible": false
         }
       ]
     },
@@ -1413,7 +1451,12 @@
             "y": 0
           },
           "background": false,
-          "outlineWidth": 0
+          "outlineWidth": 0,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -1430,50 +1473,37 @@
           "opacity": 1
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
         {
-          "id": "track-1780761507036",
-          "startTime": 24.018642907665676,
-          "duration": 106,
-          "baseTransform": {
+          "id": "kf-appear-track-1780761507036",
+          "time": 24.018642907665676,
+          "visible": true,
+          "position": {
             "lon": 120.94443886088196,
             "lat": 40.86988804350616,
             "height": 0
           },
-          "baseStyle": {
-            "color": "#4488ff",
-            "opacity": 0.3
-          },
-          "keyframes": [
-            {
-              "time": 0,
-              "transform": {
-                "lon": 120.95164248196167,
-                "lat": 40.86586393178717,
-                "height": 0
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 106,
-              "transform": {
-                "lon": 120.95164248196167,
-                "lat": 40.86586393178717,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {},
-              "componentProps": {}
-            }
-          ],
-          "meta": {
-            "actSeq": 1
+          "style": {
+            "opacity": 0.3,
+            "color": "#4488ff"
           }
+        },
+        {
+          "id": "kf-inner-track-1780761507036-106",
+          "time": 130.01864290766568,
+          "position": {
+            "lon": 120.95164248196167,
+            "lat": 40.86586393178717,
+            "height": 0,
+            "easing": "linear"
+          },
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "obj-eleventh-column",
@@ -1496,7 +1526,12 @@
             "x": 0,
             "y": 10
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -1520,17 +1555,23 @@
           "offsetZ": 0
         }
       ],
-      "track": [
-        {
-          "id": "trk-eleventh-column-1",
-          "startTime": 25.133794185521584,
-          "duration": 106
-        }
-      ],
       "meta": {
         "semanticType": "army-corps",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-eleventh-column-1",
+          "time": 25.133794185521584,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-eleventh-column-1",
+          "time": 131.1337941855216,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-indep-4-6",
@@ -1553,7 +1594,12 @@
             "x": 0,
             "y": -10
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -1566,7 +1612,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -1580,18 +1631,23 @@
           "offsetZ": 0
         }
       ],
-      "track": [
-        {
-          "id": "trk-indep-4-6-1",
-          "startTime": 27.063863704887577,
-          "duration": 75.33118800208986,
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "detachment",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-indep-4-6-1",
+          "time": 27.063863704887577,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-indep-4-6-1",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-1780823859577",
@@ -1609,7 +1665,12 @@
           "offset": {
             "x": 0,
             "y": -10
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -1622,7 +1683,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -1637,30 +1703,31 @@
           "color": "#e84040"
         }
       ],
-      "track": [
-        {
-          "id": "track-1780823859577",
-          "startTime": 27.10675413865126,
-          "duration": 75.28829756832619,
-          "baseTransform": {
-            "lon": 120.76892921031515,
-            "lat": 40.672336173438616,
-            "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
-        }
-      ],
       "follow": {
         "position": true,
         "rotation": true
       },
       "meta": {
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780823859577",
+          "time": 27.10675413865126,
+          "visible": true,
+          "position": {
+            "lon": 120.76892921031515,
+            "lat": 40.672336173438616,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780823859577",
+          "time": 102.39505170697745,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "tactical-trend-1780834543850",
@@ -1687,7 +1754,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 45000,
+          "farDistance": 650000,
+          "farScale": 0.42,
+          "fadeOut": false
         },
         {
           "type": "label",
@@ -1696,32 +1768,17 @@
           "offset": {
             "x": 0,
             "y": -20
-          }
-        }
-      ],
-      "track": [
-        {
-          "id": "track-1780834907437",
-          "startTime": 22.16621558406744,
-          "duration": 80.22883612291,
-          "baseTransform": {
-            "lon": 120.94854127510978,
-            "lat": 40.570492012148,
-            "height": 0
           },
-          "baseStyle": {
-            "color": "#e84040",
-            "opacity": 1
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          "visibilityMode": "fade",
+          "nearDistance": 45000,
+          "farDistance": 620000,
+          "farScale": 0.42,
+          "fadeOut": true
         }
       ],
       "meta": {
-        "_origin": "human"
+        "_origin": "human",
+        "group": "战术符号"
       },
       "children": [
         {
@@ -1774,28 +1831,9 @@
               ],
               "sizeScale": 1.1,
               "tailWidth": 6000,
-              "outlineWidth": 1
-            }
-          ],
-          "track": [
-            {
-              "id": "track-1780834907437-trend-0-1",
-              "startTime": 21.676364039308964,
-              "duration": 80.71868766766848,
-              "baseTransform": {
-                "lon": 120.94038615374858,
-                "lat": 40.6363680918841,
-                "height": 0
-              },
-              "baseStyle": {
-                "color": "#e84040",
-                "opacity": 1
-              },
-              "keyframes": [],
-              "meta": {
-                "actSeq": 1
-              },
-              "extendToEnd": true
+              "outlineWidth": 1,
+              "flow": true,
+              "flowSpeed": 0.4
             }
           ],
           "follow": {
@@ -1808,10 +1846,64 @@
             "parentObjectId": "tactical-trend-1780834543850",
             "migratedFromComponent": 0
           },
-          "hidden": false
+          "hidden": false,
+          "keyframes": [
+            {
+              "id": "kf-appear-track-1780834907437-trend-0-1",
+              "time": 21.832,
+              "visible": true,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "kf-1781682028322-40o1",
+              "time": 26.952,
+              "visible": true,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 100
+                  }
+                }
+              ]
+            },
+            {
+              "id": "kf-disappear-track-1780834907437-trend-0-1",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
         }
       ],
-      "hidden": false
+      "hidden": false,
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780834907437",
+          "time": 20.917,
+          "visible": true,
+          "position": {
+            "lon": 120.94854127510978,
+            "lat": 40.570492012148,
+            "height": 0
+          },
+          "style": {
+            "opacity": 1,
+            "color": "#e84040"
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780834907437",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-eastern-attack-arrow",
@@ -1836,7 +1928,12 @@
           },
           "background": false,
           "color": "#ffffff",
-          "outlineWidth": 0
+          "outlineWidth": 0,
+          "visibilityMode": "fade",
+          "nearDistance": 90000,
+          "farDistance": 1100000,
+          "farScale": 0.5,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -1862,47 +1959,10 @@
           "colorBlendAmount": 0.7
         }
       ],
-      "track": [
-        {
-          "id": "trk-east-attack-1",
-          "startTime": 21.504240848996385,
-          "duration": 80.89081085798105,
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              }
-            },
-            {
-              "time": 9.916,
-              "easing": "ease-in",
-              "transform": {
-                "lon": 120.84380592367243,
-                "lat": 40.74093653615695
-              },
-              "style": {},
-              "componentProps": {
-                "drawProgress": 1
-              }
-            },
-            {
-              "time": 80.89081085798105,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 1
-              },
-              "transform": {},
-              "style": {}
-            }
-          ],
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "enemy-advance",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "国民党军"
       },
       "children": [
         {
@@ -1957,72 +2017,118 @@
               "outlineWidth": 1
             }
           ],
-          "track": [
+          "meta": {
+            "_origin": "human"
+          },
+          "alignToPath": false,
+          "keyframes": [
             {
-              "id": "track-1780811585373",
-              "startTime": 27.904004743238097,
-              "duration": 74.49104696373934,
-              "baseTransform": {
+              "id": "kf-appear-track-1780811585373",
+              "time": 27.904004743238097,
+              "visible": true,
+              "position": {
                 "lon": 120.87819659091205,
                 "lat": 40.79099533663038,
                 "height": 0
               },
-              "baseStyle": {
-                "color": "#e84040",
-                "opacity": 1
+              "style": {
+                "opacity": 1,
+                "color": "#e84040"
               },
-              "keyframes": [
+              "components": [
                 {
-                  "time": 0,
-                  "transform": {
-                    "lon": 120.87819659091205,
-                    "lat": 40.79099533663038,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "componentProps": {
+                  "index": 0,
+                  "props": {
                     "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 3.559,
-                  "offset": {
-                    "lon": 0,
-                    "lat": 0
                   },
-                  "easing": "linear",
-                  "transform": {
-                    "lon": 120.87819659091205,
-                    "lat": 40.79099533663038,
-                    "height": 0
-                  },
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                },
-                {
-                  "time": 74.49104696373934,
-                  "transform": {
-                    "lon": 120.87819659091205,
-                    "lat": 40.79099533663038,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "style": {},
-                  "componentProps": {}
+                  "easing": "linear"
                 }
-              ],
-              "meta": {
-                "actSeq": 1
+              ]
+            },
+            {
+              "id": "kf-inner-track-1780811585373-3.559",
+              "time": 31.4630047432381,
+              "position": {
+                "lon": 120.87819659091205,
+                "lat": 40.79099533663038,
+                "height": 0,
+                "easing": "linear"
               },
-              "extendToEnd": true
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-track-1780811585373-74.49104696373934",
+              "time": 102.39505170697743,
+              "position": {
+                "lon": 120.87819659091205,
+                "lat": 40.79099533663038,
+                "height": 0,
+                "easing": "linear"
+              },
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-east-attack-1",
+          "time": 21.504240848996385,
+          "visible": true,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
             }
           ],
-          "meta": {
-            "_origin": "human"
+          "position": {
+            "lon": 120.8193153759164,
+            "lat": 40.71419573279752,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-inner-trk-east-attack-1-9.916",
+          "time": 31.420240848996386,
+          "position": {
+            "lon": 120.84380592367243,
+            "lat": 40.74093653615695,
+            "easing": "ease-in"
           },
-          "alignToPath": false
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "ease-in"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-east-attack-1-80.89081085798105",
+          "time": 102.39505170697744,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "linear"
+            }
+          ],
+          "visible": false
         }
       ]
     },
@@ -2048,7 +2154,12 @@
             "y": -34
           },
           "background": false,
-          "color": "#4a9eff"
+          "color": "#4a9eff",
+          "visibilityMode": "fade",
+          "nearDistance": 45000,
+          "farDistance": 620000,
+          "farScale": 0.42,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -2061,7 +2172,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "scale",
+          "nearDistance": 45000,
+          "farDistance": 650000,
+          "farScale": 0.42,
+          "fadeOut": false
         },
         {
           "type": "effect",
@@ -2070,17 +2186,23 @@
           "radius": 6000
         }
       ],
-      "track": [
-        {
-          "id": "trk-liaodongwan-fleet-1",
-          "startTime": 18.95134223125107,
-          "duration": 98
-        }
-      ],
       "meta": {
         "semanticType": "fleet",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "国民党军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-liaodongwan-fleet-1",
+          "time": 18.95134223125107,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-liaodongwan-fleet-1",
+          "time": 116.95134223125106,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "blockade-1780838587266",
@@ -2167,52 +2289,38 @@
           "interpolation": "smooth"
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "战术符号"
+      },
+      "hidden": false,
+      "keyframes": [
         {
-          "id": "track-1780838587266",
-          "startTime": 41.154818766044606,
-          "duration": 61.240232940932835,
-          "baseTransform": {
+          "id": "kf-appear-track-1780838587266",
+          "time": 41.154818766044606,
+          "visible": true,
+          "position": {
             "lon": 121.07736138659497,
             "lat": 41.09833410200171,
             "height": 0
           },
-          "baseStyle": {
-            "color": "#e74c3c",
-            "opacity": 1
+          "style": {
+            "opacity": 1,
+            "color": "#e74c3c"
+          }
+        },
+        {
+          "id": "kf-inner-track-1780838587266-61.240232940932835",
+          "time": 102.39505170697744,
+          "position": {
+            "lon": 121.07736138659497,
+            "lat": 41.09833410200171,
+            "height": 0,
+            "easing": "linear"
           },
-          "keyframes": [
-            {
-              "time": 0,
-              "transform": {
-                "lon": 121.07736138659497,
-                "lat": 41.09833410200171,
-                "height": 0
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 61.240232940932835,
-              "transform": {
-                "lon": 121.07736138659497,
-                "lat": 41.09833410200171,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {},
-              "componentProps": {}
-            }
-          ],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      },
-      "hidden": false
+      ]
     },
     {
       "id": "obj-jinzhou-circle",
@@ -2263,19 +2371,24 @@
           "interpolation": "smooth"
         }
       ],
-      "track": [
-        {
-          "id": "trk-jinzhou-circle-1",
-          "startTime": 41.26926828801702,
-          "duration": 61.125783418960424,
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "encirclement",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "战术符号"
       },
-      "children": []
+      "children": [],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-jinzhou-circle-1",
+          "time": 41.26926828801702,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-jinzhou-circle-1",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-second-column",
@@ -2297,7 +2410,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -2307,7 +2425,7 @@
           "depth": 4000,
           "topRatio": 0.5,
           "heading": -30,
-          "offsetY": 2000
+          "offsetY": 0
         },
         {
           "type": "model",
@@ -2321,42 +2439,10 @@
           "offsetZ": 0.8
         }
       ],
-      "track": [
-        {
-          "id": "trk-second-column-1",
-          "startTime": 34.6427142593148,
-          "duration": 67.75233744766264,
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              },
-              "transform": {
-                "lon": 121.0013308494104,
-                "lat": 41.33885610886364
-              }
-            },
-            {
-              "time": 3,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 1
-              },
-              "transform": {
-                "lon": 121.04925778803411,
-                "lat": 41.214699905192965
-              },
-              "style": {}
-            }
-          ],
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "army-corps",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
       "children": [
         {
@@ -2402,38 +2488,9 @@
                   "lon": 121.09698964995162,
                   "lat": 41.19592126494164
                 }
-              ]
-            }
-          ],
-          "track": [
-            {
-              "id": "trk-second-column-1-trend-3-0",
-              "startTime": 34.60564713081815,
-              "duration": 67.78940457615928,
-              "keyframes": [
-                {
-                  "time": 0,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 3,
-                  "easing": "linear",
-                  "transform": {},
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                }
               ],
-              "baseTransform": {
-                "lon": 121.07521658466445,
-                "lat": 41.242155642166715,
-                "height": 0
-              },
-              "extendToEnd": true
+              "flow": true,
+              "flowSpeed": 0.3
             }
           ],
           "follow": {
@@ -2445,7 +2502,90 @@
             "semanticType": "trend",
             "parentObjectId": "obj-second-column",
             "migratedFromComponent": 3
-          }
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-second-column-1-trend-3-0",
+              "time": 34.60564713081815,
+              "visible": true,
+              "position": {
+                "lon": 121.07521658466445,
+                "lat": 41.242155642166715,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-second-column-1-trend-3-0-3",
+              "time": 37.60564713081815,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-disappear-trk-second-column-1-trend-3-0",
+              "time": 102.39505170697743,
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-second-column-1",
+          "time": 34.6427142593148,
+          "visible": true,
+          "position": {
+            "lon": 121.0013308494104,
+            "lat": 41.33885610886364,
+            "easing": "linear"
+          },
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-second-column-1-3",
+          "time": 37.6427142593148,
+          "position": {
+            "lon": 121.04925778803411,
+            "lat": 41.214699905192965,
+            "easing": "linear"
+          },
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-disappear-trk-second-column-1",
+          "time": 102.39505170697744,
+          "visible": false
         }
       ]
     },
@@ -2470,7 +2610,12 @@
             "x": 0,
             "y": 0
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -2480,7 +2625,7 @@
           "rotationY": 0,
           "rotationZ": 90,
           "offsetX": 0,
-          "offsetY": 5.1,
+          "offsetY": 0,
           "offsetZ": 0
         },
         {
@@ -2489,48 +2634,60 @@
           "shape": "trapezoid",
           "size": 8000,
           "depth": 4000,
-          "topRatio": 0.5,
+          "topRatio": 0.55,
           "heading": 0,
-          "offsetY": 2000
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-third-column-1",
-          "startTime": 36.42603507650904,
-          "duration": 71.29912056144465,
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              },
-              "transform": {
-                "lon": 121.2690655318732,
-                "lat": 41.39540078548885
-              }
-            },
-            {
-              "time": 4.332,
-              "easing": "linear",
-              "transform": {
-                "lon": 121.26096974261591,
-                "lat": 41.29640167984616
-              },
-              "style": {},
-              "componentProps": {
-                "drawProgress": 0
-              }
-            }
-          ],
-          "extendToEnd": false
+          "offsetY": 0
         }
       ],
       "meta": {
         "semanticType": "army-corps",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-third-column-1",
+          "time": 36.42603507650904,
+          "visible": true,
+          "position": {
+            "lon": 121.2690655318732,
+            "lat": 41.39540078548885,
+            "easing": "linear"
+          },
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-third-column-1-4.332",
+          "time": 40.75803507650904,
+          "position": {
+            "lon": 121.26096974261591,
+            "lat": 41.29640167984616,
+            "easing": "linear"
+          },
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-disappear-trk-third-column-1",
+          "time": 107.72515563795369,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-seventh-column",
@@ -2553,7 +2710,12 @@
             "x": 0,
             "y": 0
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -2571,56 +2733,15 @@
           "rotationX": 0,
           "rotationY": 0,
           "rotationZ": 0,
-          "offsetX": 2000,
+          "offsetX": 0,
           "offsetY": 0,
           "offsetZ": 0
         }
       ],
-      "track": [
-        {
-          "id": "trk-seventh-column-1",
-          "startTime": 36.77052744356086,
-          "duration": 65.62452426341659,
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              },
-              "transform": {
-                "lon": 120.95378302144091,
-                "lat": 41.05280754689341
-              }
-            },
-            {
-              "time": 3.678,
-              "easing": "linear",
-              "transform": {
-                "lon": 121.02258463238408,
-                "lat": 41.07578468402771
-              },
-              "style": {},
-              "componentProps": {
-                "drawProgress": 0
-              }
-            },
-            {
-              "time": 65.62452426341659,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 1
-              },
-              "transform": {},
-              "style": {}
-            }
-          ],
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "army-corps",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
       "children": [
         {
@@ -2667,49 +2788,6 @@
               "outlineWidth": 3
             }
           ],
-          "track": [
-            {
-              "id": "trk-seventh-column-1-trend-3-0",
-              "startTime": 36.89850831249423,
-              "duration": 65.49654339448321,
-              "keyframes": [
-                {
-                  "time": 0,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 4.187,
-                  "easing": "linear",
-                  "transform": {
-                    "lon": 121.00457291776006,
-                    "lat": 41.0667791960772
-                  },
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                },
-                {
-                  "time": 65.49654339448321,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 1
-                  },
-                  "transform": {},
-                  "style": {}
-                }
-              ],
-              "baseTransform": {
-                "lon": 121.04226876058557,
-                "lat": 41.079707783738165,
-                "height": 0
-              },
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -2719,7 +2797,113 @@
             "semanticType": "trend",
             "parentObjectId": "obj-seventh-column",
             "migratedFromComponent": 3
-          }
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-seventh-column-1-trend-3-0",
+              "time": 36.89850831249423,
+              "visible": true,
+              "position": {
+                "lon": 121.04226876058557,
+                "lat": 41.079707783738165,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-seventh-column-1-trend-3-0-4.187",
+              "time": 41.08550831249423,
+              "position": {
+                "lon": 121.00457291776006,
+                "lat": 41.0667791960772,
+                "easing": "linear"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-seventh-column-1-trend-3-0-65.49654339448321",
+              "time": 102.39505170697744,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-seventh-column-1",
+          "time": 36.77052744356086,
+          "visible": true,
+          "position": {
+            "lon": 120.95378302144091,
+            "lat": 41.05280754689341,
+            "easing": "linear"
+          },
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-seventh-column-1-3.678",
+          "time": 40.448527443560856,
+          "position": {
+            "lon": 121.02258463238408,
+            "lat": 41.07578468402771,
+            "easing": "linear"
+          },
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-seventh-column-1-65.62452426341659",
+          "time": 102.39505170697745,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "linear"
+            }
+          ],
+          "visible": false
         }
       ]
     },
@@ -2744,7 +2928,12 @@
             "x": 0,
             "y": 0
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -2762,40 +2951,15 @@
           "rotationX": 0,
           "rotationY": 0,
           "rotationZ": 180,
-          "offsetX": 3000,
+          "offsetX": 0,
           "offsetY": 0,
           "offsetZ": 0
         }
       ],
-      "track": [
-        {
-          "id": "trk-eighth-column-1",
-          "startTime": 37.282450919294334,
-          "duration": 65.1126007876831,
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              }
-            },
-            {
-              "time": 65.1126007876831,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 1
-              },
-              "transform": {},
-              "style": {}
-            }
-          ],
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "army-corps",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
       "children": [
         {
@@ -2836,46 +3000,6 @@
               ]
             }
           ],
-          "track": [
-            {
-              "id": "trk-eighth-column-1-trend-3-0",
-              "startTime": 37.19713034000543,
-              "duration": 65.19792136697201,
-              "keyframes": [
-                {
-                  "time": 0,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 4.091,
-                  "easing": "linear",
-                  "transform": {},
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                },
-                {
-                  "time": 65.19792136697201,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 1
-                  },
-                  "transform": {},
-                  "style": {}
-                }
-              ],
-              "baseTransform": {
-                "lon": 121.29561586993204,
-                "lat": 41.15689768560505,
-                "height": 0
-              },
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -2885,7 +3009,85 @@
             "semanticType": "trend",
             "parentObjectId": "obj-eighth-column",
             "migratedFromComponent": 3
-          }
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-eighth-column-1-trend-3-0",
+              "time": 37.19713034000543,
+              "visible": true,
+              "position": {
+                "lon": 121.29561586993204,
+                "lat": 41.15689768560505,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-eighth-column-1-trend-3-0-4.091",
+              "time": 41.28813034000543,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-eighth-column-1-trend-3-0-65.19792136697201",
+              "time": 102.39505170697744,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-eighth-column-1",
+          "time": 37.282450919294334,
+          "visible": true,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-eighth-column-1-65.1126007876831",
+          "time": 102.39505170697744,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "linear"
+            }
+          ],
+          "visible": false
         }
       ]
     },
@@ -2910,7 +3112,12 @@
             "x": 0,
             "y": 0
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -2928,40 +3135,15 @@
           "rotationX": 0,
           "rotationY": 0,
           "rotationZ": -90,
-          "offsetX": 2000,
+          "offsetX": 0,
           "offsetY": 0,
           "offsetZ": 0
         }
       ],
-      "track": [
-        {
-          "id": "trk-ninth-column-1",
-          "startTime": 36.98382889178315,
-          "duration": 65.4112228151943,
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              }
-            },
-            {
-              "time": 65.4112228151943,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 1
-              },
-              "transform": {},
-              "style": {}
-            }
-          ],
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "army-corps",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
       "children": [
         {
@@ -3002,46 +3184,6 @@
               ]
             }
           ],
-          "track": [
-            {
-              "id": "trk-ninth-column-1-trend-3-0",
-              "startTime": 37.11180976071651,
-              "duration": 65.28324194626093,
-              "keyframes": [
-                {
-                  "time": 0,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 4.176,
-                  "easing": "linear",
-                  "transform": {},
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                },
-                {
-                  "time": 65.28324194626093,
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 1
-                  },
-                  "transform": {},
-                  "style": {}
-                }
-              ],
-              "baseTransform": {
-                "lon": 121.1442757322315,
-                "lat": 41.041581363794776,
-                "height": 0
-              },
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -3051,7 +3193,85 @@
             "semanticType": "trend",
             "parentObjectId": "obj-ninth-column",
             "migratedFromComponent": 3
-          }
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-ninth-column-1-trend-3-0",
+              "time": 37.11180976071651,
+              "visible": true,
+              "position": {
+                "lon": 121.1442757322315,
+                "lat": 41.041581363794776,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-ninth-column-1-trend-3-0-4.176",
+              "time": 41.28780976071651,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-ninth-column-1-trend-3-0-65.28324194626093",
+              "time": 102.39505170697744,
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ],
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-ninth-column-1",
+          "time": 36.98382889178315,
+          "visible": true,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-ninth-column-1-65.4112228151943",
+          "time": 102.39505170697744,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "linear"
+            }
+          ],
+          "visible": false
         }
       ]
     },
@@ -3076,7 +3296,12 @@
             "x": 0,
             "y": -26
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -3100,21 +3325,31 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-sixteenth-corps-17th-1",
-          "startTime": 40.82325495978422,
-          "duration": 61.57179674719322,
-          "extendToEnd": true
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         }
       ],
       "meta": {
         "semanticType": "detachment",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-sixteenth-corps-17th-1",
+          "time": 40.82325495978422,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-sixteenth-corps-17th-1",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-jinzhou-attack-arrow",
@@ -3163,53 +3398,66 @@
           "headLength": 4000
         }
       ],
-      "track": [
-        {
-          "id": "trk-jinzhou-attack-1",
-          "startTime": 38.09299642253901,
-          "duration": 64.30205528443844,
-          "extendToEnd": true,
-          "keyframes": [
-            {
-              "time": 0,
-              "transform": {
-                "lon": 121.13,
-                "lat": 41.13,
-                "height": 0
-              },
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              }
-            },
-            {
-              "time": 4.276,
-              "easing": "linear",
-              "transform": {
-                "lon": 121.13,
-                "lat": 41.13,
-                "height": 0
-              },
-              "style": {},
-              "componentProps": {
-                "drawProgress": 1
-              }
-            }
-          ]
-        }
-      ],
       "meta": {
         "semanticType": "attack-group",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "战术符号"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-jinzhou-attack-1",
+          "time": 37.573,
+          "visible": true,
+          "position": {
+            "lon": 121.13,
+            "lat": 41.13,
+            "height": 0,
+            "easing": "linear"
+          },
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-jinzhou-attack-1-4.276",
+          "time": 44.138,
+          "position": {
+            "lon": 121.13,
+            "lat": 41.13,
+            "height": 0,
+            "easing": "linear"
+          },
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-disappear-trk-jinzhou-attack-1",
+          "time": 102.39505170697745,
+          "visible": false
+        }
+      ],
+      "hidden": false
     },
     {
       "id": "polygon-1780839707335",
       "name": "范汉杰",
       "space": "map",
       "transform": {
-        "lon": 121.18339483700595,
-        "lat": 41.15077208991801,
+        "lon": 121.16580220591612,
+        "lat": 41.14105254302576,
         "height": 0
       },
       "style": {
@@ -3225,48 +3473,61 @@
             "x": 0,
             "y": -30
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 90000,
+          "farDistance": 1100000,
+          "farScale": 0.5,
+          "fadeOut": true
         },
         {
           "type": "model",
           "assetId": "FiCVQzppaE",
-          "scale": 500,
+          "scale": 5000,
           "rotationX": 0,
           "rotationY": 0,
           "rotationZ": 0,
           "offsetX": 0,
           "offsetY": 5,
-          "offsetZ": 0
+          "offsetZ": 0,
+          "color": "#4a9eff",
+          "opacity": 1,
+          "colorBlendMode": "mix"
         },
         {
-          "type": "circle",
-          "radius": 5000
-        }
-      ],
-      "track": [
-        {
-          "id": "track-1780839707335",
-          "startTime": 33.72505562090743,
-          "duration": 68.66999608607,
-          "baseTransform": {
-            "lon": 121.18339483700595,
-            "lat": 41.15077208991801,
-            "height": 0
-          },
-          "baseStyle": {
-            "color": "#4488ff",
-            "opacity": 0.25
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          "type": "polygon",
+          "points": [],
+          "shape": "rectangle",
+          "size": 9000,
+          "depth": 9000,
+          "heading": 0
         }
       ],
       "meta": {
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "国民党军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780839707335",
+          "time": 33.72505562090743,
+          "visible": true,
+          "position": {
+            "lon": 121.16580220591612,
+            "lat": 41.14105254302576,
+            "height": 0
+          },
+          "style": {
+            "opacity": 0.25,
+            "color": "#4488ff"
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780839707335",
+          "time": 102.39505170697743,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-black-mountain-defense",
@@ -3317,46 +3578,52 @@
               "lat": 41.54414820788215
             }
           ],
-          "width": 2,
+          "width": 4,
           "blockadePattern": "half-sleeper",
           "blockadeSide": "left",
           "patternLength": 6,
           "sleeperColor": "#e84040",
-          "sleeperWidth": 4,
+          "sleeperWidth": 8,
           "sleeperLength": 3,
-          "outlineColor": "#e84040"
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-black-mountain-defense-1",
-          "startTime": 46.722237199237696,
-          "duration": 55.672814507739744,
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 0
-              }
-            },
-            {
-              "time": 55.672814507739744,
-              "easing": "linear",
-              "componentProps": {
-                "drawProgress": 1
-              },
-              "transform": {},
-              "style": {}
-            }
-          ],
-          "extendToEnd": true
+          "outlineColor": "#e84040",
+          "interpolation": "smooth"
         }
       ],
       "meta": {
         "semanticType": "defense-line",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "战术符号"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-black-mountain-defense-1",
+          "time": 46.722237199237696,
+          "visible": true,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 0
+              },
+              "easing": "linear"
+            }
+          ]
+        },
+        {
+          "id": "kf-inner-trk-black-mountain-defense-1-55.672814507739744",
+          "time": 102.39505170697744,
+          "components": [
+            {
+              "index": 0,
+              "props": {
+                "drawProgress": 1
+              },
+              "easing": "linear"
+            }
+          ],
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-liaoyaozhi-corps",
@@ -3380,7 +3647,12 @@
             "x": 0,
             "y": 0
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 90000,
+          "farDistance": 1100000,
+          "farScale": 0.5,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -3396,58 +3668,23 @@
         {
           "type": "model",
           "assetId": "hupVlSsD4F",
-          "scale": 500,
+          "scale": 5000,
           "rotationX": 0,
-          "rotationY": 0,
-          "rotationZ": 180,
+          "rotationY": 180,
+          "rotationZ": 0,
           "offsetX": 0,
-          "offsetY": 5.1,
-          "offsetZ": 0
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-liaoyaozhi-corps-1",
-          "startTime": 46.6525066721338,
-          "duration": 55.74254503484364,
-          "extendToEnd": true,
-          "keyframes": [
-            {
-              "time": 0.02,
-              "transform": {
-                "lon": 122.66707601389062,
-                "lat": 41.88911323880876,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {
-                "side": "enemy",
-                "color": "#4488ff",
-                "opacity": 0.65
-              },
-              "componentProps": {}
-            },
-            {
-              "time": 2.421,
-              "easing": "linear",
-              "transform": {
-                "lon": 122.3068107088699,
-                "lat": 41.70301292072151,
-                "height": 0
-              },
-              "style": {
-                "side": "enemy",
-                "color": "#4488ff",
-                "opacity": 0.65
-              },
-              "componentProps": {}
-            }
-          ]
+          "offsetY": 0,
+          "offsetZ": 0,
+          "color": "#4a9eff",
+          "opacity": 1,
+          "colorBlendMode": "replace",
+          "colorBlendAmount": 0.6
         }
       ],
       "meta": {
         "semanticType": "enemy-group",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "国民党军"
       },
       "children": [
         {
@@ -3497,20 +3734,6 @@
               ]
             }
           ],
-          "track": [
-            {
-              "id": "trk-liaoyaozhi-corps-1-trend-3-0",
-              "startTime": 36,
-              "duration": 66.39505170697744,
-              "baseTransform": {
-                "lon": 123.03066877525409,
-                "lat": 41.880760012994166,
-                "height": 0
-              },
-              "keyframes": [],
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -3520,7 +3743,24 @@
             "semanticType": "trend",
             "parentObjectId": "obj-liaoyaozhi-corps",
             "migratedFromComponent": 3
-          }
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-liaoyaozhi-corps-1-trend-3-0",
+              "time": 36,
+              "visible": true,
+              "position": {
+                "lon": 123.03066877525409,
+                "lat": 41.880760012994166,
+                "height": 0
+              }
+            },
+            {
+              "id": "kf-disappear-trk-liaoyaozhi-corps-1-trend-3-0",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
         },
         {
           "id": "obj-liaoyaozhi-corps__trend-4",
@@ -3565,55 +3805,6 @@
               ]
             }
           ],
-          "track": [
-            {
-              "id": "trk-liaoyaozhi-corps-1-trend-4-0",
-              "startTime": 47.2587388852625,
-              "duration": 55.13631282171494,
-              "baseTransform": {
-                "lon": 122.42466923170969,
-                "lat": 41.76311255658965,
-                "height": 0
-              },
-              "keyframes": [
-                {
-                  "time": 0,
-                  "transform": {
-                    "lon": 122.42466923170969,
-                    "lat": 41.76311255658965,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "style": {
-                    "side": "enemy",
-                    "color": "#4488ff",
-                    "opacity": 0.65
-                  },
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 3,
-                  "easing": "linear",
-                  "transform": {
-                    "lon": 122.42466923170969,
-                    "lat": 41.76311255658965,
-                    "height": 0
-                  },
-                  "style": {
-                    "side": "enemy",
-                    "color": "#4488ff",
-                    "opacity": 0.65
-                  },
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                }
-              ],
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -3623,7 +3814,62 @@
             "semanticType": "trend",
             "parentObjectId": "obj-liaoyaozhi-corps",
             "migratedFromComponent": 4
-          }
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-liaoyaozhi-corps-1-trend-4-0",
+              "time": 47.2587388852625,
+              "visible": true,
+              "position": {
+                "lon": 122.42466923170969,
+                "lat": 41.76311255658965,
+                "height": 0
+              },
+              "style": {
+                "opacity": 0.65,
+                "color": "#4488ff",
+                "easing": "linear"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-liaoyaozhi-corps-1-trend-4-0-3",
+              "time": 50.2587388852625,
+              "position": {
+                "lon": 122.42466923170969,
+                "lat": 41.76311255658965,
+                "height": 0,
+                "easing": "linear"
+              },
+              "style": {
+                "opacity": 0.65,
+                "color": "#4488ff",
+                "easing": "linear"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-disappear-trk-liaoyaozhi-corps-1-trend-4-0",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
         },
         {
           "id": "obj-liaoyaozhi-corps__trend-5",
@@ -3664,46 +3910,6 @@
               ]
             }
           ],
-          "track": [
-            {
-              "id": "trk-liaoyaozhi-corps-1-trend-5-0",
-              "startTime": 48.47912977672256,
-              "duration": 53.91592193025488,
-              "baseTransform": {
-                "lon": 122.56529809015143,
-                "lat": 42.05360350803476,
-                "height": 0
-              },
-              "keyframes": [
-                {
-                  "time": 0,
-                  "transform": {
-                    "lon": 122.56529809015143,
-                    "lat": 42.05360350803476,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 4.573,
-                  "easing": "linear",
-                  "transform": {
-                    "lon": 122.56529809015143,
-                    "lat": 42.05360350803476,
-                    "height": 0
-                  },
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                }
-              ],
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -3713,7 +3919,94 @@
             "semanticType": "trend",
             "parentObjectId": "obj-liaoyaozhi-corps",
             "migratedFromComponent": 5
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-liaoyaozhi-corps-1-trend-5-0",
+              "time": 48.47912977672256,
+              "visible": true,
+              "position": {
+                "lon": 122.56529809015143,
+                "lat": 42.05360350803476,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-liaoyaozhi-corps-1-trend-5-0-4.573",
+              "time": 53.05212977672256,
+              "position": {
+                "lon": 122.56529809015143,
+                "lat": 42.05360350803476,
+                "height": 0,
+                "easing": "linear"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-disappear-trk-liaoyaozhi-corps-1-trend-5-0",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-liaoyaozhi-corps-1",
+          "time": 46.6525066721338,
+          "visible": true
+        },
+        {
+          "id": "kf-inner-trk-liaoyaozhi-corps-1-0.02",
+          "time": 46.67250667213381,
+          "position": {
+            "lon": 122.66707601389062,
+            "lat": 41.88911323880876,
+            "height": 0,
+            "easing": "linear"
+          },
+          "style": {
+            "opacity": 0.65,
+            "color": "#4488ff",
+            "easing": "linear"
           }
+        },
+        {
+          "id": "kf-inner-trk-liaoyaozhi-corps-1-2.421",
+          "time": 49.0735066721338,
+          "position": {
+            "lon": 122.3068107088699,
+            "lat": 41.70301292072151,
+            "height": 0,
+            "easing": "linear"
+          },
+          "style": {
+            "opacity": 0.65,
+            "color": "#4488ff",
+            "easing": "linear"
+          }
+        },
+        {
+          "id": "kf-disappear-trk-liaoyaozhi-corps-1",
+          "time": 102.39505170697744,
+          "visible": false
         }
       ]
     },
@@ -3731,17 +4024,10 @@
         "opacity": 0.25
       },
       "components": [],
-      "track": [
-        {
-          "id": "trk-changchun-circle-1",
-          "startTime": 56.834178412365276,
-          "duration": 45.560873294612165,
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "encirclement",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "战术符号"
       },
       "children": [
         {
@@ -3857,34 +4143,46 @@
               "interpolation": "chaikin"
             }
           ],
-          "track": [
-            {
-              "id": "track-1780923382122",
-              "startTime": 56.9197497816693,
-              "duration": 45.47530192530814,
-              "baseTransform": {
-                "lon": 125.16149222353492,
-                "lat": 43.86019226119917,
-                "height": 0
-              },
-              "baseStyle": {
-                "color": "#e74c3c",
-                "opacity": 1
-              },
-              "keyframes": [],
-              "meta": {
-                "actSeq": 1
-              },
-              "extendToEnd": true
-            }
-          ],
           "meta": {
             "_origin": "human"
           },
           "follow": {
             "position": false,
             "rotation": false
-          }
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-track-1780923382122",
+              "time": 56.9197497816693,
+              "visible": true,
+              "position": {
+                "lon": 125.16149222353492,
+                "lat": 43.86019226119917,
+                "height": 0
+              },
+              "style": {
+                "opacity": 1,
+                "color": "#e74c3c"
+              }
+            },
+            {
+              "id": "kf-disappear-track-1780923382122",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-changchun-circle-1",
+          "time": 56.834178412365276,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-changchun-circle-1",
+          "time": 102.39505170697744,
+          "visible": false
         }
       ]
     },
@@ -3909,7 +4207,12 @@
             "x": 0,
             "y": -2
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -3923,27 +4226,33 @@
         {
           "type": "model",
           "assetId": "LP9sRkzZEl",
-          "scale": 400,
+          "scale": 3000,
           "rotationX": 0,
           "rotationY": 0,
           "rotationZ": 0,
           "offsetX": 0,
           "offsetY": 4.9,
-          "offsetZ": 0
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-twelfth-column-1",
-          "startTime": 52.641956177408304,
-          "duration": 49.75309552956914,
-          "extendToEnd": true
+          "offsetZ": 0,
+          "color": "#e84040"
         }
       ],
       "meta": {
         "semanticType": "army-corps",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-twelfth-column-1",
+          "time": 52.641956177408304,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-twelfth-column-1",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-fifth-column",
@@ -3966,7 +4275,12 @@
             "x": 0,
             "y": -2
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -3990,47 +4304,10 @@
           "offsetY": 2000
         }
       ],
-      "track": [
-        {
-          "id": "trk-fifth-column-1",
-          "startTime": 59.79269168085889,
-          "duration": 42.60236002611855,
-          "extendToEnd": true,
-          "keyframes": [
-            {
-              "time": 0.268,
-              "transform": {
-                "lon": 122.6205942572303,
-                "lat": 42.31259124127891,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {
-                "side": "us",
-                "color": "#e84040"
-              },
-              "componentProps": {}
-            },
-            {
-              "time": 3.279,
-              "easing": "linear",
-              "transform": {
-                "lon": 122.91569727463079,
-                "lat": 42.02431307381559,
-                "height": 0
-              },
-              "style": {
-                "side": "us",
-                "color": "#e84040"
-              },
-              "componentProps": {}
-            }
-          ]
-        }
-      ],
       "meta": {
         "semanticType": "monitoring-unit",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
       "children": [
         {
@@ -4071,46 +4348,6 @@
               ]
             }
           ],
-          "track": [
-            {
-              "id": "trk-fifth-column-1-trend-1-0",
-              "startTime": 60.0879185988136,
-              "duration": 42.30713310816384,
-              "baseTransform": {
-                "lon": 122.76154782891574,
-                "lat": 42.110622399152355,
-                "height": 0
-              },
-              "keyframes": [
-                {
-                  "time": 0,
-                  "transform": {
-                    "lon": 122.76154782891574,
-                    "lat": 42.110622399152355,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 2.807,
-                  "easing": "linear",
-                  "transform": {
-                    "lon": 122.76154782891574,
-                    "lat": 42.110622399152355,
-                    "height": 0
-                  },
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                }
-              ],
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -4120,7 +4357,92 @@
             "semanticType": "trend",
             "parentObjectId": "obj-fifth-column",
             "migratedFromComponent": 1
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-fifth-column-1-trend-1-0",
+              "time": 60.0879185988136,
+              "visible": true,
+              "position": {
+                "lon": 122.76154782891574,
+                "lat": 42.110622399152355,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-fifth-column-1-trend-1-0-2.807",
+              "time": 62.894918598813604,
+              "position": {
+                "lon": 122.76154782891574,
+                "lat": 42.110622399152355,
+                "height": 0,
+                "easing": "linear"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-disappear-trk-fifth-column-1-trend-1-0",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-fifth-column-1",
+          "time": 59.79269168085889,
+          "visible": true
+        },
+        {
+          "id": "kf-inner-trk-fifth-column-1-0.268",
+          "time": 60.06069168085889,
+          "position": {
+            "lon": 122.6205942572303,
+            "lat": 42.31259124127891,
+            "height": 0,
+            "easing": "linear"
+          },
+          "style": {
+            "color": "#e84040",
+            "easing": "linear"
           }
+        },
+        {
+          "id": "kf-inner-trk-fifth-column-1-3.279",
+          "time": 63.07169168085889,
+          "position": {
+            "lon": 122.91569727463079,
+            "lat": 42.02431307381559,
+            "height": 0,
+            "easing": "linear"
+          },
+          "style": {
+            "color": "#e84040",
+            "easing": "linear"
+          }
+        },
+        {
+          "id": "kf-disappear-trk-fifth-column-1",
+          "time": 102.39505170697744,
+          "visible": false
         }
       ]
     },
@@ -4145,7 +4467,12 @@
             "x": 0,
             "y": 20
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 45000,
+          "farDistance": 620000,
+          "farScale": 0.42,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -4158,7 +4485,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -4172,47 +4504,10 @@
           "offsetZ": 0
         }
       ],
-      "track": [
-        {
-          "id": "trk-sixth-2-1",
-          "startTime": 58.966056310585685,
-          "duration": 43.428995396391755,
-          "keyframes": [
-            {
-              "time": 0.241,
-              "transform": {
-                "lon": 122.69844380483173,
-                "lat": 42.383371121681115,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {
-                "side": "us",
-                "color": "#e84040"
-              },
-              "componentProps": {}
-            },
-            {
-              "time": 3,
-              "easing": "linear",
-              "transform": {
-                "lon": 123.21921907414571,
-                "lat": 42.13580754225676,
-                "height": 0
-              },
-              "style": {
-                "side": "us",
-                "color": "#e84040"
-              },
-              "componentProps": {}
-            }
-          ],
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "monitoring-unit",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
       "children": [
         {
@@ -4270,46 +4565,6 @@
               "sizeScale": 0.45
             }
           ],
-          "track": [
-            {
-              "id": "trk-sixth-2-1-trend-1-0",
-              "startTime": 59.733646297267946,
-              "duration": 42.661405409709495,
-              "baseTransform": {
-                "lon": 123.09523227386144,
-                "lat": 42.19123411831036,
-                "height": 0
-              },
-              "keyframes": [
-                {
-                  "time": 0,
-                  "transform": {
-                    "lon": 123.09523227386144,
-                    "lat": 42.19123411831036,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 3,
-                  "easing": "linear",
-                  "transform": {
-                    "lon": 123.09523227386144,
-                    "lat": 42.19123411831036,
-                    "height": 0
-                  },
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                }
-              ],
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -4319,7 +4574,92 @@
             "semanticType": "trend",
             "parentObjectId": "obj-sixth-2",
             "migratedFromComponent": 1
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-trk-sixth-2-1-trend-1-0",
+              "time": 59.733646297267946,
+              "visible": true,
+              "position": {
+                "lon": 123.09523227386144,
+                "lat": 42.19123411831036,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-trk-sixth-2-1-trend-1-0-3",
+              "time": 62.733646297267946,
+              "position": {
+                "lon": 123.09523227386144,
+                "lat": 42.19123411831036,
+                "height": 0,
+                "easing": "linear"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-disappear-trk-sixth-2-1-trend-1-0",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-sixth-2-1",
+          "time": 58.966056310585685,
+          "visible": true
+        },
+        {
+          "id": "kf-inner-trk-sixth-2-1-0.241",
+          "time": 59.207056310585685,
+          "position": {
+            "lon": 122.69844380483173,
+            "lat": 42.383371121681115,
+            "height": 0,
+            "easing": "linear"
+          },
+          "style": {
+            "color": "#e84040",
+            "easing": "linear"
           }
+        },
+        {
+          "id": "kf-inner-trk-sixth-2-1-3",
+          "time": 61.966056310585685,
+          "position": {
+            "lon": 123.21921907414571,
+            "lat": 42.13580754225676,
+            "height": 0,
+            "easing": "linear"
+          },
+          "style": {
+            "color": "#e84040",
+            "easing": "linear"
+          }
+        },
+        {
+          "id": "kf-disappear-trk-sixth-2-1",
+          "time": 102.39505170697744,
+          "visible": false
         }
       ]
     },
@@ -4335,49 +4675,128 @@
         "side": "us",
         "color": "#e84040"
       },
-      "components": [
-        {
-          "type": "blockade",
-          "points": [
-            {
-              "lon": 123.21796407221211,
-              "lat": 41.94375735304639
-            },
-            {
-              "lon": 123.31630767897587,
-              "lat": 41.98199632286142
-            },
-            {
-              "lon": 123.4828556802852,
-              "lat": 41.974180141355724
-            },
-            {
-              "lon": 123.56332771673202,
-              "lat": 41.888061835662164
-            }
-          ],
-          "width": 2,
-          "blockadePattern": "dash",
-          "blockadeSide": "right",
-          "patternLength": 6,
-          "sleeperColor": "#e84040",
-          "sleeperWidth": 4,
-          "sleeperLength": 3,
-          "outlineColor": "#111111",
-          "interpolation": "smooth"
-        }
-      ],
-      "track": [
-        {
-          "id": "trk-shenyang-west-block-1",
-          "startTime": 68,
-          "duration": 14
-        }
-      ],
+      "components": [],
       "meta": {
         "semanticType": "blockade",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "战术符号"
+      },
+      "children": [
+        {
+          "id": "line-1781580719506",
+          "name": "封锁线",
+          "space": "map",
+          "transform": {
+            "lon": 123.57320052719493,
+            "lat": 41.993450520834735,
+            "height": 0
+          },
+          "style": {
+            "color": "#ff8200",
+            "opacity": 1
+          },
+          "components": [
+            {
+              "type": "line",
+              "points": [
+                {
+                  "lon": 123.57320052719493,
+                  "lat": 41.993450520834735
+                },
+                {
+                  "lon": 123.49483604428565,
+                  "lat": 41.997539177956256
+                },
+                {
+                  "lon": 123.4298424601614,
+                  "lat": 42.00767763242907
+                },
+                {
+                  "lon": 123.34168236006296,
+                  "lat": 41.98198390621163
+                },
+                {
+                  "lon": 123.25028972738761,
+                  "lat": 41.95417931149059
+                },
+                {
+                  "lon": 123.22272991952146,
+                  "lat": 41.913391244549864
+                },
+                {
+                  "lon": 123.2215550316522,
+                  "lat": 41.86446035317264
+                }
+              ],
+              "width": 3,
+              "interpolation": "chaikin",
+              "glow": true,
+              "flow": false,
+              "color": "#e84040",
+              "flowSpeed": 2,
+              "outline": false,
+              "outlineColor": "#4a9eff",
+              "glowPower": 0.22,
+              "taperPower": 0.8
+            },
+            {
+              "type": "label",
+              "text": "监视沈阳",
+              "fontSize": 14,
+              "offset": {
+                "x": 0,
+                "y": -20
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 550000,
+              "farScale": 0.35,
+              "fadeOut": true
+            }
+          ],
+          "meta": {
+            "_origin": "human"
+          },
+          "follow": {
+            "position": false,
+            "rotation": false
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-track-1781580719506",
+              "time": 0,
+              "visible": true,
+              "position": {
+                "lon": 123.57320052719493,
+                "lat": 41.993450520834735,
+                "height": 0
+              },
+              "style": {
+                "opacity": 1,
+                "color": "#ff8200"
+              }
+            },
+            {
+              "id": "kf-disappear-track-1781580719506",
+              "time": 33.8420415461255,
+              "visible": false
+            }
+          ],
+          "hidden": false
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-shenyang-west-block-1",
+          "time": 68,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-shenyang-west-block-1",
+          "time": 82,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "media-1780747279357",
@@ -4407,7 +4826,7 @@
           "width": 1,
           "height": 0.36,
           "zIndex": 20,
-          "fit": "cover",
+          "fit": "fill",
           "rotation": 0
         }
       },
@@ -4427,41 +4846,24 @@
           "trimOut": 0
         }
       ],
-      "track": [
-        {
-          "id": "track-1780747279357",
-          "startTime": 0,
-          "duration": 102.82377190902831,
-          "baseTransform": {
-            "height": 0
-          },
-          "baseScreenLayout": {
-            "x": 0.5,
-            "y": 0.3,
-            "width": 0.32,
-            "height": 0.18,
-            "zIndex": 20,
-            "fit": "cover"
-          },
-          "keyframes": [
-            {
-              "time": 0,
-              "easing": "linear"
-            },
-            {
-              "time": 102.82377190902831,
-              "easing": "linear"
-            }
-          ],
-          "meta": {
-            "actSeq": 1
-          }
-        }
-      ],
       "meta": {
         "_origin": "human",
-        "semanticType": "video"
-      }
+        "semanticType": "video",
+        "group": "屏幕元素"
+      },
+      "hidden": false,
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780747279357",
+          "time": 0,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-track-1780747279357",
+          "time": 102.82477190902831,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "geo-transport.rail.京哈线-1780827356607",
@@ -4472,190 +4874,161 @@
         "height": 0
       },
       "style": {
-        "color": "#0d0d0d",
+        "color": "#e84040",
         "opacity": 1
       },
       "components": [
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
+          "width": 1,
+          "color": "#333333",
+          "secondaryColor": "#ffffff",
+          "outlineColor": "#333333",
+          "outlineWidth": 1,
+          "dashLength": 18,
           "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "patternLength": 20,
+          "railGauge": 6,
+          "railAlternatingWidth": 5,
+          "railAlternatingLength": 20,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 12,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 0.9,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
+          "width": 1,
+          "color": "#333333",
+          "secondaryColor": "#ffffff",
+          "outlineColor": "#333333",
+          "outlineWidth": 1,
+          "dashLength": 18,
           "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "patternLength": 20,
+          "railGauge": 6,
+          "railAlternatingWidth": 5,
+          "railAlternatingLength": 20,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 12,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 0.9,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
+          "width": 1,
+          "color": "#333333",
+          "secondaryColor": "#ffffff",
+          "outlineColor": "#333333",
+          "outlineWidth": 1,
+          "dashLength": 18,
           "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "patternLength": 20,
+          "railGauge": 6,
+          "railAlternatingWidth": 5,
+          "railAlternatingLength": 20,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 12,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 0.9,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
+          "width": 1,
+          "color": "#333333",
+          "secondaryColor": "#ffffff",
+          "outlineColor": "#333333",
+          "outlineWidth": 1,
+          "dashLength": 18,
           "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "patternLength": 20,
+          "railGauge": 6,
+          "railAlternatingWidth": 5,
+          "railAlternatingLength": 20,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 12,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 0.9,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
+          "width": 1,
+          "color": "#333333",
+          "secondaryColor": "#ffffff",
+          "outlineColor": "#333333",
+          "outlineWidth": 1,
+          "dashLength": 18,
           "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "patternLength": 20,
+          "railGauge": 6,
+          "railAlternatingWidth": 5,
+          "railAlternatingLength": 20,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 12,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 0.9,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
+          "width": 1,
+          "color": "#333333",
+          "secondaryColor": "#ffffff",
+          "outlineColor": "#333333",
+          "outlineWidth": 1,
+          "dashLength": 18,
           "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "patternLength": 20,
+          "railGauge": 6,
+          "railAlternatingWidth": 5,
+          "railAlternatingLength": 20,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 12,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 0.9,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
+          "width": 1,
+          "color": "#333333",
+          "secondaryColor": "#ffffff",
+          "outlineColor": "#333333",
+          "outlineWidth": 1,
+          "dashLength": 18,
           "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "patternLength": 20,
+          "railGauge": 6,
+          "railAlternatingWidth": 5,
+          "railAlternatingLength": 20,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 12,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 0.9,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
+          "width": 1,
+          "color": "#333333",
+          "secondaryColor": "#ffffff",
+          "outlineColor": "#333333",
+          "outlineWidth": 1,
+          "dashLength": 18,
           "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "patternLength": 20,
+          "railGauge": 6,
+          "railAlternatingWidth": 5,
+          "railAlternatingLength": 20,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 12,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 0.9,
           "geoPreset": "railway"
-        }
-      ],
-      "track": [
-        {
-          "id": "track-1780827356607",
-          "startTime": 0,
-          "duration": 106.60198552334968,
-          "baseTransform": {
-            "lon": 121.634346,
-            "lat": 42.634927700000006,
-            "height": 0
-          },
-          "keyframes": [
-            {
-              "time": 0,
-              "transform": {
-                "lon": 121.634346,
-                "lat": 42.634927700000006,
-                "height": 0
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 106.60198552334968,
-              "transform": {
-                "lon": 121.634346,
-                "lat": 42.634927700000006,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {},
-              "componentProps": {}
-            }
-          ],
-          "meta": {
-            "actSeq": 1
-          }
         }
       ],
       "meta": {
@@ -4670,11 +5043,36 @@
           "nodeId": "transport.rail.京哈线",
           "fullRef": "named/rail/rail_京哈线.geojson",
           "originalPointCount": 1792,
-          "density": 0.85,
-          "preset": "railway"
-        }
+          "density": 0.9,
+          "preset": "railway",
+          "lockedType": "rail"
+        },
+        "group": "地理背景"
       },
-      "hidden": false
+      "hidden": false,
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780827356607",
+          "time": 0,
+          "visible": true,
+          "position": {
+            "lon": 121.634346,
+            "lat": 42.634927700000006,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-inner-track-1780827356607-106.60198552334968",
+          "time": 106.60198552334968,
+          "position": {
+            "lon": 121.634346,
+            "lat": 42.634927700000006,
+            "height": 0,
+            "easing": "linear"
+          },
+          "visible": false
+        }
+      ]
     },
     {
       "id": "geo-transport.rail.大郑铁路-1780842000909",
@@ -4690,95 +5088,61 @@
       },
       "components": [
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
-          "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "width": 1,
+          "color": "#ffffff",
+          "secondaryColor": "#333333",
+          "outlineColor": "#333333",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "double",
+          "patternLength": 20,
+          "railGauge": 10,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 16,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 1,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
-          "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "width": 1,
+          "color": "#ffffff",
+          "secondaryColor": "#333333",
+          "outlineColor": "#333333",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "double",
+          "patternLength": 20,
+          "railGauge": 10,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 16,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 1,
           "geoPreset": "railway"
         },
         {
-          "width": 2,
-          "color": "#111111",
-          "secondaryColor": "#f5f5f5",
-          "outlineColor": "#111111",
-          "outlineWidth": 0,
-          "dashLength": 12,
-          "railPattern": "alternating",
-          "patternLength": 18,
-          "railAlternatingWidth": 4,
-          "railAlternatingLength": 12,
-          "sleeperColor": "#111111",
-          "sleeperWidth": 2.2,
-          "sleeperLength": 18,
+          "width": 1,
+          "color": "#ffffff",
+          "secondaryColor": "#333333",
+          "outlineColor": "#333333",
+          "outlineWidth": 1.25,
+          "dashLength": 18,
+          "railPattern": "double",
+          "patternLength": 20,
+          "railGauge": 10,
+          "railAlternatingWidth": 4.8,
+          "railAlternatingLength": 18,
+          "sleeperColor": "#ffffff",
+          "sleeperWidth": 2,
+          "sleeperLength": 16,
           "type": "railway",
-          "geoDensity": 0.85,
+          "geoDensity": 1,
           "geoPreset": "railway"
-        }
-      ],
-      "track": [
-        {
-          "id": "track-1780842000909",
-          "startTime": 0,
-          "duration": 120,
-          "baseTransform": {
-            "lon": 122.74695224999999,
-            "lat": 42.6731033,
-            "height": 0
-          },
-          "keyframes": [
-            {
-              "time": 0,
-              "transform": {
-                "lon": 122.74695224999999,
-                "lat": 42.6731033,
-                "height": 0
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 120,
-              "transform": {
-                "lon": 122.74695224999999,
-                "lat": 42.6731033,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {},
-              "componentProps": {}
-            }
-          ],
-          "meta": {
-            "actSeq": 1
-          }
         }
       ],
       "meta": {
@@ -4793,11 +5157,36 @@
           "nodeId": "transport.rail.大郑铁路",
           "fullRef": "named/rail/rail_大郑铁路.geojson",
           "originalPointCount": 478,
-          "density": 0.85,
-          "preset": "railway"
-        }
+          "density": 1,
+          "preset": "railway",
+          "lockedType": "rail"
+        },
+        "group": "地理背景"
       },
-      "hidden": false
+      "hidden": true,
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780842000909",
+          "time": 0,
+          "visible": true,
+          "position": {
+            "lon": 122.74695224999999,
+            "lat": 42.6731033,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-inner-track-1780842000909-120",
+          "time": 120,
+          "position": {
+            "lon": 122.74695224999999,
+            "lat": 42.6731033,
+            "height": 0,
+            "easing": "linear"
+          },
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-1780843762395",
@@ -4819,7 +5208,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "label",
@@ -4829,24 +5223,12 @@
             "x": 0,
             "y": -20
           },
-          "background": true
-        }
-      ],
-      "track": [
-        {
-          "id": "track-1780843762395",
-          "startTime": 47.318793273631144,
-          "duration": 55.0762584333463,
-          "baseTransform": {
-            "lon": 122.1442824380338,
-            "lat": 41.61339187753038,
-            "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          "background": true,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         }
       ],
       "follow": {
@@ -4854,8 +5236,26 @@
         "rotation": true
       },
       "meta": {
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "地理背景"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780843762395",
+          "time": 47.318793273631144,
+          "visible": true,
+          "position": {
+            "lon": 122.1442824380338,
+            "lat": 41.61339187753038,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780843762395",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-1780844841902",
@@ -4877,7 +5277,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "label",
@@ -4887,24 +5292,12 @@
             "x": 0,
             "y": -20
           },
-          "background": true
-        }
-      ],
-      "track": [
-        {
-          "id": "track-1780844841902",
-          "startTime": 47.97320211677711,
-          "duration": 54.42184959020033,
-          "baseTransform": {
-            "lon": 122.20863082237595,
-            "lat": 41.570352706072754,
-            "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          "background": true,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         }
       ],
       "follow": {
@@ -4912,8 +5305,26 @@
         "rotation": true
       },
       "meta": {
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "地理背景"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780844841902",
+          "time": 47.97320211677711,
+          "visible": true,
+          "position": {
+            "lon": 122.20863082237595,
+            "lat": 41.570352706072754,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780844841902",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-1780845717819",
@@ -4952,24 +5363,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
-        }
-      ],
-      "track": [
-        {
-          "id": "track-1780845717819",
-          "startTime": 45.10387103529096,
-          "duration": 57.29118067168648,
-          "baseTransform": {
-            "lon": 122.13723487395934,
-            "lat": 41.578333409380924,
-            "height": 0
           },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          "visibilityMode": "fade",
+          "nearDistance": 60000,
+          "farDistance": 850000,
+          "farScale": 0.48,
+          "fadeOut": true
         }
       ],
       "follow": {
@@ -4977,7 +5376,8 @@
         "rotation": true
       },
       "meta": {
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
       "style": {
         "color": "#e84040"
@@ -5034,60 +5434,79 @@
               "sizeScale": 1.6
             }
           ],
-          "track": [
-            {
-              "id": "track-1781099461682",
-              "startTime": 45.75780178460001,
-              "duration": 56.63724992237743,
-              "baseTransform": {
-                "lon": 122.14361891375884,
-                "lat": 41.578403418623694,
-                "height": 0
-              },
-              "baseStyle": {
-                "color": "#e84040",
-                "opacity": 1
-              },
-              "keyframes": [
-                {
-                  "time": 0,
-                  "transform": {
-                    "lon": 122.14361891375884,
-                    "lat": 41.578403418623694,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 3,
-                  "easing": "linear",
-                  "transform": {
-                    "lon": 122.14361891375884,
-                    "lat": 41.578403418623694,
-                    "height": 0
-                  },
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                }
-              ],
-              "meta": {
-                "actSeq": 1
-              },
-              "extendToEnd": true
-            }
-          ],
           "meta": {
             "_origin": "human"
           },
           "follow": {
             "position": false,
             "rotation": false
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-track-1781099461682",
+              "time": 45.75780178460001,
+              "visible": true,
+              "position": {
+                "lon": 122.14361891375884,
+                "lat": 41.578403418623694,
+                "height": 0
+              },
+              "style": {
+                "opacity": 1,
+                "color": "#e84040"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-track-1781099461682-3",
+              "time": 48.75780178460001,
+              "position": {
+                "lon": 122.14361891375884,
+                "lat": 41.578403418623694,
+                "height": 0,
+                "easing": "linear"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-disappear-track-1781099461682",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780845717819",
+          "time": 45.10387103529096,
+          "visible": true,
+          "position": {
+            "lon": 122.13723487395934,
+            "lat": 41.578333409380924,
+            "height": 0
           }
+        },
+        {
+          "id": "kf-disappear-track-1780845717819",
+          "time": 102.39505170697744,
+          "visible": false
         }
       ]
     },
@@ -5107,7 +5526,12 @@
           "offset": {
             "x": 0,
             "y": -10
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -5120,7 +5544,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -5135,29 +5564,13 @@
           "color": "#e84040"
         }
       ],
-      "track": [
-        {
-          "id": "track-1780846895825",
-          "startTime": 45.15421017707142,
-          "duration": 57.24084152990602,
-          "baseTransform": {
-            "lon": 122.27262871403136,
-            "lat": 41.4644991517541,
-            "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
-        }
-      ],
       "follow": {
         "position": true,
         "rotation": true
       },
       "meta": {
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
       "children": [
         {
@@ -5190,49 +5603,6 @@
               ]
             }
           ],
-          "track": [
-            {
-              "id": "track-1780846895825-trend-2-0",
-              "startTime": 45.808619020217385,
-              "duration": 56.586432686760055,
-              "baseTransform": {
-                "lon": 122.27262871403136,
-                "lat": 41.4644991517541,
-                "height": 0
-              },
-              "keyframes": [
-                {
-                  "time": 0,
-                  "transform": {
-                    "lon": 122.27262871403136,
-                    "lat": 41.4644991517541,
-                    "height": 0
-                  },
-                  "easing": "linear",
-                  "componentProps": {
-                    "drawProgress": 0
-                  }
-                },
-                {
-                  "time": 2.972,
-                  "easing": "linear",
-                  "transform": {
-                    "lon": 122.27262871403136,
-                    "lat": 41.4644991517541,
-                    "height": 0
-                  },
-                  "style": {},
-                  "componentProps": {
-                    "drawProgress": 1
-                  }
-                }
-              ],
-              "meta": {
-                "actSeq": 1
-              },
-              "extendToEnd": true
-            }
-          ],
           "follow": {
             "position": false,
             "rotation": false
@@ -5242,7 +5612,69 @@
             "semanticType": "trend",
             "parentObjectId": "obj-1780846895825",
             "migratedFromComponent": 2
+          },
+          "keyframes": [
+            {
+              "id": "kf-appear-track-1780846895825-trend-2-0",
+              "time": 45.808619020217385,
+              "visible": true,
+              "position": {
+                "lon": 122.27262871403136,
+                "lat": 41.4644991517541,
+                "height": 0
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 0
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-inner-track-1780846895825-trend-2-0-2.972",
+              "time": 48.78061902021739,
+              "position": {
+                "lon": 122.27262871403136,
+                "lat": 41.4644991517541,
+                "height": 0,
+                "easing": "linear"
+              },
+              "components": [
+                {
+                  "index": 0,
+                  "props": {
+                    "drawProgress": 1
+                  },
+                  "easing": "linear"
+                }
+              ]
+            },
+            {
+              "id": "kf-disappear-track-1780846895825-trend-2-0",
+              "time": 102.39505170697744,
+              "visible": false
+            }
+          ]
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780846895825",
+          "time": 45.15421017707142,
+          "visible": true,
+          "position": {
+            "lon": 122.27262871403136,
+            "lat": 41.4644991517541,
+            "height": 0
           }
+        },
+        {
+          "id": "kf-disappear-track-1780846895825",
+          "time": 102.39505170697744,
+          "visible": false
         }
       ]
     },
@@ -5262,12 +5694,17 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "fade",
+          "nearDistance": 90000,
+          "farDistance": 1100000,
+          "farScale": 0.5,
+          "fadeOut": true
         },
         {
           "type": "model",
           "assetId": "cSBnnAJltF",
-          "scale": 1000,
+          "scale": 5000,
           "rotationX": 0,
           "rotationY": 0,
           "rotationZ": 0,
@@ -5277,30 +5714,13 @@
           "color": "#4a9eff"
         },
         {
-          "type": "effect",
-          "effectType": "grid",
-          "color": "#4a9eff",
-          "radius": 10000,
-          "intensity": 2,
-          "ringCount": 5,
-          "speed": 1
-        }
-      ],
-      "track": [
-        {
-          "id": "track-1780921063157",
-          "startTime": 58.75015667298854,
-          "duration": 43.6448950339889,
-          "baseTransform": {
-            "lon": 123.38500837021027,
-            "lat": 41.78891388896725,
-            "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          "type": "polygon",
+          "points": [],
+          "shape": "rectangle",
+          "size": 20000,
+          "depth": 20000,
+          "heading": 0,
+          "fillColor": "#4a9eff"
         }
       ],
       "follow": {
@@ -5308,8 +5728,26 @@
         "rotation": true
       },
       "meta": {
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "国民党军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1780921063157",
+          "time": 58.75015667298854,
+          "visible": true,
+          "position": {
+            "lon": 123.38500837021027,
+            "lat": 41.78891388896725,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780921063157",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "label-1780923799002",
@@ -5328,7 +5766,12 @@
           "offset": {
             "x": 0,
             "y": -20
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -5341,7 +5784,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -5356,26 +5804,27 @@
           "color": "#e84040"
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
         {
-          "id": "track-1780923799002",
-          "startTime": 54.85316135598628,
-          "duration": 47.54189035099116,
-          "baseTransform": {
+          "id": "kf-appear-track-1780923799002",
+          "time": 54.85316135598628,
+          "visible": true,
+          "position": {
             "lon": 125.51874111266666,
             "lat": 43.8536681353689,
             "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780923799002",
+          "time": 102.39505170697744,
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "label-1780924026624",
@@ -5394,7 +5843,12 @@
           "offset": {
             "x": 0,
             "y": -20
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -5407,7 +5861,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -5422,26 +5881,27 @@
           "color": "#e84040"
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
         {
-          "id": "track-1780924026624",
-          "startTime": 55.20743365753194,
-          "duration": 47.1876180494455,
-          "baseTransform": {
+          "id": "kf-appear-track-1780924026624",
+          "time": 55.20743365753194,
+          "visible": true,
+          "position": {
             "lon": 125.56640952148423,
             "lat": 43.92625485947878,
             "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780924026624",
+          "time": 102.39505170697744,
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "label-1780924046023",
@@ -5460,7 +5920,12 @@
           "offset": {
             "x": 0,
             "y": -20
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -5473,7 +5938,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -5488,26 +5958,27 @@
           "color": "#e84040"
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
         {
-          "id": "track-1780924046023",
-          "startTime": 54.91220673957723,
-          "duration": 47.48284496740021,
-          "baseTransform": {
+          "id": "kf-appear-track-1780924046023",
+          "time": 54.91220673957723,
+          "visible": true,
+          "position": {
             "lon": 125.55024008955547,
             "lat": 43.994433669551825,
             "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780924046023",
+          "time": 102.39505170697744,
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "label-1780924096915",
@@ -5525,13 +5996,20 @@
           "fontSize": 16,
           "offset": {
             "x": 0,
-            "y": -20
-          }
+            "y": 0
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true,
+          "outlineWidth": 0,
+          "color": "#ffffff"
         },
         {
           "type": "symbol",
-          "symbol": "●",
-          "fontSize": 30,
+          "symbol": "◆",
+          "fontSize": 10,
           "color": "#e84040",
           "outlineColor": "#111111",
           "outlineWidth": 2,
@@ -5539,41 +6017,47 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
           "assetId": "cSBnnAJltF",
-          "scale": 300,
+          "scale": 2000,
           "rotationX": 0,
-          "rotationY": 0,
-          "rotationZ": 90,
+          "rotationY": 120,
+          "rotationZ": 0,
           "offsetX": 0,
           "offsetY": 3.4,
           "offsetZ": -2.1,
           "color": "#e84040"
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
         {
-          "id": "track-1780924096915",
-          "startTime": 55.20743365753194,
-          "duration": 47.1876180494455,
-          "baseTransform": {
+          "id": "kf-appear-track-1780924096915",
+          "time": 55.20743365753194,
+          "visible": true,
+          "position": {
             "lon": 125.16414882815262,
             "lat": 43.810513310836505,
             "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780924096915",
+          "time": 102.39505170697744,
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "label-1780924108926",
@@ -5592,7 +6076,12 @@
           "offset": {
             "x": 0,
             "y": -20
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -5605,7 +6094,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -5620,26 +6114,27 @@
           "color": "#e84040"
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
         {
-          "id": "track-1780924108926",
-          "startTime": 54.97125212316818,
-          "duration": 47.42379958380926,
-          "baseTransform": {
+          "id": "kf-appear-track-1780924108926",
+          "time": 54.97125212316818,
+          "visible": true,
+          "position": {
             "lon": 125.16914672081151,
             "lat": 44.04554902942828,
             "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780924108926",
+          "time": 102.39505170697744,
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "label-1780924144292",
@@ -5658,7 +6153,12 @@
           "offset": {
             "x": 0,
             "y": -20
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -5671,7 +6171,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -5686,26 +6191,27 @@
           "color": "#e84040"
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
         {
-          "id": "track-1780924144293",
-          "startTime": 54.91220673957723,
-          "duration": 47.48284496740021,
-          "baseTransform": {
+          "id": "kf-appear-track-1780924144293",
+          "time": 54.91220673957723,
+          "visible": true,
+          "position": {
             "lon": 125.30383100772585,
             "lat": 43.76208700573293,
             "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780924144293",
+          "time": 102.39505170697744,
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "label-1780924156047",
@@ -5724,7 +6230,12 @@
           "offset": {
             "x": 0,
             "y": -20
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -5737,7 +6248,12 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -5752,26 +6268,27 @@
           "color": "#e84040"
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
         {
-          "id": "track-1780924156047",
-          "startTime": 55.20743365753194,
-          "duration": 47.1876180494455,
-          "baseTransform": {
+          "id": "kf-appear-track-1780924156047",
+          "time": 55.20743365753194,
+          "visible": true,
+          "position": {
             "lon": 125.34963772670713,
             "lat": 44.08213049287407,
             "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
+          }
+        },
+        {
+          "id": "kf-disappear-track-1780924156047",
+          "time": 102.39505170697744,
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "obj-zheng-dongguo-corps",
@@ -5790,7 +6307,12 @@
           "offset": {
             "x": 0,
             "y": 20
-          }
+          },
+          "visibilityMode": "fade",
+          "nearDistance": 90000,
+          "farDistance": 1100000,
+          "farScale": 0.5,
+          "fadeOut": true
         },
         {
           "type": "polygon",
@@ -5804,7 +6326,7 @@
         {
           "type": "model",
           "assetId": "wLjYy3A_ec",
-          "scale": 500,
+          "scale": 5000,
           "rotationX": 0,
           "rotationY": 0,
           "rotationZ": 0,
@@ -5814,31 +6336,32 @@
           "color": "#4a9eff"
         }
       ],
-      "track": [
-        {
-          "id": "track-zheng-dongguo-1",
-          "startTime": 50.779029888211205,
-          "duration": 51.616021818766235,
-          "baseTransform": {
-            "lon": 125.32,
-            "lat": 43.89,
-            "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          },
-          "extendToEnd": true
-        }
-      ],
       "follow": {
         "position": true,
         "rotation": true
       },
       "meta": {
         "_origin": "human",
-        "semanticType": "enemy-corps"
-      }
+        "semanticType": "enemy-corps",
+        "group": "国民党军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-track-zheng-dongguo-1",
+          "time": 50.779029888211205,
+          "visible": true,
+          "position": {
+            "lon": 125.32,
+            "lat": 43.89,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-disappear-track-zheng-dongguo-1",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "circle-1780834378300",
@@ -5862,7 +6385,12 @@
             "x": 0,
             "y": -30
           },
-          "background": true
+          "background": true,
+          "visibilityMode": "hide",
+          "nearDistance": 35000,
+          "farDistance": 430000,
+          "farScale": 0.35,
+          "fadeOut": true
         },
         {
           "type": "symbol",
@@ -5875,53 +6403,45 @@
           "offset": {
             "x": 0,
             "y": 0
-          }
+          },
+          "visibilityMode": "hide",
+          "nearDistance": 30000,
+          "farDistance": 420000,
+          "farScale": 0.34,
+          "fadeOut": true
         }
       ],
-      "track": [
+      "meta": {
+        "_origin": "human",
+        "group": "地理背景"
+      },
+      "keyframes": [
         {
-          "id": "track-1780834378301",
-          "startTime": 0.17156189634507743,
-          "duration": 106,
-          "baseTransform": {
+          "id": "kf-appear-track-1780834378301",
+          "time": 0.17156189634507743,
+          "visible": true,
+          "position": {
             "lon": 121.01653850775709,
             "lat": 40.9130996671026,
             "height": 0
           },
-          "baseStyle": {
-            "color": "#e84040",
-            "opacity": 0.3
-          },
-          "keyframes": [
-            {
-              "time": 0,
-              "transform": {
-                "lon": 121.01653850775709,
-                "lat": 40.9130996671026,
-                "height": 0
-              },
-              "easing": "linear"
-            },
-            {
-              "time": 106,
-              "transform": {
-                "lon": 121.01653850775709,
-                "lat": 40.9130996671026,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {},
-              "componentProps": {}
-            }
-          ],
-          "meta": {
-            "actSeq": 5
+          "style": {
+            "opacity": 0.3,
+            "color": "#e84040"
           }
+        },
+        {
+          "id": "kf-inner-track-1780834378301-106",
+          "time": 106.17156189634508,
+          "position": {
+            "lon": 121.01653850775709,
+            "lat": 40.9130996671026,
+            "height": 0,
+            "easing": "linear"
+          },
+          "visible": false
         }
-      ],
-      "meta": {
-        "_origin": "human"
-      }
+      ]
     },
     {
       "id": "obj-first-column-reserve",
@@ -5944,7 +6464,12 @@
             "x": 0,
             "y": 10
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 45000,
+          "farDistance": 620000,
+          "farScale": 0.42,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -5958,12 +6483,6 @@
           "offsetZ": 0
         },
         {
-          "type": "effect",
-          "effectType": "pulse",
-          "color": "#f39c12",
-          "radius": 10000
-        },
-        {
           "type": "polygon",
           "points": [],
           "shape": "rectangle",
@@ -5972,19 +6491,24 @@
           "heading": 0
         }
       ],
-      "track": [
-        {
-          "id": "trk-first-column-reserve-1",
-          "startTime": 64.71515769737685,
-          "duration": 37.67989400960059,
-          "extendToEnd": true
-        }
-      ],
       "meta": {
         "semanticType": "reserve",
-        "_origin": "human"
+        "_origin": "human",
+        "group": "东北野战军"
       },
-      "hidden": false
+      "hidden": false,
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-first-column-reserve-1",
+          "time": 64.71515769737685,
+          "visible": true
+        },
+        {
+          "id": "kf-disappear-trk-first-column-reserve-1",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "obj-artillery-tank",
@@ -6007,7 +6531,12 @@
             "x": 0,
             "y": -30
           },
-          "background": false
+          "background": false,
+          "visibilityMode": "fade",
+          "nearDistance": 45000,
+          "farDistance": 620000,
+          "farScale": 0.42,
+          "fadeOut": true
         },
         {
           "type": "model",
@@ -6021,48 +6550,51 @@
           "offsetZ": 0
         }
       ],
-      "track": [
-        {
-          "id": "trk-artillery-tank-1",
-          "startTime": 94.87189362282564,
-          "duration": 7.523158084151802,
-          "extendToEnd": true,
-          "keyframes": [
-            {
-              "time": 0.124,
-              "transform": {
-                "lon": 121.27360129129696,
-                "lat": 41.4906726607803,
-                "height": 0
-              },
-              "easing": "linear",
-              "style": {
-                "side": "us",
-                "color": "#e84040"
-              },
-              "componentProps": {}
-            },
-            {
-              "time": 2.603,
-              "easing": "linear",
-              "transform": {
-                "lon": 121.2770507464583,
-                "lat": 41.361136210702,
-                "height": 0
-              },
-              "style": {
-                "side": "us",
-                "color": "#e84040"
-              },
-              "componentProps": {}
-            }
-          ]
-        }
-      ],
       "meta": {
         "semanticType": "fire-support",
-        "_origin": "human"
-      }
+        "_origin": "human",
+        "group": "东北野战军"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-trk-artillery-tank-1",
+          "time": 94.87189362282564,
+          "visible": true
+        },
+        {
+          "id": "kf-inner-trk-artillery-tank-1-0.124",
+          "time": 94.99589362282563,
+          "position": {
+            "lon": 121.27360129129696,
+            "lat": 41.4906726607803,
+            "height": 0,
+            "easing": "linear"
+          },
+          "style": {
+            "color": "#e84040",
+            "easing": "linear"
+          }
+        },
+        {
+          "id": "kf-inner-trk-artillery-tank-1-2.603",
+          "time": 97.47489362282563,
+          "position": {
+            "lon": 121.2770507464583,
+            "lat": 41.361136210702,
+            "height": 0,
+            "easing": "linear"
+          },
+          "style": {
+            "color": "#e84040",
+            "easing": "linear"
+          }
+        },
+        {
+          "id": "kf-disappear-trk-artillery-tank-1",
+          "time": 102.39505170697744,
+          "visible": false
+        }
+      ]
     },
     {
       "id": "geo-admin.china_boundary-1781101595935",
@@ -13665,22 +14197,6 @@
           "strokeWidth": 1.5
         }
       ],
-      "track": [
-        {
-          "id": "track-1781101595935",
-          "startTime": 0,
-          "duration": 13.523088476453463,
-          "baseTransform": {
-            "lon": 109.69553894963363,
-            "lat": 7.469769432707447,
-            "height": 0
-          },
-          "keyframes": [],
-          "meta": {
-            "actSeq": 1
-          }
-        }
-      ],
       "meta": {
         "_origin": "human",
         "semanticType": "country",
@@ -13694,9 +14210,29 @@
           "fullRef": "full/admin/china_boundary.geojson",
           "originalPointCount": 16530,
           "density": 0.8,
-          "preset": "boundary"
+          "preset": "boundary",
+          "lockedType": "country"
+        },
+        "group": "地理背景"
+      },
+      "keyframes": [
+        {
+          "id": "kf-appear-track-1781101595935",
+          "time": 0,
+          "visible": true,
+          "position": {
+            "lon": 109.69553894963363,
+            "lat": 7.469769432707447,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-disappear-track-1781101595935",
+          "time": 13.523088476453463,
+          "visible": false
         }
-      }
+      ],
+      "hidden": true
     }
   ]
 }

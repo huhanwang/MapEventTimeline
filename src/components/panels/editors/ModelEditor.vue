@@ -54,6 +54,14 @@
     </div>
 
     <div class="field-row">
+      <label class="field-label">亮度</label>
+      <input type="range" class="field-range" min="0" max="3" step="0.05"
+        :value="comp.brightness ?? 1"
+        @input="emit('update', { brightness: num($event) })" />
+      <span class="field-val">{{ Math.round((comp.brightness ?? 1) * 100) }}%</span>
+    </div>
+
+    <div class="field-row">
       <label class="field-label">透明度</label>
       <input type="range" class="field-range" min="0" max="1" step="0.05"
         :value="comp.opacity ?? 1"
@@ -63,7 +71,14 @@
 
     <div class="field-row">
       <label class="field-label">叠加色</label>
-      <ColorPicker :model-value="comp.color" @update:model-value="emit('update', { color: $event })" />
+      <div class="color-row">
+        <span v-if="!comp.color" class="native-badge">原色</span>
+        <ColorPicker v-else :model-value="comp.color" @update:model-value="emit('update', { color: $event })" />
+        <button v-if="!comp.color" class="btn-add-color"
+          @click="emit('update', { color: '#ffffff' })">＋ 叠色</button>
+        <button v-else class="btn-clear-color" title="移除叠加色，恢复原始贴图"
+          @click="emit('update', { color: undefined })">✕ 原色</button>
+      </div>
     </div>
 
     <div v-if="comp.color" class="field-row">
@@ -161,6 +176,23 @@ function num(e: Event) { return Number((e.target as HTMLInputElement).value) }
 }
 .btn-pick:hover { border-color: #4a9eff; color: #4a9eff; }
 .field-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.color-row { flex: 1; display: flex; align-items: center; gap: 6px; }
+.native-badge {
+  font-size: 11px; color: #888; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 3px; padding: 2px 7px;
+}
+.btn-add-color {
+  font-size: 11px; color: #4a9eff; background: none;
+  border: 1px dashed rgba(74,158,255,0.35); border-radius: 3px;
+  padding: 2px 7px; cursor: pointer;
+}
+.btn-add-color:hover { background: rgba(74,158,255,0.08); }
+.btn-clear-color {
+  font-size: 11px; color: #888; background: none;
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 3px;
+  padding: 2px 7px; cursor: pointer; white-space: nowrap;
+}
+.btn-clear-color:hover { color: #e74c3c; border-color: rgba(231,76,60,0.4); }
 .section-title { margin: 10px 0 6px; color: rgba(255,255,255,0.38); font-size: 11px; font-weight: 600; }
 .field-label { font-size: 11px; color: #777; width: 60px; flex-shrink: 0; }
 .field-input {

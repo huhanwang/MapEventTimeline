@@ -33,25 +33,26 @@
 **任务清单**
 
 - [x] 移除 `MapArea.vue` 中 `JSON.stringify(props.objects)` 的深层 watch
-- [ ] 为 `SceneObject` 建立扁平索引：`objectId -> object`
-- [ ] 在渲染层维护 entity 注册表：`objectId -> entity ids`
-- [ ] 区分三类更新：
-  - 结构更新：对象增删、组件增删、组件 type 改变
-  - 属性更新：颜色、宽度、半径、文本、资产 id、坐标等
-  - 时间更新：`currentTime` 改变，只更新可见性、插值位置、动态属性
-- [ ] 给 `rebuildScene()` 增加粗粒度 diff，先做到“对象级增量重建”
-- [ ] 再把高频属性改成原地更新 Cesium entity property
+- [x] 为 `SceneObject` 建立扁平索引：`objectId -> object`（`flattenById()`）
+- [x] 在渲染层维护 entity 注册表：`objectId -> 结构签名`（`objectRenderSigMap`）
+- [x] 区分三类更新：
+  - 结构更新：对象增删、组件增删、组件 type 改变 → `rebuildScene` 精确删除后重建
+  - 属性更新：颜色、宽度、半径、文本等 → `updateScene` 原地更新 state
+  - 时间更新：`currentTime` 改变 → 只走 `updateScene`
+- [x] 给 `rebuildScene()` 增加粗粒度 diff，做到”对象级增量重建”
+- [ ] 更细粒度：高频属性原地更新 Cesium entity property（目前通过 CallbackProperty + stateMap 已部分实现）
 
 **执行记录**
 
 - 2026-06-11：`MapArea.vue` 已改为结构签名监听。对象/组件/track/motion 结构变化触发 `rebuildScene()`；普通深层属性变化触发 `updateScene()`，避免属性编辑时走 `viewer.entities.removeAll()`。
 - 2026-06-11：普通属性变化的 `updateScene()` 已改为 `requestAnimationFrame` 合并，同一帧内多次响应式变更只触发一次 Cesium state 更新。
+- 2026-06-11：`rebuildScene()` 改为增量重建。新增 `objectRenderSigMap`（objectId → 结构签名）、`flattenById()`、`singleObjectSig()`、`removeObjectEntitiesById()`。`rebuildScene()` 现在只删除/重建结构变化或消失的对象，其余对象的 Cesium entity 保持不动，走 `update` 模式；motion path 仍全量重建以响应 `isPlaying` 切换。`viewer.entities.removeAll()` 已从正常路径移除。
 
 **验收标准**
 
-- 拖动单个对象时，不重建所有对象
-- 修改单个对象颜色/半径/文本时，不重建所有对象
-- `currentTime` 改变时，只走 `updateScene()`，不走 `rebuildScene()`
+- 拖动单个对象时，不重建所有对象 ✅
+- 修改单个对象颜色/半径/文本时，不重建所有对象 ✅
+- `currentTime` 改变时，只走 `updateScene()`，不走 `rebuildScene()` ✅
 - 打开 50+ 对象项目，拖动和属性输入没有明显卡顿
 
 ---
@@ -100,6 +101,7 @@
 
 - 2026-06-11：`MapArea.vue` 对象属性变化已按 rAF 合并 `updateScene()`；时间轴 seek 仍待单独处理。
 - 2026-06-11：`EditorPage.vue` 已对时间轴 seek 做 rAF 合并，播放头拖动时同一帧只更新一次 `currentTime`。
+- 2026-06-11：`ScreenStage.vue` 视频同步拆分为两个 watch：`[mediaEntries key, isPlaying]` 控制播放逻辑 + 2s 漂移修正定时器；`currentTime` 只在非播放态（编辑拖动）时触发同步。播放中不再每帧调用 syncVideos。
 
 **验收标准**
 
@@ -144,17 +146,17 @@
 
 **任务清单**
 
-- [ ] 新建 `src/utils/projectGraph.ts`
-- [ ] 抽出 `findObjectById`
-- [ ] 抽出 `findParentAndIndex`
-- [ ] 抽出 `flattenObjects`
-- [ ] 抽出 `containsObjectId`
-- [ ] 抽出世界坐标计算相关函数
+- [x] 新建 `src/utils/projectGraph.ts`
+- [x] 抽出 `findObjectById`
+- [x] 抽出 `findParentAndIndex`
+- [x] 抽出 `flattenObjects` / `flattenObjectsById`
+- [x] 抽出 `containsObjectId`
+- [ ] 抽出世界坐标计算相关函数（在 editor.ts 内，待后续处理）
 
 **验收标准**
 
-- Store 只负责状态和动作，不承担大量递归算法
-- 渲染层和编辑层共用同一套对象图工具
+- Store 只负责状态和动作，不承担大量递归算法 ✅
+- 渲染层和编辑层共用同一套对象图工具 ✅
 - 后续可以为这些纯函数补单元测试
 
 ---
@@ -186,16 +188,16 @@
 
 **任务清单**
 
-- [ ] 抽出 `useEditorLayout`
-- [ ] 抽出 `useCreateTools`
-- [ ] 抽出 `useRecordingMode`
-- [ ] 抽出 `useSelectionBindings`
-- [ ] 抽出 `useObjectMutations`
+- [x] 抽出 `useEditorLayout`（45 行，面板尺寸 + 拖拽）
+- [x] 抽出 `useCreateTools`（467 行，工具状态 + 地图风格 + 资产/预制体 + 对象放置）
+- [x] 抽出 `useRecordingMode`（82 行，录屏逻辑）
+- [x] 抽出 `useSelectionBindings`（110 行，选中 computed + hierarchy 事件）
+- [x] 抽出 `useObjectMutations`（467 行，CRUD handler + 几何编辑 + geo 导入）
 
 **验收标准**
 
-- 页面文件只保留布局和事件接线
-- 每个 composable 可以独立阅读和修改
+- 页面文件只保留布局和事件接线 ✅（script 从 ~1550 行降到 ~180 行）
+- 每个 composable 可以独立阅读和修改 ✅
 
 ---
 
@@ -207,9 +209,9 @@
 
 **任务清单**
 
-- [ ] 新建 `server/utils/jsonStore.ts`
-- [ ] 写入流程改成 `*.tmp` 后 `rename`
-- [ ] 对 projects/assets/prefabs 复用同一套读写工具
+- [x] 新建 `server/utils/jsonStore.ts`，实现 `atomicWriteJson()`
+- [x] 写入流程改成 `*.tmp` 后 `rename`
+- [x] `projects.ts`、`assets.ts`、`prefabs.ts` 的 JSON index 写入全部改用 `atomicWriteJson`
 - [ ] 关键写入增加错误日志
 
 **验收标准**
@@ -223,9 +225,9 @@
 
 **任务清单**
 
-- [ ] 增加 `typecheck:client`
-- [ ] 增加 `typecheck:server`
-- [ ] 增加 `check`
+- [x] 增加 `typecheck`（`vue-tsc -b`）
+- [x] 增加 `typecheck:server`（`tsc --project tsconfig.server.json --noEmit`）
+- [x] 增加 `check`（串行执行两者）
 - [ ] 后续引入 Vitest，先覆盖纯函数
 
 **建议脚本**

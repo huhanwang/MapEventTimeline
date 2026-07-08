@@ -39,19 +39,29 @@
           </select>
         </div>
         <div class="field-row">
-          <label>发光</label>
-          <input type="checkbox" :checked="!!comp.glow" @change="emit('update', { glow: ($event.target as HTMLInputElement).checked })" />
+          <label>流动线</label>
+          <input type="checkbox" :checked="!!comp.flow" @change="emit('update', { flow: ($event.target as HTMLInputElement).checked })" />
         </div>
-        <template v-if="comp.glow">
+        <template v-if="comp.flow">
           <div class="field-row">
-            <label>光晕强度</label>
-            <input type="number" min="0.01" max="1" step="0.01" :value="comp.glowPower ?? 0.22"
-              @change="emit('update', { glowPower: num($event) })" />
+            <label>流速</label>
+            <input type="number" min="0.05" max="3" step="0.05" :value="comp.flowSpeed ?? 0.4"
+              @change="emit('update', { flowSpeed: num($event) })" />
+          </div>
+        </template>
+        <div class="field-row">
+          <label>描边</label>
+          <input type="checkbox" :checked="!!comp.outline" @change="emit('update', { outline: ($event.target as HTMLInputElement).checked })" />
+        </div>
+        <template v-if="comp.outline">
+          <div class="field-row">
+            <label>描边色</label>
+            <ColorPicker :model-value="comp.outlineColor" @update:model-value="emit('update', { outlineColor: $event })" />
           </div>
           <div class="field-row">
-            <label>尾端收束</label>
-            <input type="number" min="0" max="2" step="0.05" :value="comp.taperPower ?? 0.8"
-              @change="emit('update', { taperPower: num($event) })" />
+            <label>描边宽度</label>
+            <input type="number" min="1" max="20" step="1" :value="comp.outlineWidth ?? 4"
+              @change="emit('update', { outlineWidth: num($event) })" />
           </div>
         </template>
         <div class="field-label-row">路径点</div>

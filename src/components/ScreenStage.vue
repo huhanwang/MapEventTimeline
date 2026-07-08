@@ -74,7 +74,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUpdate, onMounted, ref, watch, type ComponentPublicInstance } from 'vue'
+import { computed, onBeforeUpdate, onMounted, onUnmounted, ref, watch, type ComponentPublicInstance } from 'vue'
 import MapArea from './MapArea.vue'
 import { fetchAssets, type Asset } from '../api/assets'
 import type { CameraNode, ComponentProps, MediaComponent, OutputRatio, SceneObject, ScreenLabelComponent, ScreenLayout, TrackNode } from '../types/project'
@@ -140,11 +140,34 @@ const mapObjects = computed(() => filterMapObjects(props.objects ?? []))
 const mediaEntries = computed(() => collectMediaEntries(props.objects ?? []).sort(sortByLayout))
 const textEntries = computed(() => collectTextEntries(props.objects ?? []).sort(sortByLayout))
 
+// media 列表或播放状态变化时立即同步；播放中开启 2s 漂移修正轮询
+let driftTimer: ReturnType<typeof setInterval> | null = null
+
+function startDriftCheck() {
+  if (driftTimer !== null) return
+  driftTimer = setInterval(syncVideos, 2000)
+}
+function stopDriftCheck() {
+  if (driftTimer !== null) { clearInterval(driftTimer); driftTimer = null }
+}
+
 watch(
-  () => [mediaEntries.value.map(entry => entry.obj.id).join('|'), props.currentTime, props.isPlaying] as const,
-  () => syncVideos(),
+  () => [mediaEntries.value.map(e => e.obj.id).join('|'), props.isPlaying] as const,
+  ([, playing]) => {
+    syncVideos()
+    playing ? startDriftCheck() : stopDriftCheck()
+  },
   { flush: 'post' }
 )
+
+// 编辑态拖动时间轴时同步视频位置（播放中由漂移轮询处理，不需要每帧触发）
+watch(
+  () => props.currentTime,
+  () => { if (!props.isPlaying) syncVideos() },
+  { flush: 'post' }
+)
+
+onUnmounted(stopDriftCheck)
 
 function syncVideos() {
   const activeVideoIds = new Set<string>()

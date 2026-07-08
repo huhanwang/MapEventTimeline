@@ -2,10 +2,18 @@
   <div class="object-panel">
     <div class="panel-header">
       <div class="panel-title">{{ object?.name || '对象' }}</div>
+      <!-- 锁图标：锁定 = 时间轴常驻 -->
+      <button
+        v-if="object"
+        class="header-lock-btn"
+        :class="{ locked: isPinned }"
+        :title="isPinned ? '已锚定时间轴（点击取消）' : '锚定到时间轴'"
+        @click="handleTogglePinned"
+      >{{ isPinned ? '🔒' : '🔓' }}</button>
     </div>
 
     <!-- ─── 基础 ─────────────────────────────────────────── -->
-    <div class="section">
+    <div v-if="!geoMeta" class="section">
       <div class="section-hd" @click="sec.basic = !sec.basic">
         <span class="arrow">{{ sec.basic ? '▾' : '▸' }}</span> 基础
       </div>
@@ -15,25 +23,32 @@
           <input type="text" :value="object?.name"
             @input="emit('update', { name: ($event.target as HTMLInputElement).value })" />
         </div>
-        <template v-if="followPosition">
-          <div class="meta-row">位置由父对象位置 + 相对偏移决定。关闭「跟随位置」后可编辑绝对坐标。</div>
-        </template>
-        <template v-else>
-          <div class="field-row">
-            <label>经度</label>
-            <input type="number" step="0.0001" :value="object?.transform.lon"
-              @input="updateTransform('lon', Number(($event.target as HTMLInputElement).value))" />
-          </div>
-          <div class="field-row">
-            <label>纬度</label>
-            <input type="number" step="0.0001" :value="object?.transform.lat"
-              @input="updateTransform('lat', Number(($event.target as HTMLInputElement).value))" />
-          </div>
-          <div class="field-row">
-            <label></label>
-            <button class="btn-pick" :class="{ active: picker.isActive.value }" @click="pickPosition">📍 地图选点</button>
-          </div>
-        </template>
+        <!-- 分组：仅顶层对象（无父对象）显示 -->
+        <div v-if="!hasParent" class="field-row">
+          <label>分组</label>
+          <select :value="currentGroup" @change="handleGroupChange">
+            <option v-for="g in groupOptions" :key="g" :value="g">{{ g }}</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label>经度</label>
+          <input type="number" step="0.0001" :value="object?.transform.lon"
+            @input="updateTransform('lon', Number(($event.target as HTMLInputElement).value))" />
+        </div>
+        <div class="field-row">
+          <label>纬度</label>
+          <input type="number" step="0.0001" :value="object?.transform.lat"
+            @input="updateTransform('lat', Number(($event.target as HTMLInputElement).value))" />
+        </div>
+        <div class="field-row">
+          <label>高度（m）</label>
+          <input type="number" step="100" :value="object?.transform.height ?? 0"
+            @input="updateTransform('height', Number(($event.target as HTMLInputElement).value))" />
+        </div>
+        <div class="field-row">
+          <label></label>
+          <button class="btn-pick" :class="{ active: picker.isActive.value }" @click="pickPosition">📍 地图选点</button>
+        </div>
       </div>
     </div>
 
@@ -85,7 +100,7 @@
     </div>
 
     <!-- ─── 样式 ─────────────────────────────────────────── -->
-    <div class="section">
+    <div v-if="!geoMeta" class="section">
       <div class="section-hd" @click="sec.style = !sec.style">
         <span class="arrow">{{ sec.style ? '▾' : '▸' }}</span> 样式
       </div>
@@ -112,82 +127,9 @@
         <div class="meta-row">来源: {{ geoMeta.sourceName }}</div>
         <div class="meta-row">类型: {{ geoMeta.kind }} / {{ geoMeta.subtype }}</div>
         <div class="meta-row">原始点数: {{ geoMeta.originalPointCount ?? 0 }}</div>
-        <div class="geo-template-grid">
-          <button class="geo-template-btn" :class="{ active: geoPreset === 'road' }" @click="updateGeoPreset('road')">道路</button>
-          <button class="geo-template-btn" :class="{ active: geoPreset === 'railway' }" @click="updateGeoPreset('railway')">铁路</button>
-          <button class="geo-template-btn" :class="{ active: geoPreset === 'river' }" @click="updateGeoPreset('river')">水系</button>
-          <button class="geo-template-btn" :class="{ active: geoPreset === 'boundary' }" @click="updateGeoPreset('boundary')">边界</button>
-        </div>
         <div v-if="geoRailwayStyle" class="geo-style-block">
-          <div class="field-label-row">铁路整体样式（全部分段）</div>
-          <div class="field-row">
-            <label>宽度</label>
-            <input type="number" min="1" max="20" step="0.5" :value="geoRailwayStyle.width ?? 4"
-              @change="updateGeoRailwayStyle({ width: num($event) })" />
-          </div>
-          <div class="field-row">
-            <label>纹理</label>
-            <select :value="geoRailwayStyle.railPattern ?? 'alternating'"
-              @change="updateGeoRailwayStyle({ railPattern: ($event.target as HTMLSelectElement).value as any })">
-              <option value="alternating">黑白交错</option>
-              <option value="sleeper">枕轨模式</option>
-              <option value="solid">双色实线</option>
-            </select>
-          </div>
-          <div class="field-row">
-            <label>外边框</label>
-            <input type="number" min="0" max="8" step="0.5" :value="geoRailwayStyle.outlineWidth ?? 1.25"
-              @change="updateGeoRailwayStyle({ outlineWidth: num($event) })" />
-          </div>
-          <div class="field-row">
-            <label>黑色</label>
-            <ColorPicker :model-value="geoRailwayStyle.color ?? '#111111'"
-              @update:model-value="updateGeoRailwayStyle({ color: $event })" />
-          </div>
-          <div class="field-row">
-            <label>轨芯色</label>
-            <ColorPicker :model-value="geoRailwayStyle.secondaryColor ?? '#f5f5f5'"
-              @update:model-value="updateGeoRailwayStyle({ secondaryColor: $event })" />
-          </div>
-          <div class="field-row">
-            <label>边框色</label>
-            <ColorPicker :model-value="geoRailwayStyle.outlineColor ?? '#111111'"
-              @update:model-value="updateGeoRailwayStyle({ outlineColor: $event })" />
-          </div>
-          <template v-if="(geoRailwayStyle.railPattern ?? 'alternating') === 'alternating'">
-            <div class="field-row">
-              <label>黑段宽</label>
-              <input type="number" min="1" max="12" step="0.1" :value="geoRailwayStyle.railAlternatingWidth ?? 4.8"
-                @change="updateGeoRailwayStyle({ railAlternatingWidth: num($event) })" />
-            </div>
-            <div class="field-row">
-              <label>黑白长</label>
-              <input type="number" min="4" max="60" step="1" :value="geoRailwayStyle.railAlternatingLength ?? geoRailwayStyle.patternLength ?? 18"
-                @change="updateGeoRailwayStyle({ railAlternatingLength: num($event), dashLength: num($event) })" />
-            </div>
-          </template>
-          <template v-if="geoRailwayStyle.railPattern === 'sleeper'">
-            <div class="field-row">
-              <label>枕轨间距</label>
-              <input type="number" min="1" max="80" step="1" :value="geoRailwayStyle.patternLength ?? 18"
-                @change="updateGeoRailwayStyle({ patternLength: num($event), dashLength: num($event) })" />
-            </div>
-            <div class="field-row">
-              <label>枕轨色</label>
-              <ColorPicker :model-value="geoRailwayStyle.sleeperColor ?? '#111111'"
-                @update:model-value="updateGeoRailwayStyle({ sleeperColor: $event })" />
-            </div>
-            <div class="field-row">
-              <label>枕轨宽</label>
-              <input type="number" min="0.2" max="10" step="0.1" :value="geoRailwayStyle.sleeperWidth ?? 2.2"
-                @change="updateGeoRailwayStyle({ sleeperWidth: num($event) })" />
-            </div>
-            <div class="field-row">
-              <label>枕轨长</label>
-              <input type="number" min="1" max="80" step="1" :value="geoRailwayStyle.sleeperLength ?? 18"
-                @change="updateGeoRailwayStyle({ sleeperLength: num($event) })" />
-            </div>
-          </template>
+          <div class="field-label-row">铁路样式</div>
+          <RailwayEditor :comp="geoRailwayStyle" @update="updateGeoRailwayStyle($event)" />
         </div>
         <div class="field-row">
           <label>密度</label>
@@ -206,41 +148,10 @@
       </div>
       <div v-if="sec.motion" class="section-bd">
         <div class="field-row">
-          <label>跟随位置</label>
+          <label>跟随父对象</label>
           <label class="toggle">
-            <input type="checkbox" :checked="object?.follow?.position !== false"
-              @change="updateFollow('position', ($event.target as HTMLInputElement).checked)" />
-            <span class="toggle-track"></span>
-          </label>
-        </div>
-        <div class="field-row">
-          <label>跟随朝向</label>
-          <label class="toggle">
-            <input type="checkbox" :checked="object?.follow?.rotation !== false"
-              @change="updateFollow('rotation', ($event.target as HTMLInputElement).checked)" />
-            <span class="toggle-track"></span>
-          </label>
-        </div>
-        <div class="field-row">
-          <label>对齐路径</label>
-          <label class="toggle">
-            <input type="checkbox" :checked="object?.alignToPath ?? false"
-              @change="emit('update', { alignToPath: ($event.target as HTMLInputElement).checked })" />
-            <span class="toggle-track"></span>
-          </label>
-        </div>
-      </div>
-    </div>
-    <div v-else class="section">
-      <div class="section-hd" @click="sec.motion = !sec.motion">
-        <span class="arrow">{{ sec.motion ? '▾' : '▸' }}</span> 运动
-      </div>
-      <div v-if="sec.motion" class="section-bd">
-        <div class="field-row">
-          <label>对齐路径</label>
-          <label class="toggle">
-            <input type="checkbox" :checked="object?.alignToPath ?? false"
-              @change="emit('update', { alignToPath: ($event.target as HTMLInputElement).checked })" />
+            <input type="checkbox" :checked="followParent"
+              @change="updateFollowParent(($event.target as HTMLInputElement).checked)" />
             <span class="toggle-track"></span>
           </label>
         </div>
@@ -248,16 +159,17 @@
     </div>
 
     <!-- ─── 外观组件 ─────────────────────────────────────── -->
-    <div class="section">
+    <div v-if="!geoMeta" class="section">
       <div class="section-hd">
         <span class="arrow-placeholder"></span> 外观组件
         <button class="btn-add-comp" @click="showComponentPicker = true">+ 外观</button>
       </div>
       <div v-if="!object?.components?.length" class="empty-hint">暂无外观组件，点击「+ 外观」挂载</div>
       <div v-else class="component-cards">
-        <div v-for="(comp, i) in object.components" :key="i" class="component-card">
+        <template v-for="(comp, i) in object.components" :key="i">
+        <div class="component-card">
           <div class="component-hd" @click="toggleExpand(i)">
-            <span class="comp-icon">{{ componentIcon(comp.type) }}</span>
+            <span class="comp-icon">{{ componentIcon(comp.type, comp) }}</span>
             <span class="comp-name">{{ componentName(comp.type, comp) }}</span>
             <button v-if="isGeomEditable(comp)" class="btn-edit-geom" title="在地图上编辑点"
               @click.stop="emit('edit-geom', i)">✏️</button>
@@ -270,16 +182,18 @@
             <LineEditor     v-else-if="comp.type === 'line'"     :comp="comp"  @update="updateComponent(i, $event)" />
             <RailwayEditor  v-else-if="comp.type === 'railway'"  :comp="comp"  @update="updateComponent(i, $event)" />
             <BlockadeEditor v-else-if="comp.type === 'blockade'" :comp="comp"  @update="updateComponent(i, $event)" />
-            <LabelEditor    v-else-if="comp.type === 'label'"    :comp="comp"  @update="updateComponent(i, $event)" />
-            <SymbolEditor   v-else-if="comp.type === 'symbol'"   :comp="comp"  @update="updateComponent(i, $event)" />
+            <LabelEditor    v-else-if="comp.type === 'label' || (comp as any).type === 'symbol'"    :comp="(comp as any)"  @update="updateComponent(i, $event)" />
             <ScreenLabelEditor v-else-if="comp.type === 'screen-label'" :comp="comp" @update="updateComponent(i, $event)" />
             <IconEditor     v-else-if="comp.type === 'icon'"     :comp="comp"  @update="updateComponent(i, $event)" />
             <ModelEditor    v-else-if="comp.type === 'model'"    :comp="comp"  @update="updateComponent(i, $event)" />
             <MediaEditor    v-else-if="comp.type === 'media'"    :comp="comp"  @update="updateComponent(i, $event)" />
             <TacticalEditor v-else-if="comp.type === 'tactical'" :comp="comp"  @update="updateComponent(i, $event)" @edit-points="emit('edit-geom', i)" />
-            <EffectEditor   v-else-if="comp.type === 'effect'"   :comp="comp"  @update="updateComponent(i, $event)" />
+            <EffectEditor    v-else-if="comp.type === 'effect'"    :comp="comp"  @update="updateComponent(i, $event)" />
+            <ParticleEditor  v-else-if="comp.type === 'particle'"  :comp="comp"  @update="updateComponent(i, $event)" />
+            <FogEditor       v-else-if="comp.type === 'fog'"       :comp="comp"  @update="updateComponent(i, $event)" />
           </div>
         </div>
+        </template>
       </div>
     </div>
 
@@ -327,9 +241,9 @@
           </div>
           <div class="picker-cat">
             <div class="picker-cat-title">特效</div>
-            <button class="picker-item" @click="addComponent('effect-pulse')">◎ 脉冲扩散圆</button>
-            <button class="picker-item" @click="addComponent('effect-radar')">⌖ 雷达扫描</button>
-            <button class="picker-item" @click="addComponent('effect-grid')">▦ 警戒网格区</button>
+            <button class="picker-item" @click="addComponent('effect')">✦ 特效</button>
+            <button class="picker-item" @click="addComponent('particle')">💨 粒子</button>
+            <button class="picker-item" @click="addComponent('fog')">雾 战争迷雾</button>
           </div>
         </div>
       </div>
@@ -338,10 +252,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, reactive } from 'vue'
+import { computed, ref, reactive, watch } from 'vue'
 import type { SceneObject, Component, LineComponent, OutputRatio, ScreenLayout } from '../../types/project'
 import { useMapPicker } from '../../composables/useMapPicker'
+import { mergeGroups, DEFAULT_GROUP } from '../../config/groups'
 import { simplifyGeoPoints } from '../../utils/geoSimplify'
+import { RAILWAY_STYLE_DEFAULTS } from '../../utils/railwayStyle'
 import ColorPicker   from './editors/ColorPicker.vue'
 import OpacitySlider from './editors/OpacitySlider.vue'
 import CircleEditor   from './editors/CircleEditor.vue'
@@ -351,42 +267,60 @@ import LineEditor     from './editors/LineEditor.vue'
 import RailwayEditor  from './editors/RailwayEditor.vue'
 import BlockadeEditor from './editors/BlockadeEditor.vue'
 import LabelEditor    from './editors/LabelEditor.vue'
-import SymbolEditor   from './editors/SymbolEditor.vue'
 import ScreenLabelEditor from './editors/ScreenLabelEditor.vue'
 import IconEditor     from './editors/IconEditor.vue'
 import ModelEditor    from './editors/ModelEditor.vue'
 import MediaEditor    from './editors/MediaEditor.vue'
 
 import TacticalEditor from './editors/TacticalEditor.vue'
-import EffectEditor   from './editors/EffectEditor.vue'
+import EffectEditor    from './editors/EffectEditor.vue'
+import ParticleEditor  from './editors/ParticleEditor.vue'
+import FogEditor       from './editors/FogEditor.vue'
 
 const props = defineProps<{
-  object: SceneObject | null
-  hasParent?: boolean
-  outputRatio?: OutputRatio
+  object:          SceneObject | null
+  hasParent?:      boolean
+  outputRatio?:    OutputRatio
+  availableGroups?: string[]  // 当前项目中已有的分组列表
 }>()
 
 const emit = defineEmits<{
-  update:       [updates: Partial<SceneObject>]
-  delete:       []
-  'edit-geom':  [compIndex: number]
+  update:              [updates: Partial<SceneObject>]
+  delete:              []
+  'edit-geom':         [compIndex: number]
+  'toggle-pinned':     [id: string]
+  'update-group':      [payload: { id: string; group: string }]
 }>()
 
 const picker = useMapPicker()
 const showComponentPicker = ref(false)
 const expandedIndex = ref<number | null>(null)
+watch(() => props.object?.id, () => {
+  expandedIndex.value = null
+  showComponentPicker.value = false
+})
 // 各分区折叠状态：样式默认展开，其余折叠
 const sec = reactive({ basic: false, style: true, screen: true, preview: false, motion: false, timeline: false, meta: false, geo: true })
 const geoMeta = computed(() => props.object?.meta.geo ?? null)
 const geoDensity = computed(() => geoMeta.value?.density ?? 1)
-const geoPreset = computed(() => geoMeta.value?.preset ?? 'road')
 const geoRailwayStyle = computed(() => {
-  if (!props.object || geoPreset.value !== 'railway') return null
+  if (!props.object || geoMeta.value?.preset !== 'railway') return null
   return props.object.components?.find((comp): comp is LineComponent => comp.type === 'railway') ?? null
 })
-const followPosition = computed(() => !!props.hasParent && props.object?.follow?.position !== false)
-type GeoPreset = 'road' | 'railway' | 'river' | 'boundary'
+const followParent = computed(() => !!props.hasParent && props.object?.followParent !== false && props.object?.follow?.position !== false)
 
+const groupOptions = computed(() => mergeGroups(props.availableGroups ?? []))
+const currentGroup = computed(() => props.object?.meta.group || DEFAULT_GROUP)
+const isPinned     = computed(() => !!props.object?.meta.pinnedToTimeline)
+
+function handleGroupChange(e: Event) {
+  if (!props.object) return
+  const val = (e.target as HTMLSelectElement).value
+  emit('update-group', { id: props.object.id, group: val === DEFAULT_GROUP ? '' : val })
+}
+function handleTogglePinned() {
+  if (props.object) emit('toggle-pinned', props.object.id)
+}
 const defaultScreenLayout: ScreenLayout = {
   x: 0.5,
   y: 0.5,
@@ -395,22 +329,6 @@ const defaultScreenLayout: ScreenLayout = {
   zIndex: 20,
   fit: 'cover',
   rotation: 0,
-}
-
-const railwayDefaults: Partial<LineComponent> = {
-  width: 4,
-  color: '#111111',
-  secondaryColor: '#f5f5f5',
-  outlineColor: '#111111',
-  outlineWidth: 1.25,
-  dashLength: 18,
-  railPattern: 'alternating',
-  patternLength: 18,
-  railAlternatingWidth: 4.8,
-  railAlternatingLength: 18,
-  sleeperColor: '#111111',
-  sleeperWidth: 2.2,
-  sleeperLength: 18,
 }
 
 function updateTransform(key: string, value: number) {
@@ -466,13 +384,16 @@ function resolveCurrentScreenLayout(): ScreenLayout | undefined {
     : obj.screenLayout
 }
 
-function updateFollow(key: 'position' | 'rotation', value: boolean) {
+function updateFollowParent(value: boolean) {
   if (!props.object) return
-  if (key === 'position' && value && hasMotionPath.value) {
-    alert('当前对象已有运动路径。要开启跟随位置，请先在轨道属性中移除运动路径。')
+  if (value && hasMotionPath.value) {
+    alert('当前对象已有运动路径。要开启跟随父对象，请先在轨道属性中移除运动路径。')
     return
   }
-  emit('update', { follow: { position: true, rotation: true, ...props.object.follow, [key]: value } })
+  emit('update', {
+    followParent: value,
+    follow: { position: value, rotation: true },
+  })
 }
 
 function pickPosition() {
@@ -519,112 +440,31 @@ function updateGeoDensity(density: number) {
   if (!props.object || !geoMeta.value) return
   const clamped = Math.max(0.05, Math.min(1, density))
   const components = (props.object.components ?? []).map(comp => {
-    if (comp.type !== 'line' && comp.type !== 'railway' && comp.type !== 'blockade' && comp.type !== 'polygon') return comp
-    const sourcePoints = comp.geoSourcePoints ?? comp.points ?? []
-    return { ...comp, points: simplifyGeoPoints(sourcePoints, clamped), geoDensity: clamped }
+    const src = (comp as any).geoSourcePoints
+    if (!src?.length) return comp
+    return { ...comp, points: simplifyGeoPoints(src, clamped), geoDensity: clamped }
   })
   emit('update', {
+    meta: { ...props.object.meta, geo: { ...geoMeta.value, density: clamped } },
     components,
-    meta: {
-      ...props.object.meta,
-      geo: {
-        ...geoMeta.value,
-        density: clamped,
-      },
-    },
-  })
-}
-
-function updateGeoPreset(preset: GeoPreset) {
-  if (!props.object || !geoMeta.value) return
-  const colorMap: Record<string, string> = {
-    road: '#d7a11d',
-    railway: '#111111',
-    river: '#58b8ff',
-    boundary: '#4488ff',
-  }
-  const widthMap: Record<string, number> = {
-    road: 3,
-    railway: 4,
-    river: 2.5,
-    boundary: 1.5,
-  }
-  const components = (props.object.components ?? []).map(comp => {
-    if (comp.type !== 'line' && comp.type !== 'railway' && comp.type !== 'blockade' && comp.type !== 'polygon') return comp
-    const sourcePoints = comp.geoSourcePoints ?? comp.points ?? []
-    const points = simplifyGeoPoints(sourcePoints, geoDensity.value)
-    const nextType =
-      preset === 'railway'
-        ? (comp.type === 'polygon' ? 'polygon' : 'railway')
-        : comp.type
-    const dashPattern = preset === 'boundary' ? [8, 4] : undefined
-    const dashLength = preset === 'railway' ? 18 : undefined
-    const fillOpacity = comp.type === 'polygon'
-      ? (preset === 'river' ? 0.22 : preset === 'boundary' ? 0.08 : comp.fillOpacity)
-      : undefined
-    return {
-      ...comp,
-      type: nextType as any,
-      points,
-      color: colorMap[preset],
-      width: widthMap[preset],
-      dashPattern,
-      dashLength,
-      ...(preset === 'railway' ? railwayDefaults : {
-        secondaryColor: undefined,
-        outlineColor: undefined,
-        outlineWidth: undefined,
-        railPattern: undefined,
-        patternLength: undefined,
-        railAlternatingWidth: undefined,
-        railAlternatingLength: undefined,
-        sleeperColor: undefined,
-        sleeperWidth: undefined,
-        sleeperLength: undefined,
-      }),
-      fillOpacity,
-      geoPreset: preset,
-    }
-  })
-  emit('update', {
-    components,
-    style: { ...props.object.style, color: colorMap[preset] ?? props.object.style?.color },
-    meta: {
-      ...props.object.meta,
-      semanticType: preset,
-      geo: {
-        ...geoMeta.value,
-        preset,
-      },
-    },
   })
 }
 
 function updateGeoRailwayStyle(patch: Partial<LineComponent>) {
-  if (!props.object || !geoMeta.value) return
+  if (!props.object || !geoMeta.value || !geoRailwayStyle.value) return
+  const normalizedPatch: Partial<LineComponent> = { ...patch }
+  if (patch.railPattern !== undefined) {
+    normalizedPatch.railPattern = patch.railPattern === 'double' ? 'double' : 'alternating'
+  }
   const components = (props.object.components ?? []).map(comp => {
-    const isRailSegment = comp.type === 'railway' || (geoPreset.value === 'railway' && (comp.type === 'line' || comp.type === 'blockade'))
-    if (!isRailSegment) return comp
+    if (comp.type !== 'railway') return comp
     return {
-      ...railwayDefaults,
       ...comp,
-      ...patch,
-      type: 'railway',
+      ...normalizedPatch,
       geoPreset: 'railway',
     } as LineComponent
   })
-  emit('update', {
-    components,
-    style: { ...props.object.style, color: patch.color ?? props.object.style?.color },
-    meta: {
-      ...props.object.meta,
-      semanticType: 'railway',
-      geo: {
-        ...geoMeta.value,
-        preset: 'railway',
-      },
-    },
-  })
+  emit('update', { components })
 }
 
 function resetGeoDensity() {
@@ -641,7 +481,7 @@ function makeDefaultComponent(type: string): Component | null {
     case 'rings':    return { type: 'rings', radii: [30000, 60000, 90000] }
     case 'polygon':  return { type: 'polygon', points: [] }
     case 'label':    return { type: 'label', text: props.object?.name ?? '标注', fontSize: 14, offset: { x: 0, y: 0 } }
-    case 'symbol':   return { type: 'symbol', symbol: '★', fontSize: 30, color: '#ffd54a', outlineColor: '#111111', outlineWidth: 2, fontWeight: 700, offset: { x: 0, y: 0 } }
+    case 'symbol':   return { type: 'label', text: '', symbol: '★', fontSize: 30, color: '#ffd54a', outlineColor: '#111111', outlineWidth: 2, fontWeight: 700, offset: { x: 0, y: 0 } }
     case 'screen-label': return {
       type: 'screen-label',
       text: props.object?.name ?? '屏幕文本',
@@ -657,9 +497,9 @@ function makeDefaultComponent(type: string): Component | null {
     }
     case 'icon':     return { type: 'icon', assetId: '', width: 32, height: 32 }
     case 'model':    return { type: 'model', assetId: '', scale: 1 }
-    case 'effect-pulse': return { type: 'effect', effectType: 'pulse', color: '#4a9eff', radius: 20000 }
-    case 'effect-radar': return { type: 'effect', effectType: 'radar', color: '#4a9eff', radius: 100000 }
-    case 'effect-grid': return { type: 'effect', effectType: 'grid', color: '#4a9eff', radius: 40000, intensity: 0.9, ringCount: 4 }
+    case 'effect':    return { type: 'effect', effectType: 'pulse', color: '#4a9eff', radius: 20000 }
+    case 'particle':  return { type: 'particle', particleType: 'smoke' }
+    case 'fog':       return { type: 'fog', enabled: true, density: 0.0012, visualDensityScalar: 0.6, heightFalloff: 0.59, maxHeight: 800000, minimumBrightness: 0.05 }
     case 'polygon-trapezoid':  return { type: 'polygon', points: [], shape: 'trapezoid', size: 60000, depth: 30000, topRatio: 0.5, heading: 0 }
     case 'polygon-triangle':   return { type: 'polygon', points: [], shape: 'triangle',  size: 60000, depth: 40000, heading: 0 }
     case 'polygon-rectangle':  return { type: 'polygon', points: [], shape: 'rectangle', size: 60000, depth: 30000, heading: 0 }
@@ -668,18 +508,20 @@ function makeDefaultComponent(type: string): Component | null {
 }
 
 function isGeomEditable(comp: Component): boolean {
+  if (geoMeta.value) return false
   if (comp.type === 'line' || comp.type === 'railway' || comp.type === 'blockade') return true
   if (comp.type === 'tactical') return (comp.points?.length ?? 0) > 0
   if (comp.type === 'polygon') return true  // custom 有点，shape 参数化也支持（进入时自动转 custom）
   return false
 }
 
-function componentIcon(type: string): string {
+function componentIcon(type: string, comp?: any): string {
+  if ((type === 'label' || type === 'symbol') && comp?.symbol) return '★'
   const map: Record<string, string> = {
     circle: '●', rings: '◎', polygon: '⬡',
     line: '─', railway: '═', blockade: '⊣',
     label: '🏷', symbol: '★', 'screen-label': '▣', icon: '🖼', model: '🧊', media: '▶', geo: '🌐',
-    tactical: '⚔', effect: '✦',
+    tactical: '⚔', effect: '✦', particle: '💨', fog: '雾',
   }
   return map[type] ?? '◆'
 }
@@ -688,10 +530,11 @@ function componentName(type: string, comp?: any): string {
   if (type === 'tactical') {
     return comp?.style === 'formation' ? '大兵团部署态' : '趋势箭头'
   }
+  if ((type === 'label' || type === 'symbol') && comp?.symbol) return '符号图形'
   const map: Record<string, string> = {
     circle: '圆形', rings: '同心圆', polygon: '多边形',
     line: '普通线', railway: '铁路线', blockade: '封锁线',
-    label: '文字标注', symbol: '符号图形', 'screen-label': '屏幕文本', icon: '图标', model: '3D 模型', media: '媒体', geo: '地理数据', effect: '特效',
+    label: '文字标注', symbol: '符号图形', 'screen-label': '屏幕文本', icon: '图标', model: '3D 模型', media: '媒体', geo: '地理数据', effect: '特效', particle: '粒子', fog: '战争迷雾',
   }
   return map[type] ?? type
 }
@@ -701,8 +544,28 @@ function componentName(type: string, comp?: any): string {
 <style scoped>
 .object-panel { padding: 8px 12px 16px; color: #e0e0e0; }
 
-.panel-header { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #2a2a2a; }
-.panel-title { font-size: 13px; font-weight: 500; color: #ccc; }
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2a2a2a;
+}
+.panel-title { font-size: 13px; font-weight: 500; color: #ccc; flex: 1; }
+.header-lock-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.3;
+  padding: 0 2px;
+  line-height: 1;
+  transition: opacity 0.15s;
+  filter: grayscale(0.8);
+}
+.header-lock-btn:hover { opacity: 0.8; filter: grayscale(0); }
+.header-lock-btn.locked { opacity: 1; filter: grayscale(0); }
 
 /* ─── 折叠分区 ─────────────────────────────────────────── */
 .section { border-top: 1px solid rgba(255,255,255,0.06); }
@@ -857,6 +720,7 @@ function componentName(type: string, comp?: any): string {
 
 /* ─── 元数据 ───────────────────────────────────────────── */
 .meta-row { font-size: 11px; color: rgba(255,255,255,0.3); padding: 1px 0; }
+
 
 /* ─── 底部操作 ─────────────────────────────────────────── */
 .panel-actions { margin-top: 12px; padding-top: 10px; border-top: 1px solid #2a2a2a; }

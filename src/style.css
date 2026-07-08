@@ -6,6 +6,21 @@
   box-sizing: border-box;
 }
 
+/* 全局 select/option 深色主题 */
+select {
+  background: #1e2235;
+  color: #e0e0e0;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+select option {
+  background: #1e2235;
+  color: #e0e0e0;
+}
+select option:hover,
+select option:checked {
+  background: #2e3555;
+}
+
 :root {
   --accent: #ff8200;
   --blue: #4a9eff;

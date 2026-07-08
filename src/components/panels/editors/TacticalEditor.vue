@@ -53,6 +53,23 @@
         @change="onSizeChange('headLength', $event)" />
     </div>
 
+    <div class="field-section">动画</div>
+
+    <div class="field-row">
+      <label class="field-label">流动效果</label>
+      <input type="checkbox" :checked="!!comp.flow"
+        @change="emit('update', { flow: ($event.target as HTMLInputElement).checked })" />
+    </div>
+    <template v-if="comp.flow">
+      <div class="field-row">
+        <label class="field-label">流速</label>
+        <input type="range" class="field-range" min="0.1" max="2" step="0.1"
+          :value="comp.flowSpeed ?? 0.6"
+          @input="emit('update', { flowSpeed: num($event) })" />
+        <span class="field-val">{{ (comp.flowSpeed ?? 0.6).toFixed(1) }}</span>
+      </div>
+    </template>
+
     <div class="field-section">路径点</div>
     <div class="path-action-row">
       <span class="field-hint">{{ comp.points?.length ?? 0 }} 个点</span>

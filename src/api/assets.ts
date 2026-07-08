@@ -90,10 +90,29 @@ export async function uploadAsset(
   return toAsset(await res.json())
 }
 
-export async function updateAsset(id: string, patch: { name?: string; group?: string }): Promise<Asset> {
+export async function updateAsset(id: string, patch: {
+  name?: string
+  group?: string
+  description?: string
+  scale?: number
+  rotationX?: number
+  rotationY?: number
+  rotationZ?: number
+  offsetX?: number
+  offsetY?: number
+  offsetZ?: number
+}): Promise<Asset> {
   const body: any = {}
-  if (patch.name !== undefined) body.name = patch.name
-  if (patch.group !== undefined) body.tags = { primary: patch.group }
+  if (patch.name        !== undefined) body.name        = patch.name
+  if (patch.group       !== undefined) body.tags        = { primary: patch.group }
+  if (patch.description !== undefined) body.description = patch.description
+  if (patch.scale       !== undefined) body.scale       = patch.scale
+  if (patch.rotationX   !== undefined) body.rotationX   = patch.rotationX
+  if (patch.rotationY   !== undefined) body.rotationY   = patch.rotationY
+  if (patch.rotationZ   !== undefined) body.rotationZ   = patch.rotationZ
+  if (patch.offsetX     !== undefined) body.offsetX     = patch.offsetX
+  if (patch.offsetY     !== undefined) body.offsetY     = patch.offsetY
+  if (patch.offsetZ     !== undefined) body.offsetZ     = patch.offsetZ
   const res = await fetch(`${BASE}/api/assets/${id}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },

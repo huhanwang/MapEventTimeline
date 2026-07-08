@@ -1,0 +1,6073 @@
+{
+  "meta": {
+    "id": "south-china-sea-2016",
+    "title": "南海惊雷·十年回望",
+    "background": "2016年7月南海危机：美军双航母编队与解放军三大舰队对峙复盘，以及十年后的格局变化",
+    "goal": "还原2016年7月南海对峙全程，呈现双方兵力部署、剑拔弩张的极限对峙、美军最终撤退，以及十年后中国海军力量的巨大飞跃",
+    "colorScheme": {
+      "us": "#D62828",
+      "enemy": "#1D3557",
+      "neutral": "#888888"
+    },
+    "createdAt": "2026-06-22T00:00:00.000Z",
+    "updatedAt": "2026-06-23T14:54:00.636Z"
+  },
+  "acts": [
+    {
+      "seq": 1,
+      "title": "序幕·十年回望",
+      "narration": "2026年。距离那个夏天，整整十年。十年前的7月，南海上空乌云压顶。两个核大国的舰队，在这片海域剑拔弩张。",
+      "goal": "建立宏观视角，引出事件背景",
+      "duration": 30,
+      "startTime": 0
+    },
+    {
+      "seq": 2,
+      "title": "第一幕·风暴前夜",
+      "narration": "三年前，菲律宾把南海争端捅到了海牙国际仲裁庭。三年后，裁决日近在眼前。美国决定——动用它在西太平洋最强大的力量，给这张纸，撑腰。",
+      "goal": "展示背景：菲律宾仲裁，美军预谋集结",
+      "duration": 40,
+      "startTime": 30
+    },
+    {
+      "seq": 3,
+      "title": "第二幕·美军压境",
+      "narration": "6月，美军双航母编队向南海集结。罗纳德·里根号从横须贺出发，约翰·斯坦尼斯号跨越太平洋驶来。这是冷战之后美军在西太平洋集结的最大规模海上力量。",
+      "goal": "展示美军双航母编队及护航舰艇集结过程",
+      "duration": 60,
+      "startTime": 70
+    },
+    {
+      "seq": 4,
+      "title": "第三幕·中国应战·三军齐发",
+      "narration": "7月5日，解放军公告西沙演练。三大舰队精锐尽出，一百余艘舰艇齐聚南海。陆、海、空、火箭军四军联动，首次完成战役级集结。",
+      "goal": "展示解放军三大舰队南下、各兵种全要素展开",
+      "duration": 90,
+      "startTime": 130
+    },
+    {
+      "seq": 5,
+      "title": "第四幕·剑拔弩张",
+      "narration": "7月初，黄岩岛海域。美军双航母编队与中国舰队主力，直线距离不到200海里。双方雷达全开，锁定告警此起彼伏。整个南海，寂静得能听见心跳。",
+      "goal": "展示极限对峙：双方雷达互锁、战机擦肩、战备拉满",
+      "duration": 70,
+      "startTime": 220
+    },
+    {
+      "seq": 6,
+      "title": "第五幕·航母转向",
+      "narration": "7月12日，海牙宣判。中国：不接受、不参与、不承认、不执行。同一时刻，东风-21D战备等级提至最高。大洋之上，美军双航母编队，悄然转向。",
+      "goal": "展示转折：中方强硬表态，美军悄然撤退",
+      "duration": 50,
+      "startTime": 290
+    },
+    {
+      "seq": 7,
+      "title": "第六幕·十年之后",
+      "narration": "十年过去了。三航母时代正式来临。052D如下饺子般批量列装，055万吨大驱十艘服役，东风-26/27射程覆盖第二岛链。而大洋彼岸，美军航母接连大修，11艘中真正能部署的不到一半。",
+      "goal": "对比十年军力变化，展示中国海军的跨越式发展",
+      "duration": 90,
+      "startTime": 340
+    },
+    {
+      "seq": 8,
+      "title": "尾声·造舰打钱",
+      "narration": "再回望这十年——有人在打仗，有人在撤退，有人把130亿美元的航母烧在了洗衣房里。而我们，闷头干了一件事：造舰。打钱。就这么简单。",
+      "goal": "破壁收尾，呈现中国战略定力的最终答案",
+      "duration": 40,
+      "startTime": 430
+    }
+  ],
+  "objects": [
+    {
+      "id": "camera-main",
+      "name": "主相机",
+      "space": "camera",
+      "transform": {
+        "lon": 127,
+        "lat": 22,
+        "height": 4500000
+      },
+      "components": [
+        {
+          "type": "camera",
+          "label": "主相机"
+        }
+      ],
+      "meta": {
+        "semanticType": "camera",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-cam-appear",
+          "time": 0,
+          "visible": true,
+          "position": {
+            "lon": 127,
+            "lat": 22,
+            "height": 5500000
+          }
+        },
+        {
+          "id": "kf-cam-act2",
+          "time": 30,
+          "position": {
+            "lon": 125,
+            "lat": 25,
+            "height": 4000000
+          }
+        },
+        {
+          "id": "kf-cam-act3",
+          "time": 70,
+          "position": {
+            "lon": 130,
+            "lat": 28,
+            "height": 4500000
+          }
+        },
+        {
+          "id": "kf-cam-act4",
+          "time": 130,
+          "position": {
+            "lon": 116,
+            "lat": 20,
+            "height": 2500000
+          }
+        },
+        {
+          "id": "kf-cam-act5",
+          "time": 220,
+          "position": {
+            "lon": 117,
+            "lat": 15.5,
+            "height": 900000
+          }
+        },
+        {
+          "id": "kf-cam-act6",
+          "time": 290,
+          "position": {
+            "lon": 120,
+            "lat": 16,
+            "height": 2200000
+          }
+        },
+        {
+          "id": "kf-cam-act7",
+          "time": 340,
+          "position": {
+            "lon": 116,
+            "lat": 22,
+            "height": 2800000
+          }
+        },
+        {
+          "id": "kf-cam-act8",
+          "time": 430,
+          "position": {
+            "lon": 60,
+            "lat": 30,
+            "height": 8000000
+          }
+        }
+      ],
+      "track": [
+        {
+          "id": "camera-track-main",
+          "startTime": 0,
+          "duration": 470,
+          "baseTransform": {
+            "lon": 121.47,
+            "lat": 31.23,
+            "height": 1200000,
+            "rotation": 0
+          },
+          "keyframes": [
+            {
+              "time": 0,
+              "cameraState": {
+                "position": {
+                  "lon": 120.85367159075312,
+                  "lat": 3.98695067480741,
+                  "height": 5793376.683061544
+                },
+                "orientation": {
+                  "heading": 3.913726243674392,
+                  "pitch": -73.32959000147076,
+                  "roll": 359.979217358421
+                }
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 16.943,
+              "cameraState": {
+                "position": {
+                  "lon": 119.48524078778168,
+                  "lat": 7.110488262398772,
+                  "height": 1752535.9702830387
+                },
+                "orientation": {
+                  "heading": 359.9999999999976,
+                  "pitch": -60.11723737115696,
+                  "roll": 1.5775551220059043e-12
+                },
+                "transition": {
+                  "type": "fly",
+                  "duration": 3,
+                  "easing": "ease-in"
+                }
+              },
+              "easing": "linear"
+            },
+            {
+              "time": 60,
+              "cameraState": {
+                "position": {
+                  "lon": 128.33796674031547,
+                  "lat": 12.02362777250514,
+                  "height": 1195203.7124974772
+                },
+                "orientation": {
+                  "heading": 359.9999999999999,
+                  "pitch": -60.09219240436014,
+                  "roll": 1.0177774980683254e-12
+                }
+              },
+              "easing": "linear"
+            }
+          ],
+          "meta": {
+            "_origin": "human"
+          }
+        }
+      ]
+    },
+    {
+      "id": "label-qingdao",
+      "name": "青岛",
+      "transform": {
+        "lon": 120.38,
+        "lat": 36.07
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "青岛·北海舰队",
+          "fontSize": 13,
+          "color": "#D62828",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "background": false,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-qd-appear",
+          "time": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-zhoushan",
+      "name": "舟山",
+      "transform": {
+        "lon": 122.2,
+        "lat": 30
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "舟山·东海舰队",
+          "fontSize": 13,
+          "color": "#D62828",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-zs-appear",
+          "time": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-zhanjiang",
+      "name": "湛江",
+      "transform": {
+        "lon": 110.36,
+        "lat": 21.27
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "湛江·南海舰队",
+          "fontSize": 13,
+          "color": "#D62828",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-zj-appear",
+          "time": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-sanya",
+      "name": "三亚",
+      "transform": {
+        "lon": 109.51,
+        "lat": 18.25
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "三亚·潜艇/航母基地",
+          "fontSize": 12,
+          "color": "#D62828",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-sy-appear",
+          "time": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-yokosuka",
+      "name": "横须贺",
+      "transform": {
+        "lon": 139.67,
+        "lat": 35.28
+      },
+      "style": {
+        "color": "#1D3557"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "横须贺·里根号母港",
+          "fontSize": 12,
+          "color": "#4a90d9",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-yk-appear",
+          "time": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-guam",
+      "name": "关岛",
+      "transform": {
+        "lon": 144.79,
+        "lat": 13.44
+      },
+      "style": {
+        "color": "#1D3557"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "关岛·第二岛链支点",
+          "fontSize": 12,
+          "color": "#4a90d9",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-guam-appear",
+          "time": 0,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-huangyan",
+      "name": "黄岩岛",
+      "transform": {
+        "lon": 117.77,
+        "lat": 15.13
+      },
+      "style": {
+        "color": "#FFB627"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "黄岩岛",
+          "fontSize": 14,
+          "color": "#FFB627",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-hy-appear",
+          "time": 30,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-yongxing",
+      "name": "永兴岛",
+      "transform": {
+        "lon": 112.33,
+        "lat": 16.83
+      },
+      "style": {
+        "color": "#FFB627"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "永兴岛·西沙",
+          "fontSize": 13,
+          "color": "#FFB627",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-yx-appear",
+          "time": 30,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-yongshu",
+      "name": "永暑礁",
+      "transform": {
+        "lon": 112.89,
+        "lat": 9.55
+      },
+      "style": {
+        "color": "#FFB627"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "永暑礁·南沙",
+          "fontSize": 12,
+          "color": "#FFB627",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-ysj-appear",
+          "time": 30,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-manila",
+      "name": "马尼拉",
+      "transform": {
+        "lon": 120.98,
+        "lat": 14.6
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "马尼拉",
+          "fontSize": 12,
+          "color": "#aaa",
+          "outlineColor": "#000",
+          "outlineWidth": 1,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-ml-appear",
+          "time": 30,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "label-hague",
+      "name": "海牙仲裁庭",
+      "transform": {
+        "lon": 4.31,
+        "lat": 52.08
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "⚠ 海牙·PCA仲裁庭",
+          "fontSize": 14,
+          "color": "#FF4444",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-hague-appear",
+          "time": 35,
+          "visible": true
+        },
+        {
+          "id": "kf-hague-hide",
+          "time": 300,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "us-csg-reagan",
+      "name": "里根号航母战斗群",
+      "transform": {
+        "lon": 129.72,
+        "lat": 18.35
+      },
+      "style": {
+        "color": "#1D3557"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "里根号战斗群",
+          "fontSize": 13,
+          "color": "#8fc7ff",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "background": true,
+          "backgroundColor": "#001b3370",
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "里根号航母战斗群",
+        "semanticType": "carrier-strike-group",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-csg-reagan-appear",
+          "time": 63.117,
+          "visible": true,
+          "position": {
+            "lon": 129.72,
+            "lat": 18.35,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-us-csg-reagan-standoff-clean",
+          "time": 225,
+          "position": {
+            "lon": 118.22,
+            "lat": 15.85,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-us-csg-reagan-retreat-clean",
+          "time": 330,
+          "position": {
+            "lon": 124.75,
+            "lat": 18.25,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-csg-reagan-hide",
+          "time": 340,
+          "visible": false
+        }
+      ],
+      "children": [
+        {
+          "id": "us-001-reagan",
+          "name": "里根号 CVN-76",
+          "transform": {
+            "lon": 129.72,
+            "lat": 18.35,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✦",
+              "fontSize": 22,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "CVN-76 罗纳德·里根号",
+              "fontSize": 14,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "cvVvs-Ua8C",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-001-reagan-local",
+              "time": 70,
+              "visible": true,
+              "position": {
+                "lon": 129.72,
+                "lat": 18.35,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-001-reagan-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-escort-formation",
+          "name": "美军护航编队",
+          "transform": {
+            "lon": 129.72,
+            "lat": 18.35,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557",
+            "opacity": 0.4
+          },
+          "components": [
+            {
+              "type": "label",
+              "text": "5巡洋舰·7驱逐舰·3补给舰",
+              "fontSize": 11,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "nearDistance": 50000,
+              "farDistance": 150000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-escort-formation-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 129.72,
+                "lat": 18.35,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-escort-formation-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-cg-01",
+          "name": "提康德罗加级巡洋舰 1",
+          "transform": {
+            "lon": 130.3,
+            "lat": 18.43,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⬟",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "gJWp-zDfK5",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CG-54 安蒂坦姆号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "role": "巡洋舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-cg-01-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 130.3,
+                "lat": 18.43,
+                "height": 0,
+                "local": {
+                  "x": 61283,
+                  "y": 8906,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-cg-01-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-cg-02",
+          "name": "提康德罗加级巡洋舰 2",
+          "transform": {
+            "lon": 129.14,
+            "lat": 18.43,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⬟",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "gJWp-zDfK5",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CG-62 钱斯勒斯维尔号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "role": "巡洋舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-cg-02-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 129.14,
+                "lat": 18.43,
+                "height": 0,
+                "local": {
+                  "x": -61283,
+                  "y": 8906,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-cg-02-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ddg-01",
+          "name": "阿利·伯克级驱逐舰 1",
+          "transform": {
+            "lon": 130.68,
+            "lat": 18.82,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "hhUKhLPpRl",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "DDG-89 穆斯廷号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "role": "驱逐舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ddg-01-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 130.68,
+                "lat": 18.82,
+                "height": 0,
+                "local": {
+                  "x": 101433,
+                  "y": 52320,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ddg-01-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ddg-02",
+          "name": "阿利·伯克级驱逐舰 2",
+          "transform": {
+            "lon": 128.75,
+            "lat": 18.82,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "hhUKhLPpRl",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "DDG-65 本福德号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "role": "驱逐舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ddg-02-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 128.75,
+                "lat": 18.82,
+                "height": 0,
+                "local": {
+                  "x": -102490,
+                  "y": 52320,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ddg-02-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ddg-03",
+          "name": "阿利·伯克级驱逐舰 3",
+          "transform": {
+            "lon": 130.68,
+            "lat": 17.88,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "hhUKhLPpRl",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "DDG-106 斯托克代尔号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "role": "驱逐舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ddg-03-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 130.68,
+                "lat": 17.88,
+                "height": 0,
+                "local": {
+                  "x": 101433,
+                  "y": -52320,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ddg-03-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ddg-04",
+          "name": "阿利·伯克级驱逐舰 4",
+          "transform": {
+            "lon": 128.75,
+            "lat": 17.88,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "hhUKhLPpRl",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "DDG-111 斯普鲁恩斯号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "role": "驱逐舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ddg-04-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 128.75,
+                "lat": 17.88,
+                "height": 0,
+                "local": {
+                  "x": -102490,
+                  "y": -52320,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ddg-04-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-aoe-01",
+          "name": "美军补给舰 1",
+          "transform": {
+            "lon": 131.2,
+            "lat": 18.35,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "■",
+              "fontSize": 11,
+              "color": "#6fb0ff",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "Qh39q1MLox",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "USNS 雷尼尔号 T-AOE-7",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "role": "补给舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-aoe-01-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 131.2,
+                "lat": 18.35,
+                "height": 0,
+                "local": {
+                  "x": 156376,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-aoe-01-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ac-fa18",
+          "name": "F/A-18E 超级大黄蜂编队",
+          "transform": {
+            "lon": 129.72,
+            "lat": 19.35,
+            "height": 8000
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✈",
+              "fontSize": 13,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "5tWLnaX9F1",
+              "scale": 200,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "F/A-18E 超级大黄蜂 VFA-115",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ac-fa18-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 129.72,
+                "lat": 19.35,
+                "height": 8000,
+                "local": {
+                  "x": 0,
+                  "y": 111320,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ac-fa18-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ac-ea18g",
+          "name": "EA-18G 咆哮者",
+          "transform": {
+            "lon": 130.32,
+            "lat": 19.55,
+            "height": 8000
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✈",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "7N8A8V-Fu2",
+              "scale": 200,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "EA-18G 咆哮者 VAQ-141",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ac-ea18g-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 130.32,
+                "lat": 19.55,
+                "height": 8000,
+                "local": {
+                  "x": 63396,
+                  "y": 133584,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ac-ea18g-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ac-e2d",
+          "name": "E-2D 鹰眼预警机",
+          "transform": {
+            "lon": 129.12,
+            "lat": 19.48,
+            "height": 9000
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✈",
+              "fontSize": 11,
+              "color": "#7ab8f5",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "l_B8DDwSRX",
+              "scale": 200,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "E-2D 鹰眼 VAW-125",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "里根号航母战斗群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ac-e2d-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 129.12,
+                "lat": 19.48,
+                "height": 9000,
+                "local": {
+                  "x": -63396,
+                  "y": 125792,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ac-e2d-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-csg-stennis",
+      "name": "斯坦尼斯号航母战斗群",
+      "transform": {
+        "lon": 130.42,
+        "lat": 17.65
+      },
+      "style": {
+        "color": "#1D3557"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "斯坦尼斯战斗群",
+          "fontSize": 13,
+          "color": "#8fc7ff",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "background": true,
+          "backgroundColor": "#001b3370",
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "斯坦尼斯号航母战斗群",
+        "semanticType": "carrier-strike-group",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-csg-stennis-appear",
+          "time": 105,
+          "visible": true,
+          "position": {
+            "lon": 130.42,
+            "lat": 17.65,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-us-csg-stennis-standoff-clean",
+          "time": 225,
+          "position": {
+            "lon": 118.92,
+            "lat": 15.15,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-us-csg-stennis-retreat-clean",
+          "time": 330,
+          "position": {
+            "lon": 125.42,
+            "lat": 16.35,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-csg-stennis-hide",
+          "time": 340,
+          "visible": false
+        }
+      ],
+      "children": [
+        {
+          "id": "us-002-stennis",
+          "name": "斯坦尼斯号 CVN-74",
+          "transform": {
+            "lon": 130.42,
+            "lat": 17.65,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✦",
+              "fontSize": 22,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "CVN-74 约翰·斯坦尼斯号",
+              "fontSize": 14,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "cvVvs-Ua8C",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 180,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-002-stennis-local",
+              "time": 75,
+              "visible": true,
+              "position": {
+                "lon": 130.42,
+                "lat": 17.65,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-002-stennis-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "us-cg-03",
+          "name": "提康德罗加级巡洋舰 3",
+          "transform": {
+            "lon": 130.91424476027373,
+            "lat": 17.604459526041932,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⬟",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "gJWp-zDfK5",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CG-53 莫比尔湾号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "role": "巡洋舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-cg-03-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 130.91424476027373,
+                "lat": 17.604459526041932,
+                "height": 0,
+                "local": {
+                  "x": 16000,
+                  "y": 3000,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-cg-03-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "us-cg-04",
+          "name": "提康德罗加级巡洋舰 4",
+          "transform": {
+            "lon": 129.93,
+            "lat": 17.7,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⬟",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "gJWp-zDfK5",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CG-70 伊利湖号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "role": "巡洋舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-cg-04-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 129.93,
+                "lat": 17.7,
+                "height": 0,
+                "local": {
+                  "x": -51979,
+                  "y": 5566,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-cg-04-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "us-cg-05",
+          "name": "提康德罗加级巡洋舰 5",
+          "transform": {
+            "lon": 130.42,
+            "lat": 17.18,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⬟",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "gJWp-zDfK5",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CG-52 邦克山号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "role": "巡洋舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-cg-05-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 130.42,
+                "lat": 17.18,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": -52320,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-cg-05-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "hidden": false
+        },
+        {
+          "id": "us-ddg-05",
+          "name": "阿利·伯克级驱逐舰 5",
+          "transform": {
+            "lon": 130.88,
+            "lat": 18.08,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "hhUKhLPpRl",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "DDG-110 威廉·P·劳伦斯号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "role": "驱逐舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ddg-05-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 130.88,
+                "lat": 18.08,
+                "height": 0,
+                "local": {
+                  "x": 48797,
+                  "y": 47868,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ddg-05-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ddg-06",
+          "name": "阿利·伯克级驱逐舰 6",
+          "transform": {
+            "lon": 129.98,
+            "lat": 18.08,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "hhUKhLPpRl",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "DDG-93 钟云号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "role": "驱逐舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ddg-06-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 129.98,
+                "lat": 18.08,
+                "height": 0,
+                "local": {
+                  "x": -46675,
+                  "y": 47868,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ddg-06-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ddg-07",
+          "name": "阿利·伯克级驱逐舰 7",
+          "transform": {
+            "lon": 131.18,
+            "lat": 17.28,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 12,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "hhUKhLPpRl",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "DDG-78 波特号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "role": "驱逐舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ddg-07-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 131.18,
+                "lat": 17.28,
+                "height": 0,
+                "local": {
+                  "x": 80621,
+                  "y": -41188,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ddg-07-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-aoe-02",
+          "name": "美军补给舰 2",
+          "transform": {
+            "lon": 131.55,
+            "lat": 17.65,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "■",
+              "fontSize": 11,
+              "color": "#6fb0ff",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "Qh39q1MLox",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "USNS 拉帕汉诺克号 T-AO-204",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "role": "补给舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-aoe-02-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 131.55,
+                "lat": 17.65,
+                "height": 0,
+                "local": {
+                  "x": 119870,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-aoe-02-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-aoe-03",
+          "name": "美军补给舰 3",
+          "transform": {
+            "lon": 129.35,
+            "lat": 17.65,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "■",
+              "fontSize": 11,
+              "color": "#6fb0ff",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "Qh39q1MLox",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "USNS 瓜达卢佩号 T-AO-200",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "role": "补给舰",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-aoe-03-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 129.35,
+                "lat": 17.65,
+                "height": 0,
+                "local": {
+                  "x": -113505,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-aoe-03-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "us-ssn-group",
+          "name": "美军核潜艇群",
+          "transform": {
+            "lon": 130.42,
+            "lat": 16.8,
+            "height": 0
+          },
+          "style": {
+            "color": "#1D3557"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▼",
+              "fontSize": 14,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "弗吉尼亚级核潜艇群",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "UjUNmjlA6a",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "斯坦尼斯号航母战斗群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-us-ssn-group-local",
+              "time": 105,
+              "visible": true,
+              "position": {
+                "lon": 130.42,
+                "lat": 16.8,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": -94622,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-us-ssn-group-hide",
+              "time": 340,
+              "visible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-va-subs-group",
+      "name": "弗吉尼亚级攻击核潜艇 (×4)",
+      "space": "world",
+      "transform": {
+        "lon": 128.5,
+        "lat": 15.5,
+        "height": 0
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "弗吉尼亚级×4\n水下100m",
+          "fontSize": 11,
+          "color": "#4a90d9",
+          "outlineColor": "#000",
+          "outlineWidth": 1,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "keyframes": [
+        {
+          "id": "kf-va-subs-group-appear",
+          "time": 109,
+          "visible": true,
+          "position": {
+            "lon": 128.5,
+            "lat": 15.5,
+            "height": 0
+          }
+        },
+        {
+          "id": "kf-va-subs-group-hide",
+          "time": 340,
+          "visible": false
+        }
+      ],
+      "children": [
+        {
+          "id": "us-va-sub-1",
+          "name": "弗吉尼亚级攻击核潜艇 1",
+          "space": "world",
+          "transform": {
+            "lon": 127,
+            "lat": 20,
+            "height": 0
+          },
+          "followParent": false,
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▼",
+              "fontSize": 13,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "UjUNmjlA6a",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "SSN-777 北卡罗来纳号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-va-sub-1-appear",
+              "time": 110,
+              "visible": true,
+              "position": {
+                "lon": 127,
+                "lat": 20,
+                "height": 0
+              }
+            },
+            {
+              "id": "kf-va-sub-1-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "meta": {
+            "semanticType": "submarine",
+            "group": "弗吉尼亚级攻击核潜艇"
+          }
+        },
+        {
+          "id": "us-va-sub-2",
+          "name": "弗吉尼亚级攻击核潜艇 2",
+          "space": "world",
+          "transform": {
+            "lon": 128,
+            "lat": 17,
+            "height": 0
+          },
+          "followParent": false,
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▼",
+              "fontSize": 13,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "UjUNmjlA6a",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "SSN-778 新罕布什尔号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-va-sub-2-appear",
+              "time": 110,
+              "visible": true,
+              "position": {
+                "lon": 128,
+                "lat": 17,
+                "height": 0
+              }
+            },
+            {
+              "id": "kf-va-sub-2-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "meta": {
+            "semanticType": "submarine",
+            "group": "弗吉尼亚级攻击核潜艇"
+          }
+        },
+        {
+          "id": "us-va-sub-3",
+          "name": "弗吉尼亚级攻击核潜艇 3",
+          "space": "world",
+          "transform": {
+            "lon": 129,
+            "lat": 14,
+            "height": 0
+          },
+          "followParent": false,
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▼",
+              "fontSize": 13,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "UjUNmjlA6a",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "SSN-776 夏威夷号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-va-sub-3-appear",
+              "time": 110,
+              "visible": true,
+              "position": {
+                "lon": 129,
+                "lat": 14,
+                "height": 0
+              }
+            },
+            {
+              "id": "kf-va-sub-3-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "meta": {
+            "semanticType": "submarine",
+            "group": "弗吉尼亚级攻击核潜艇"
+          }
+        },
+        {
+          "id": "us-va-sub-4",
+          "name": "弗吉尼亚级攻击核潜艇 4",
+          "space": "world",
+          "transform": {
+            "lon": 130,
+            "lat": 11,
+            "height": 0
+          },
+          "followParent": false,
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▼",
+              "fontSize": 13,
+              "color": "#4a90d9",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "UjUNmjlA6a",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "SSN-782 密西西比号",
+              "fontSize": 13,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-va-sub-4-appear",
+              "time": 110,
+              "visible": true,
+              "position": {
+                "lon": 130,
+                "lat": 11,
+                "height": 0
+              }
+            },
+            {
+              "id": "kf-va-sub-4-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "meta": {
+            "semanticType": "submarine",
+            "group": "弗吉尼亚级攻击核潜艇"
+          }
+        }
+      ],
+      "meta": {
+        "semanticType": "submarine-group"
+      }
+    },
+    {
+      "id": "us-2026-group",
+      "name": "美方2026",
+      "transform": {
+        "lon": -122.63,
+        "lat": 47.56
+      },
+      "style": {
+        "color": "#1D3557"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "美方2026",
+          "fontSize": 12,
+          "color": "#8fc7ff",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "background": true,
+          "backgroundColor": "#001b3370",
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "美方2026",
+        "semanticType": "carrier-strike-group",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-us2026-appear",
+          "time": 405,
+          "visible": true,
+          "position": {
+            "lon": -122.63,
+            "lat": 47.56,
+            "height": 0
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "us-cvn78-ford-fire",
+          "name": "福特号火灾",
+          "transform": {
+            "lon": 38.0,
+            "lat": 20.0,
+            "height": 0
+          },
+          "style": {
+            "color": "#E63946"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "🔥",
+              "fontSize": 24,
+              "color": "#E63946",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "CVN-78 杰拉尔德·福特号\n（洗衣房失火·红海）",
+              "fontSize": 12,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "8nhFATzL1h",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "美方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-ford-appear",
+              "time": 408,
+              "visible": true
+            },
+            {
+              "id": "kf-ford-retreat",
+              "time": 414,
+              "position": {
+                "lon": -122.63,
+                "lat": 47.56,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "us-cvn78-ford-repair",
+          "name": "福特号抵达苏达湾",
+          "transform": {
+            "lon": 24.13,
+            "lat": 35.49
+          },
+          "components": [
+            {
+              "type": "model",
+              "assetId": "8nhFATzL1h",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CVN-78 福特号→苏达湾大修",
+              "fontSize": 12,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "symbol",
+              "symbol": "⚓",
+              "fontSize": 28,
+              "color": "#888888",
+              "outlineColor": "#111111",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "_origin": "ai",
+            "group": "美方2026"
+          },
+          "keyframes": [
+            {
+              "id": "kf-ford-repair-appear",
+              "time": 408,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "us-stennis-drydock",
+          "name": "斯坦尼斯大修",
+          "transform": {
+            "lon": -122.63,
+            "lat": 47.56
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⚓",
+              "fontSize": 16,
+              "color": "#888",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "CVN-74 斯坦尼斯号\n（大修延期 14 个月）",
+              "fontSize": 12,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "cvVvs-Ua8C",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "美方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-stennis-dock-appear",
+              "time": 408,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "us-reagan-home",
+          "name": "里根号·撤回本土",
+          "transform": {
+            "lon": -122.63,
+            "lat": 47.56
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⚓",
+              "fontSize": 15,
+              "color": "#F4A261",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "CVN-76 里根号\n（撤回本土·不再前沿部署）",
+              "fontSize": 12,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "cvVvs-Ua8C",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "美方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-reagan-home-appear",
+              "time": 412,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "us-truman-drydock",
+          "name": "杜鲁门号大修",
+          "transform": {
+            "lon": -76.3,
+            "lat": 36.95
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⚓",
+              "fontSize": 14,
+              "color": "#888",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "cvVvs-Ua8C",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CVN-75 杜鲁门号（大修中）",
+              "fontSize": 12,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "美方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-truman-appear",
+              "time": 415,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "us-ike-drydock",
+          "name": "艾森豪威尔号大修",
+          "transform": {
+            "lon": -76.1,
+            "lat": 36.85
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⚓",
+              "fontSize": 14,
+              "color": "#888",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "cvVvs-Ua8C",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CVN-69 艾森豪威尔号（大修中）",
+              "fontSize": 12,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "美方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-ike-appear",
+              "time": 417,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "us-bush-drydock",
+          "name": "布什号大修",
+          "transform": {
+            "lon": -76,
+            "lat": 36.75
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⚓",
+              "fontSize": 14,
+              "color": "#888",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "cvVvs-Ua8C",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CVN-77 乔治·W·布什号（大修中）",
+              "fontSize": 12,
+              "color": "#ddeeff",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "美方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-bush-appear",
+              "time": 419,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "us-nimitz-gap-label",
+          "name": "尼米兹缺口",
+          "space": "screen",
+          "transform": {
+            "lon": 0,
+            "lat": 0
+          },
+          "screenLayouts": {
+            "16:9": {
+              "x": 0.5,
+              "y": 0.5,
+              "width": 0.55,
+              "height": 0.22
+            }
+          },
+          "components": [
+            {
+              "type": "screen-label",
+              "text": "Nimitz Gap\n11艘航母 / 可部署≤5",
+              "fontSize": 20,
+              "color": "#888888",
+              "background": true,
+              "backgroundColor": "#000000cc",
+              "fontWeight": 700,
+              "textAlign": "center"
+            }
+          ],
+          "meta": {
+            "_origin": "ai",
+            "group": "美方2026"
+          },
+          "keyframes": [
+            {
+              "id": "kf-gap-appear",
+              "time": 420,
+              "visible": true
+            },
+            {
+              "id": "kf-gap-hide",
+              "time": 432,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-2016-surface-group",
+      "name": "中方2016水面/水下群",
+      "transform": {
+        "lon": 112,
+        "lat": 16.5
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "中方2016\n水面/水下",
+          "fontSize": 13,
+          "color": "#ff6b6b",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "background": true,
+          "backgroundColor": "#33000070",
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "中方2016水面群",
+        "semanticType": "unit-group",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-cn2016-surface-appear",
+          "time": 130,
+          "visible": true,
+          "position": {
+            "lon": 112,
+            "lat": 16.5
+          }
+        },
+        {
+          "id": "kf-cn2016-surface-standoff",
+          "time": 225,
+          "position": {
+            "lon": 115.5,
+            "lat": 14.5
+          }
+        },
+        {
+          "id": "kf-cn2016-surface-hide",
+          "time": 340,
+          "visible": false
+        }
+      ],
+      "children": [
+        {
+          "id": "cn-fleet-north",
+          "name": "北海舰队南下",
+          "transform": {
+            "lon": 113.2,
+            "lat": 17.8,
+            "height": 0
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▲",
+              "fontSize": 18,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-nf-appear",
+              "time": 130,
+              "visible": true,
+              "position": {
+                "lon": 112,
+                "lat": 16.5,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-nf-move",
+              "time": 170,
+              "position": {
+                "lon": 112,
+                "lat": 16.5,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-nf-hide-act7",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-fleet-east",
+          "name": "东海舰队南调",
+          "transform": {
+            "lon": 113.8,
+            "lat": 16.2,
+            "height": 0
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▲",
+              "fontSize": 18,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-ef-appear",
+              "time": 130,
+              "visible": true,
+              "position": {
+                "lon": 112,
+                "lat": 16.5,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-ef-move",
+              "time": 165,
+              "position": {
+                "lon": 112,
+                "lat": 16.5,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-ef-hide-act7",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-fleet-south",
+          "name": "南海舰队主场",
+          "transform": {
+            "lon": 110.5,
+            "lat": 16.2,
+            "height": 0
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▲",
+              "fontSize": 18,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-sf-appear",
+              "time": 130,
+              "visible": true,
+              "position": {
+                "lon": 112,
+                "lat": 16.5,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-sf-move",
+              "time": 155,
+              "position": {
+                "lon": 112,
+                "lat": 16.5,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-sf-hide-act7",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-052d-kunming",
+          "name": "昆明舰 172",
+          "transform": {
+            "lon": 111.8,
+            "lat": 16.4
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 14,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "SAggZXhWlS",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "052D 昆明舰(172)",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-kunming-appear",
+              "time": 170,
+              "visible": true
+            },
+            {
+              "id": "kf-kunming-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-052d-changsha",
+          "name": "长沙舰 173",
+          "transform": {
+            "lon": 112.3,
+            "lat": 16.1
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 14,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "SAggZXhWlS",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "052D 长沙舰(173)",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-changsha-appear",
+              "time": 172,
+              "visible": true
+            },
+            {
+              "id": "kf-changsha-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-052d-hefei",
+          "name": "合肥舰 174",
+          "transform": {
+            "lon": 112.8,
+            "lat": 16.2
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 14,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "SAggZXhWlS",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "052D 合肥舰(174)",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-hefei-appear",
+              "time": 174,
+              "visible": true
+            },
+            {
+              "id": "kf-hefei-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-052c-zhengzhou",
+          "name": "郑州舰 151",
+          "transform": {
+            "lon": 112,
+            "lat": 17
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 13,
+              "color": "#cc2200",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "SAggZXhWlS",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "052C 郑州舰(151)",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-zzou-appear",
+              "time": 176,
+              "visible": true
+            },
+            {
+              "id": "kf-zzou-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-052c-jinan",
+          "name": "济南舰 152",
+          "transform": {
+            "lon": 111.5,
+            "lat": 16.5
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 13,
+              "color": "#cc2200",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "SAggZXhWlS",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "052C 济南舰(152)",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-jinan-appear",
+              "time": 178,
+              "visible": true
+            },
+            {
+              "id": "kf-jinan-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-exercise-zone",
+          "name": "西沙演习区",
+          "transform": {
+            "lon": 112,
+            "lat": 16.5
+          },
+          "style": {
+            "color": "#D62828",
+            "opacity": 0.3
+          },
+          "components": [
+            {
+              "type": "label",
+              "text": "西沙演习区  2016.7.5—11",
+              "fontSize": 12,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "nearDistance": 50000,
+              "farDistance": 150000
+            }
+          ],
+          "meta": {
+            "_origin": "ai",
+            "group": "中方2016水面群"
+          },
+          "keyframes": [
+            {
+              "id": "kf-exzone-appear",
+              "time": 130,
+              "visible": true
+            },
+            {
+              "id": "kf-exzone-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-cv16-liaoning",
+          "name": "辽宁舰 CV-16",
+          "transform": {
+            "lon": 121.5,
+            "lat": 38.8
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✦",
+              "fontSize": 24,
+              "color": "#D62828",
+              "outlineColor": "#FFB627",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "i28PuR1ozf",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "CV-16 辽宁舰",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-cv16-appear",
+              "time": 155,
+              "visible": true
+            },
+            {
+              "id": "kf-cv16-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-094a-submarine",
+          "name": "094A 战略核潜艇",
+          "transform": {
+            "lon": 115,
+            "lat": 14
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "▼",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "LRf2XtHK_i",
+              "scale": 300,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "094A型 战略核潜艇\n（搭载巨浪-2，射程 7000km+）",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016水面群",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-sub-appear",
+              "time": 160,
+              "visible": true
+            },
+            {
+              "id": "kf-sub-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-fleet-standoff-pos",
+          "name": "中方对峙阵位",
+          "transform": {
+            "lon": 115.5,
+            "lat": 14.5
+          },
+          "components": [
+            {
+              "type": "label",
+              "text": "中国舰队主力\n距美军<200海里",
+              "fontSize": 13,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "background": true,
+              "backgroundColor": "#00000088",
+              "visibilityMode": "hide",
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "nearDistance": 50000,
+              "farDistance": 150000
+            }
+          ],
+          "meta": {
+            "_origin": "ai",
+            "group": "中方2016水面群"
+          },
+          "keyframes": [
+            {
+              "id": "kf-cnpos-appear",
+              "time": 225,
+              "visible": true
+            },
+            {
+              "id": "kf-cnpos-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-2016-air-group",
+      "name": "中方2016空中力量",
+      "transform": {
+        "lon": 112,
+        "lat": 17.2
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "中方空中力量",
+          "fontSize": 13,
+          "color": "#ff6b6b",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "background": true,
+          "backgroundColor": "#33000070",
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "中方2016空中力量",
+        "semanticType": "unit-group",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-cn2016-air-appear",
+          "time": 170,
+          "visible": true,
+          "position": {
+            "lon": 112,
+            "lat": 17.2
+          }
+        },
+        {
+          "id": "kf-cn2016-air-standoff",
+          "time": 225,
+          "position": {
+            "lon": 116.4,
+            "lat": 15
+          }
+        },
+        {
+          "id": "kf-cn2016-air-hide",
+          "time": 340,
+          "visible": false
+        }
+      ],
+      "children": [
+        {
+          "id": "cn-ac-j11b",
+          "name": "歼-11B 制空编队",
+          "transform": {
+            "lon": 112,
+            "lat": 17.2,
+            "height": 0
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✈",
+              "fontSize": 14,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "H1VBBnH36y",
+              "scale": 200,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "歼-11B 制空编队（4架）",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016空中力量",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-j11-appear",
+              "time": 175,
+              "visible": true,
+              "position": {
+                "lon": 112,
+                "lat": 17.2,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-j11-patrol",
+              "time": 180,
+              "position": {
+                "lon": 112,
+                "lat": 17.2,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-j11-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-ac-h6k",
+          "name": "轰-6K 战略轰炸机",
+          "transform": {
+            "lon": 110.2,
+            "lat": 21.4
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✈",
+              "fontSize": 18,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "MFw8l-9EbW",
+              "scale": 250,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "轰-6K（挂载鹰击-12 射程400km）",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016空中力量",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-h6k-appear",
+              "time": 178,
+              "visible": true
+            },
+            {
+              "id": "kf-h6k-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-ac-j11b-frontline",
+          "name": "歼-11B·前线对峙",
+          "transform": {
+            "lon": 116.4,
+            "lat": 15,
+            "height": 0
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✈",
+              "fontSize": 13,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 1,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "model",
+              "assetId": "H1VBBnH36y",
+              "scale": 200,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            },
+            {
+              "type": "label",
+              "text": "歼-11B 前线对峙阵位",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -32
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "meta": {
+            "group": "中方2016空中力量",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-j11front-appear",
+              "time": 225,
+              "visible": true,
+              "position": {
+                "lon": 116.4,
+                "lat": 15,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-j11front-p1",
+              "time": 245,
+              "position": {
+                "lon": 116.4,
+                "lat": 15,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-j11front-p2",
+              "time": 260,
+              "position": {
+                "lon": 116.4,
+                "lat": 15,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-j11front-p3",
+              "time": 275,
+              "position": {
+                "lon": 116.4,
+                "lat": 15,
+                "height": 0,
+                "local": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": "kf-j11front-hide",
+              "time": 340,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-rocket-force-group",
+      "name": "火箭军阵地",
+      "transform": {
+        "lon": 115.5,
+        "lat": 25.5
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "火箭军阵地",
+          "fontSize": 13,
+          "color": "#ff6b6b",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "background": true,
+          "backgroundColor": "#33000070",
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "中方火箭军",
+        "semanticType": "unit-group",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-cnrocket-appear",
+          "time": 205,
+          "visible": true,
+          "position": {
+            "lon": 115.5,
+            "lat": 25.5
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "cn-df21d-launcher",
+          "name": "东风-21D 发射阵地",
+          "transform": {
+            "lon": 115.5,
+            "lat": 25.5
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "⚡",
+              "fontSize": 20,
+              "color": "#FF0033",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "东风-21D·航母杀手\n6辆发射车就位",
+              "fontSize": 12,
+              "color": "#FF0033",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "circle",
+              "radius": 1500000,
+              "color": "#ff3333",
+              "opacity": 0.75,
+              "fillOpacity": 0.04
+            }
+          ],
+          "meta": {
+            "group": "中方火箭军",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-df21-appear",
+              "time": 205,
+              "visible": true
+            },
+            {
+              "id": "kf-df21-hide",
+              "time": 430,
+              "visible": false
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cn-2026-group",
+      "name": "中方2026",
+      "transform": {
+        "lon": 112,
+        "lat": 18
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "中方2026",
+          "fontSize": 13,
+          "color": "#ff6b6b",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "background": true,
+          "backgroundColor": "#33000070",
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "中方2026",
+        "semanticType": "unit-group",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-cn2026-appear",
+          "time": 340,
+          "visible": true,
+          "position": {
+            "lon": 112,
+            "lat": 18
+          }
+        }
+      ],
+      "children": [
+        {
+          "id": "cn-cv17-shandong",
+          "name": "山东舰 CV-17",
+          "transform": {
+            "lon": 109.51,
+            "lat": 18.25
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✦",
+              "fontSize": 26,
+              "color": "#D62828",
+              "outlineColor": "#FFB627",
+              "outlineWidth": 3,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "CV-17 山东舰",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "27x4fQbdlR",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-cv17-appear",
+              "time": 352,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-cv18-fujian",
+          "name": "福建舰 CV-18",
+          "transform": {
+            "lon": 112,
+            "lat": 18
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✦",
+              "fontSize": 28,
+              "color": "#D62828",
+              "outlineColor": "#FFB627",
+              "outlineWidth": 3,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "CV-18 福建舰\n（电磁弹射·歼-35·空警-600）",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "KAiP4nIkzY",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-cv18-appear",
+              "time": 362,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "obj-055-101",
+          "name": "055·101 南昌",
+          "transform": {
+            "lon": 122.3,
+            "lat": 35.8
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 101 南昌",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055n-101-appear",
+              "time": 378,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-102",
+          "name": "055·102 拉萨",
+          "transform": {
+            "lon": 123.7,
+            "lat": 35.8
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 102 拉萨",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055n-102-appear",
+              "time": 378,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-103",
+          "name": "055·103 鞍山",
+          "transform": {
+            "lon": 122.3,
+            "lat": 34.6
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 103 鞍山",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055n-103-appear",
+              "time": 378,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-104",
+          "name": "055·104 无锡",
+          "transform": {
+            "lon": 123.7,
+            "lat": 34.6
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 104 无锡",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055n-104-appear",
+              "time": 378,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-105",
+          "name": "055·105 大连",
+          "transform": {
+            "lon": 108.2,
+            "lat": 17.7
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 105 大连",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055s-105-appear",
+              "time": 381,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-106",
+          "name": "055·106 延安",
+          "transform": {
+            "lon": 109.8,
+            "lat": 17.7
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 106 延安",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055s-106-appear",
+              "time": 381,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-107",
+          "name": "055·107 遵义",
+          "transform": {
+            "lon": 108.2,
+            "lat": 16.7
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 107 遵义",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055s-107-appear",
+              "time": 381,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-108",
+          "name": "055·108 咸阳",
+          "transform": {
+            "lon": 109.8,
+            "lat": 16.7
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 108 咸阳",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055s-108-appear",
+              "time": 381,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-109",
+          "name": "055·109 东莞",
+          "transform": {
+            "lon": 123.5,
+            "lat": 30.7
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 109 东莞",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055e-109-appear",
+              "time": 384,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "obj-055-110",
+          "name": "055·110 安庆",
+          "transform": {
+            "lon": 123.5,
+            "lat": 29.3
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "◆",
+              "fontSize": 16,
+              "color": "#D62828",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "7llJVa4DZh",
+              "scale": 300
+            },
+            {
+              "type": "label",
+              "text": "055型 110 安庆",
+              "fontSize": 12,
+              "color": "#ffbbbb",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            }
+          ],
+          "keyframes": [
+            {
+              "id": "kf-055e-110-appear",
+              "time": 384,
+              "visible": true
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          }
+        },
+        {
+          "id": "cn-cv16-2026",
+          "name": "辽宁舰 2026",
+          "transform": {
+            "lon": 120.38,
+            "lat": 36.07
+          },
+          "style": {
+            "color": "#D62828"
+          },
+          "components": [
+            {
+              "type": "symbol",
+              "symbol": "✦",
+              "fontSize": 24,
+              "color": "#D62828",
+              "outlineColor": "#FFB627",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "label",
+              "text": "CV-16 辽宁舰（2026）",
+              "fontSize": 13,
+              "color": "#ffdddd",
+              "outlineColor": "#111111",
+              "outlineWidth": 1.5,
+              "offset": {
+                "x": 0,
+                "y": -40
+              },
+              "visibilityMode": "hide",
+              "nearDistance": 10000,
+              "farDistance": 2500000
+            },
+            {
+              "type": "model",
+              "assetId": "i28PuR1ozf",
+              "scale": 500,
+              "rotationX": 0,
+              "rotationY": 0,
+              "rotationZ": 0,
+              "offsetX": 0,
+              "offsetY": 0,
+              "offsetZ": 0
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-cv16-2026-appear",
+              "time": 345,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-df26-range",
+          "name": "东风-26 射程圈",
+          "transform": {
+            "lon": 105,
+            "lat": 30
+          },
+          "style": {
+            "color": "#FF6600"
+          },
+          "components": [
+            {
+              "type": "label",
+              "text": "东风-26·射程4000km\n覆盖至关岛",
+              "fontSize": 12,
+              "color": "#FF6600",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "circle",
+              "radius": 4000000,
+              "color": "#ff8800",
+              "opacity": 0.7,
+              "fillOpacity": 0.03
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-df26-appear",
+              "time": 397,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        },
+        {
+          "id": "cn-df27-range",
+          "name": "东风-27 射程圈",
+          "transform": {
+            "lon": 100,
+            "lat": 32
+          },
+          "style": {
+            "color": "#FFB627"
+          },
+          "components": [
+            {
+              "type": "label",
+              "text": "东风-27·射程8000km\n覆盖第二岛链",
+              "fontSize": 12,
+              "color": "#FFB627",
+              "outlineColor": "#000",
+              "outlineWidth": 2,
+              "visibilityMode": "hide",
+              "offset": {
+                "x": 0,
+                "y": -30
+              },
+              "nearDistance": 50000,
+              "farDistance": 150000
+            },
+            {
+              "type": "circle",
+              "radius": 8000000,
+              "color": "#ffcc00",
+              "opacity": 0.65,
+              "fillOpacity": 0.02
+            }
+          ],
+          "meta": {
+            "group": "中方2026",
+            "_origin": "ai"
+          },
+          "keyframes": [
+            {
+              "id": "kf-df27-appear",
+              "time": 402,
+              "visible": true
+            }
+          ],
+          "follow": {
+            "position": false,
+            "rotation": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "harris-command-label",
+      "name": "哈里斯指令",
+      "transform": {
+        "lon": 118.5,
+        "lat": 15.5
+      },
+      "space": "screen",
+      "screenLayouts": {
+        "16:9": {
+          "x": 0.18,
+          "y": 0.35,
+          "width": 0.28,
+          "height": 0.12
+        }
+      },
+      "components": [
+        {
+          "type": "screen-label",
+          "text": "\"Prepare to engage tonight.\"\n— ADM Harris",
+          "fontSize": 16,
+          "color": "#4a90d9",
+          "background": true,
+          "backgroundColor": "#00002299",
+          "fontWeight": 700,
+          "textAlign": "center"
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-harris-appear",
+          "time": 270,
+          "visible": true
+        },
+        {
+          "id": "kf-harris-hide",
+          "time": 295,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "cn-command-label",
+      "name": "中方指令",
+      "transform": {
+        "lon": 112,
+        "lat": 16.5
+      },
+      "space": "screen",
+      "screenLayouts": {
+        "16:9": {
+          "x": 0.82,
+          "y": 0.65,
+          "width": 0.28,
+          "height": 0.12
+        }
+      },
+      "components": [
+        {
+          "type": "screen-label",
+          "text": "\"美军敢动一炮\n就让他的航母，有来无回\"",
+          "fontSize": 16,
+          "color": "#FF4444",
+          "background": true,
+          "backgroundColor": "#22000099",
+          "fontWeight": 700,
+          "textAlign": "center"
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-cncmd-appear",
+          "time": 280,
+          "visible": true
+        },
+        {
+          "id": "kf-cncmd-hide",
+          "time": 305,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "hague-ruling-label",
+      "name": "海牙裁决公布",
+      "space": "screen",
+      "transform": {
+        "lon": 0,
+        "lat": 0
+      },
+      "screenLayouts": {
+        "16:9": {
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.55,
+          "height": 0.22
+        }
+      },
+      "components": [
+        {
+          "type": "screen-label",
+          "text": "2016.7.12  海牙裁决\n不接受 · 不参与 · 不承认 · 不执行",
+          "fontSize": 26,
+          "color": "#D62828",
+          "background": true,
+          "backgroundColor": "#000000bb",
+          "fontWeight": 900,
+          "textAlign": "center"
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-ruling-appear",
+          "time": 295,
+          "visible": true
+        },
+        {
+          "id": "kf-ruling-hide",
+          "time": 315,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "epilogue-ukraine-conflict",
+      "name": "乌克兰冲突",
+      "transform": {
+        "lon": 32,
+        "lat": 49
+      },
+      "components": [
+        {
+          "type": "symbol",
+          "symbol": "⚔",
+          "fontSize": 16,
+          "color": "#FF4444",
+          "outlineColor": "#000",
+          "outlineWidth": 1,
+          "visibilityMode": "hide",
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        },
+        {
+          "type": "label",
+          "text": "战火",
+          "fontSize": 12,
+          "color": "#FF4444",
+          "outlineColor": "#000",
+          "outlineWidth": 1,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "尾声",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-ukr-appear",
+          "time": 435,
+          "visible": true
+        },
+        {
+          "id": "kf-ukr-hide",
+          "time": 447,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "epilogue-gaza-conflict",
+      "name": "加沙冲突",
+      "transform": {
+        "lon": 34.4,
+        "lat": 31.5
+      },
+      "components": [
+        {
+          "type": "symbol",
+          "symbol": "⚔",
+          "fontSize": 16,
+          "color": "#FF4444",
+          "outlineColor": "#000",
+          "outlineWidth": 1,
+          "visibilityMode": "hide",
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        },
+        {
+          "type": "label",
+          "text": "战火",
+          "fontSize": 12,
+          "color": "#FF4444",
+          "outlineColor": "#000",
+          "outlineWidth": 1,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "尾声",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-gaza-appear",
+          "time": 437,
+          "visible": true
+        },
+        {
+          "id": "kf-gaza-hide",
+          "time": 447,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "epilogue-jiangnan-shipyard",
+      "name": "江南造船厂",
+      "transform": {
+        "lon": 121.8,
+        "lat": 31.2
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "江南造船厂",
+          "fontSize": 13,
+          "color": "#FFB627",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "尾声",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-jnsy-appear",
+          "time": 448,
+          "visible": true
+        },
+        {
+          "id": "kf-jnsy-hide",
+          "time": 460,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "epilogue-dalian-shipyard",
+      "name": "大连造船厂",
+      "transform": {
+        "lon": 121.65,
+        "lat": 38.93
+      },
+      "style": {
+        "color": "#D62828"
+      },
+      "components": [
+        {
+          "type": "label",
+          "text": "大连造船厂",
+          "fontSize": 13,
+          "color": "#FFB627",
+          "outlineColor": "#000",
+          "outlineWidth": 2,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "尾声",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-dlsy-appear",
+          "time": 451,
+          "visible": true
+        },
+        {
+          "id": "kf-dlsy-hide",
+          "time": 460,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "finale-label",
+      "name": "终局文字",
+      "space": "screen",
+      "transform": {
+        "lon": 0,
+        "lat": 0
+      },
+      "screenLayouts": {
+        "16:9": {
+          "x": 0.5,
+          "y": 0.5,
+          "width": 0.7,
+          "height": 0.3
+        }
+      },
+      "components": [
+        {
+          "type": "screen-label",
+          "text": "造舰，打钱。\n就这么简单。",
+          "fontSize": 36,
+          "color": "#D62828",
+          "background": true,
+          "backgroundColor": "#000000cc",
+          "fontWeight": 900,
+          "textAlign": "center"
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-finale-appear",
+          "time": 462,
+          "visible": true
+        },
+        {
+          "id": "kf-finale-hide",
+          "time": 470,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "credit-label",
+      "name": "片尾字幕",
+      "space": "screen",
+      "transform": {
+        "lon": 0,
+        "lat": 0
+      },
+      "screenLayouts": {
+        "16:9": {
+          "x": 0.5,
+          "y": 0.75,
+          "width": 0.6,
+          "height": 0.18
+        }
+      },
+      "components": [
+        {
+          "type": "screen-label",
+          "text": "南海惊雷·十年回望\n致敬，那个押上一切的夏天",
+          "fontSize": 18,
+          "color": "#aaaaaa",
+          "background": false,
+          "fontWeight": 400,
+          "textAlign": "center"
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-credit-appear",
+          "time": 466,
+          "visible": true
+        },
+        {
+          "id": "kf-credit-hide",
+          "time": 470,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "readiness-level-bar",
+      "name": "战备等级指示条",
+      "space": "screen",
+      "transform": {
+        "lon": 0,
+        "lat": 0
+      },
+      "screenLayouts": {
+        "16:9": {
+          "x": 0.5,
+          "y": 0.05,
+          "width": 0.52,
+          "height": 0.07
+        }
+      },
+      "components": [
+        {
+          "type": "screen-label",
+          "text": "■ 战备等级  ● ● ●  一级战备",
+          "fontSize": 18,
+          "color": "#FF0033",
+          "background": true,
+          "backgroundColor": "#00000099",
+          "fontWeight": 700,
+          "textAlign": "center"
+        }
+      ],
+      "meta": {
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-readiness-appear",
+          "time": 283,
+          "visible": true
+        },
+        {
+          "id": "kf-readiness-hide",
+          "time": 295,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "epilogue-kabul",
+      "name": "喀布尔撤退",
+      "transform": {
+        "lon": 69.2,
+        "lat": 34.53
+      },
+      "components": [
+        {
+          "type": "symbol",
+          "symbol": "↩",
+          "fontSize": 16,
+          "color": "#F4A261",
+          "outlineColor": "#000",
+          "outlineWidth": 1,
+          "visibilityMode": "hide",
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        },
+        {
+          "type": "label",
+          "text": "撤退",
+          "fontSize": 12,
+          "color": "#F4A261",
+          "outlineColor": "#000",
+          "outlineWidth": 1,
+          "visibilityMode": "hide",
+          "offset": {
+            "x": 0,
+            "y": -30
+          },
+          "nearDistance": 1000000,
+          "farDistance": 5000000
+        }
+      ],
+      "meta": {
+        "group": "尾声",
+        "_origin": "ai"
+      },
+      "keyframes": [
+        {
+          "id": "kf-kabul-appear",
+          "time": 440,
+          "visible": true
+        },
+        {
+          "id": "kf-kabul-hide",
+          "time": 447,
+          "visible": false
+        }
+      ]
+    }
+  ]
+}

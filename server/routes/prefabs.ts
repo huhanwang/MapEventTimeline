@@ -2,6 +2,7 @@ import express from 'express'
 import fs from 'fs/promises'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { atomicWriteJson } from '../utils/jsonStore.js'
 
 const router = express.Router()
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -42,7 +43,7 @@ async function readMetas(): Promise<PrefabMeta[]> {
 }
 
 async function writeMetas(metas: PrefabMeta[]) {
-  await fs.writeFile(PREFABS_JSON, JSON.stringify(metas, null, 2))
+  await atomicWriteJson(PREFABS_JSON, metas)
 }
 
 function prefabFile(id: string) { return path.join(PREFABS_DIR, `${id}.json`) }
@@ -81,7 +82,7 @@ router.post('/', async (req, res) => {
     const now = new Date().toISOString()
     const prefab = { ...body, id, createdAt: now, updatedAt: now }
 
-    await fs.writeFile(prefabFile(id), JSON.stringify(prefab, null, 2))
+    await atomicWriteJson(prefabFile(id), prefab)
 
     const meta: PrefabMeta = {
       id, name: prefab.name, prefabType: prefab.prefabType,
@@ -130,7 +131,7 @@ router.patch('/:id', async (req, res) => {
       ...(snapshot !== undefined ? { snapshot } : {}),
       updatedAt: now,
     })
-    await fs.writeFile(prefabFile(req.params.id), JSON.stringify(full, null, 2))
+    await atomicWriteJson(prefabFile(req.params.id), full)
 
     res.json(full)
   } catch {

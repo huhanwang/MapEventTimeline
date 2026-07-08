@@ -44,6 +44,10 @@ export async function getOrCreateViewer(container: HTMLElement, options: { local
     viewerInstances.add(viewer)
     const dpr = window.devicePixelRatio || 1
     viewer.resolutionScale = Math.min(dpr, 2) / dpr
+    // Cesium.ParticleSystem uses viewer.clock/frameState time to compute dt.
+    // Keep the Cesium clock advancing even though the editor timeline is app-managed.
+    viewer.clock.shouldAnimate = true
+    viewer.clock.multiplier = 1
     console.log('Cesium Viewer 创建成功，当前实例数:', viewerInstances.size)
 
     // 提高 Globe 四叉树瓦片内存缓存。默认缓存较小，快速相机运动后切回已看过区域时

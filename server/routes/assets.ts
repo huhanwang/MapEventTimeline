@@ -4,6 +4,7 @@ import path from 'path'
 import fs from 'fs/promises'
 import { fileURLToPath } from 'url'
 import { nanoid } from 'nanoid'
+import { atomicWriteJson } from '../utils/jsonStore.js'
 
 const router = express.Router()
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -62,7 +63,7 @@ async function readAssets(): Promise<Asset[]> {
 }
 
 async function writeAssets(assets: Asset[]) {
-  await fs.writeFile(ASSETS_JSON, JSON.stringify(assets, null, 2))
+  await atomicWriteJson(ASSETS_JSON, assets)
 }
 
 function getAssetType(filename: string, explicitType?: string): 'model' | 'icon' | 'image' | 'audio' | 'video' {
@@ -259,6 +260,26 @@ router.put('/:id/file', upload.fields([
   } catch (error) {
     console.error(error)
     res.status(500).json({ error: 'Failed to replace file' })
+  }
+})
+
+// PUT /api/assets/:id/thumbnail - 单独替换缩略图
+router.put('/:id/thumbnail', upload.single('thumbnail'), async (req, res) => {
+  try {
+    const { id } = req.params
+    const assets = await readAssets()
+    const idx = assets.findIndex(a => a.id === id)
+    if (idx < 0) return res.status(404).json({ error: 'Asset not found' })
+    if (!req.file) return res.status(400).json({ error: 'No thumbnail uploaded' })
+
+    const thumbFilename = `${id}_thumb.png`
+    await fs.writeFile(path.join(UPLOADS_DIR, 'thumbnails', thumbFilename), req.file.buffer)
+    assets[idx].thumbnail = `/uploads/thumbnails/${thumbFilename}`
+
+    await writeAssets(assets)
+    res.json(assets[idx])
+  } catch {
+    res.status(500).json({ error: 'Failed to update thumbnail' })
   }
 })
 

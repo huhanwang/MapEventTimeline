@@ -57,6 +57,36 @@
       <button class="map-btn map-btn-geo" title="打开地理数据选择器" @click="openGeoPickerFromToolbar">
         🌐 地理数据
       </button>
+      <div class="map-dropdown">
+        <button ref="mapStyleBtnRef" class="map-btn map-btn-style" :class="{ active: mapStyleOpen || isMapStyleModified }" title="地图风格" @click="toggleMapStylePanel">
+          🎨 风格
+        </button>
+        <Teleport to="body">
+          <div v-if="mapStyleOpen" class="dropdown-mask" @click="mapStyleOpen = false"></div>
+          <div v-if="mapStyleOpen" class="style-panel" :style="{ top: mapStylePanelPos.top + 'px', left: mapStylePanelPos.left + 'px' }">
+            <div class="dropdown-category">地图风格</div>
+            <div class="style-presets">
+              <button
+                v-for="preset in MAP_STYLE_PRESETS"
+                :key="preset.id"
+                class="style-preset"
+                :class="{ active: activePresetId === preset.id }"
+                @click="applyPreset(preset.id)"
+              >
+                {{ preset.label }}
+              </button>
+            </div>
+            <div class="dropdown-sep"></div>
+            <div class="style-sliders">
+              <label>亮度 <input type="range" min="0" max="2" step="0.01" :value="mapStyle.brightness" @input="updateMapStyle('brightness', Number(($event.target as HTMLInputElement).value))" /></label>
+              <label>饱和 <input type="range" min="0" max="2" step="0.01" :value="mapStyle.saturation" @input="updateMapStyle('saturation', Number(($event.target as HTMLInputElement).value))" /></label>
+              <label>对比 <input type="range" min="0" max="2" step="0.01" :value="mapStyle.contrast" @input="updateMapStyle('contrast', Number(($event.target as HTMLInputElement).value))" /></label>
+              <label>色相 <input type="range" min="0" max="1" step="0.01" :value="mapStyle.hue" @input="updateMapStyle('hue', Number(($event.target as HTMLInputElement).value))" /></label>
+              <label>伽马 <input type="range" min="0.5" max="1.5" step="0.01" :value="mapStyle.gamma" @input="updateMapStyle('gamma', Number(($event.target as HTMLInputElement).value))" /></label>
+            </div>
+          </div>
+        </Teleport>
+      </div>
       <div class="map-toolbar-sep"></div>
 
       <!-- 右侧视图控制 -->
@@ -65,7 +95,7 @@
         {{ sceneMode === '3D' ? '🌐 3D' : '🗺 2D' }}
       </button>
       <button class="map-btn map-btn-terrain" :class="{ active: terrainEnabled }" title="3D 地形" @click="toggleTerrain">
-        ⛰ 地形{{ terrainEnabled ? ' ON' : '' }}
+        ⛰ {{ terrainEnabled ? '地形 ON' : '地形' }}
       </button>
       <button class="map-btn map-btn-reset" title="重置视角（上海）" @click="resetView">⌂ 重置</button>
       <button class="map-btn" :class="{ active: !showAllObjects }" :title="showAllObjects ? '全部显示' : '按时间轴过滤'" @click="showAllObjects = !showAllObjects">
@@ -109,6 +139,7 @@
           :objects="store.project?.objects"
           :selected-id="store.selectedId"
           :hidden-ids="hiddenObjectIds"
+          :pinned-ids="pinnedObjectIds"
           @select="onHierarchySelect"
           @focus="onHierarchyFocus"
           @create-object="onCreateObject"
@@ -116,6 +147,7 @@
           @rename="onRenameObject"
           @reparent="onReparentObject"
           @toggle-hidden="toggleHidden"
+          @toggle-pinned="togglePinnedTimeline"
           @create-prefab="onHierarchyCreatePrefab"
           @update-prefab="onHierarchyUpdatePrefab"
           @detach-prefab="onHierarchyDetachPrefab"
@@ -143,6 +175,7 @@
             :show-all-objects="effectiveShowAllObjects"
             :active-tool="activeTool"
             :edit-points="editGeometry"
+            :kf-path-end-point="kfPathEndPoint"
             @pick-object="onPickObject"
             @place-single="onPlaceSinglePoint"
             @place-multi="onPlaceMultiPoint"
@@ -214,6 +247,8 @@
             <ActPanel    v-else-if="store.selectedType === 'act'"    :act="selectedAct"       @update="handleUpdateAct" @delete="handleDeleteAct" />
             <ObjectPanel v-else-if="store.selectedType === 'object'" :object="selectedObject" :has-parent="selectedObjectHasParent" :output-ratio="selectedOutputRatio ?? undefined"
               @update="handleUpdateObject" @delete="handleDeleteObject"
+              @toggle-pinned="togglePinnedTimeline"
+              @update-group="handleUpdateGroup"
               @edit-geom="(ci) => selectedObject && enterEditGeometry(selectedObject.id, ci)"
             />
             <TrackPanel  v-else-if="store.selectedType === 'track' && selectedTrackInfo"
@@ -224,6 +259,17 @@
               :total-duration="store.totalDuration"
               @update="handleUpdateTrack"
               @delete="handleDeleteTrack"
+            />
+            <ObjectKeyframePanel v-else-if="store.selectedType === 'keyframe' && selectedObjectKeyframeInfo"
+              :keyframe="selectedObjectKeyframeInfo.kf"
+              :object="selectedObjectKeyframeInfo.obj"
+              :follows-parent="selectedObjectHasParent && selectedObjectKeyframeInfo.obj.followParent !== false"
+              :has-next-pos-kf="!!kfNextPosKf"
+              :outgoing-path-config="kfOutgoingPathConfig"
+              @update="handleUpdateObjectKeyframe"
+              @delete="handleDeleteObjectKeyframe"
+              @draw-path="startDrawKfPath"
+              @update-outgoing-path="handleUpdateOutgoingPath"
             />
             <KeyframePanel v-else-if="store.selectedType === 'keyframe' && selectedKeyframeInfo"
               :keyframe="selectedKeyframeInfo.kf"
@@ -258,6 +304,8 @@
         :selected-type="store.selectedType"
         :selected-id="store.selectedId"
         :selected-object="timelineSelectedObject"
+        :timeline-root-object="timelineRootObject"
+        :pinned-objects="pinnedTimelineObjects"
         @seek="handleTimelineSeek"
         @play="store.play()"
         @pause="store.pause()"
@@ -271,6 +319,9 @@
         @select-track="handleSelectTrack"
         @select-keyframe="handleSelectKeyframe"
         @add-keyframe-at="handleAddKeyframeAt"
+        @select-keyframe-id="handleSelectKeyframeId"
+        @move-keyframe="handleMoveKeyframe"
+        @add-object-keyframe="handleAddObjectKeyframe"
         @fly-to="handleFlyToCamera"
         @resize-track="handleResizeTrack"
         @move-track="handleMoveTrack"
@@ -286,6 +337,7 @@
     :visible="assetBrowserOpen"
     mode="manage"
     @close="assetBrowserOpen = false"
+    @asset-calibration-changed="mapAreaRef?.refreshAssetCalibrations()"
   />
 
   <!-- icon/model 放置时的资产选择器 -->
@@ -347,15 +399,34 @@ import ActPanel from '../components/panels/ActPanel.vue'
 import ObjectPanel from '../components/panels/ObjectPanel.vue'
 import TrackPanel from '../components/panels/TrackPanel.vue'
 import KeyframePanel from '../components/panels/KeyframePanel.vue'
+import ObjectKeyframePanel from '../components/panels/ObjectKeyframePanel.vue'
 import AssetBrowser from '../components/AssetBrowser.vue'
 import CreatePrefabDialog from '../components/CreatePrefabDialog.vue'
-import type { CameraNode, Act, SceneObject, TrackNode, Keyframe, Component, OutputRatio, ScreenLayout, CameraState } from '../types/project'
+import type { CameraNode, Act, SceneObject, TrackNode, Keyframe, ObjectKF, Component, OutputRatio, ScreenLayout, CameraState, MapTool } from '../types/project'
 import type { Asset } from '../api/assets'
 import { createPrefab, fetchPrefab, updatePrefab, snapshotObject, collectAssetIds, instantiatePrefab, type Prefab } from '../api/prefabs'
 import { useMapPicker } from '../composables/useMapPicker'
 import { useGeoPicker, type GeoFeatureCollection, type ImportedGeoItem } from '../composables/useGeoPicker'
 import { simplifyGeoPoints, type LonLat } from '../utils/geoSimplify'
 import { cameraNodesFromObject, cameraStateAtTrackTime, ensureCameraObject, findCameraObject, isCameraObject, normalizeCameraState } from '../utils/cameraObject'
+import { normalizeRailwayComponent, RAILWAY_STYLE_DEFAULTS } from '../utils/railwayStyle'
+
+interface MapStyleSettings { brightness: number; saturation: number; contrast: number; hue: number; gamma: number }
+
+const MAP_STYLE_PRESETS: { id: string; label: string; style: MapStyleSettings }[] = [
+  { id: 'default', label: '默认', style: { brightness: 1.00, saturation: 1.00, contrast: 1.00, hue: 0.00, gamma: 1.00 } },
+  { id: 'sandbox', label: '沙盘', style: { brightness: 0.82, saturation: 0.18, contrast: 1.12, hue: 0.06, gamma: 1.05 } },
+  { id: 'military', label: '军事', style: { brightness: 0.68, saturation: 0.22, contrast: 1.25, hue: 0.00, gamma: 0.92 } },
+  { id: 'night', label: '夜视', style: { brightness: 0.42, saturation: 0.00, contrast: 1.35, hue: 0.30, gamma: 0.85 } },
+]
+
+function loadMapStyle(): MapStyleSettings {
+  try {
+    const saved = JSON.parse(localStorage.getItem('editor_map_style') ?? 'null')
+    if (saved && typeof saved.brightness === 'number') return saved
+  } catch {}
+  return { brightness: 1, saturation: 1, contrast: 1, hue: 0, gamma: 1 }
+}
 
 const route = useRoute()
 const router = useRouter()
@@ -444,15 +515,18 @@ type PanelTab = 'props' | 'agent'
 const activePanelTab = ref<PanelTab>('props')
 
 // ─── 地图工具 ─────────────────────────────────────────────
-type Tool = 'select' | 'circle' | 'polygon' | 'rings' | 'line' | 'railway' | 'blockade' | 'label' | 'icon' | 'model' | 'image' | 'video' | 'tactical-trend' | 'trapezoid' | 'triangle' | 'rectangle'
-const activeTool      = ref<Tool>('select')
+const activeTool      = ref<MapTool>('select')
 const createMenuOpen  = ref(false)
 const ratioMenuOpen   = ref(false)
+const mapStyleOpen    = ref(false)
 const createBtnRef    = ref<HTMLElement>()
 const ratioBtnRef     = ref<HTMLElement>()
+const mapStyleBtnRef  = ref<HTMLElement>()
 const dropdownPos     = ref({ top: 0, left: 0 })
+const mapStylePanelPos = ref({ top: 0, left: 0 })
 const childTypePickerOpen = ref(false)
 const pendingChildParentId = ref<string | null>(null)
+const mapStyle = ref<MapStyleSettings>(loadMapStyle())
 
 function openCreateMenu() {
   if (createBtnRef.value) {
@@ -468,6 +542,39 @@ watch(ratioMenuOpen, () => {
   }
 })
 function closeCreateMenu() { createMenuOpen.value = false }
+const isMapStyleModified = computed(() =>
+  mapStyle.value.brightness !== 1 || mapStyle.value.saturation !== 1 ||
+  mapStyle.value.contrast !== 1 || mapStyle.value.hue !== 0 || mapStyle.value.gamma !== 1
+)
+const activePresetId = computed(() => {
+  const s = mapStyle.value
+  return MAP_STYLE_PRESETS.find(p =>
+    Math.abs(p.style.brightness - s.brightness) < 0.005 &&
+    Math.abs(p.style.saturation - s.saturation) < 0.005 &&
+    Math.abs(p.style.contrast - s.contrast) < 0.005 &&
+    Math.abs(p.style.hue - s.hue) < 0.005 &&
+    Math.abs(p.style.gamma - s.gamma) < 0.005
+  )?.id ?? null
+})
+function toggleMapStylePanel() {
+  if (!mapStyleOpen.value && mapStyleBtnRef.value) {
+    const r = mapStyleBtnRef.value.getBoundingClientRect()
+    mapStylePanelPos.value = { top: r.bottom + 4, left: Math.max(8, r.right - 286) }
+  }
+  mapStyleOpen.value = !mapStyleOpen.value
+}
+function updateMapStyle(key: keyof MapStyleSettings, value: number) {
+  mapStyle.value = { ...mapStyle.value, [key]: value }
+  mapAreaRef.value?.applyImageryStyle(mapStyle.value)
+  localStorage.setItem('editor_map_style', JSON.stringify(mapStyle.value))
+}
+function applyPreset(id: string) {
+  const preset = MAP_STYLE_PRESETS.find(p => p.id === id)
+  if (!preset) return
+  mapStyle.value = { ...preset.style }
+  mapAreaRef.value?.applyImageryStyle(mapStyle.value)
+  localStorage.setItem('editor_map_style', JSON.stringify(mapStyle.value))
+}
 const showAllObjects = ref(true)
 const sceneMode      = ref<'3D' | '2D'>('3D')
 const terrainEnabled = ref(false)
@@ -574,7 +681,7 @@ function onAssetSelectedForPlace(item: Asset | Prefab) {
     createScreenMediaObject(asset)
     return
   }
-  activeTool.value = asset.type as Tool
+  activeTool.value = asset.type as MapTool
 }
 
 function createScreenMediaObject(asset: Asset) {
@@ -644,7 +751,7 @@ function closeChildTypePicker() {
   pendingChildParentId.value = null
 }
 
-function createChildObject(type: Tool | 'empty') {
+function createChildObject(type: MapTool | 'empty') {
   const parentId = pendingChildParentId.value
   childTypePickerOpen.value = false
   if (!parentId) return
@@ -677,7 +784,7 @@ function createEmptyObject(parentId?: string) {
 }
 
 // 点击菜单项，进入对应绘制模式
-function startCreateTool(tool: Tool) {
+function startCreateTool(tool: MapTool) {
   if (tool === 'icon' || tool === 'model' || tool === 'image' || tool === 'video') {
     pendingPlaceTool.value = tool
     pendingAsset.value = null
@@ -856,10 +963,25 @@ const hiddenObjectIds = computed(() => {
   return ids
 })
 
+const pinnedTimelineObjects = computed(() => {
+  const rows: SceneObject[] = []
+  collectPinnedTimelineObjects(store.project?.objects ?? [], rows)
+  return rows
+})
+
+const pinnedObjectIds = computed(() => new Set(pinnedTimelineObjects.value.map(obj => obj.id)))
+
 function collectHiddenObjectIds(objects: SceneObject[], ids: Set<string>) {
   for (const obj of objects) {
     if (obj.hidden) ids.add(obj.id)
     if (obj.children?.length) collectHiddenObjectIds(obj.children, ids)
+  }
+}
+
+function collectPinnedTimelineObjects(objects: SceneObject[], out: SceneObject[]) {
+  for (const obj of objects) {
+    if (obj.meta?.pinnedToTimeline) out.push(obj)
+    if (obj.children?.length) collectPinnedTimelineObjects(obj.children, out)
   }
 }
 
@@ -868,6 +990,30 @@ function toggleHidden(id: string) {
   if (!obj) return
   obj.hidden = !obj.hidden
   store.markDirty()
+}
+
+function togglePinnedTimeline(id: string) {
+  const obj = store.findObjectById(store.project?.objects ?? [], id)
+  if (!obj) return
+  store.upsertObject({
+    ...obj,
+    meta: {
+      ...obj.meta,
+      pinnedToTimeline: !obj.meta?.pinnedToTimeline,
+    },
+  })
+}
+
+function handleUpdateGroup(payload: { id: string; group: string }) {
+  const obj = store.findObjectById(store.project?.objects ?? [], payload.id)
+  if (!obj) return
+  store.upsertObject({
+    ...obj,
+    meta: {
+      ...obj.meta,
+      group: payload.group || undefined,
+    },
+  })
 }
 
 // 递归过滤掉 hidden 的对象（父隐藏则子也不显示）
@@ -895,6 +1041,8 @@ const displayMapObjects = computed(() => {
 })
 
 function isObjectVisibleAtTime(obj: SceneObject): boolean {
+  // 新关键帧系统：可见性交由渲染层（getObjectStateAtTime）处理，这里始终保留对象
+  if (obj.keyframes?.length) return true
   if (!obj.track?.length) return true
   return obj.track.some(n => store.currentTime >= n.startTime && store.currentTime < n.startTime + n.duration)
 }
@@ -959,6 +1107,13 @@ const timelineSelectedObject = computed(() => {
   return selectedObject.value
 })
 
+const timelineRootObject = computed(() => {
+  if (!store.project || !timelineSelectedObject.value) return null
+  const selected = timelineSelectedObject.value
+  const parent = findParentAndIndex(store.project.objects, selected.id).parent
+  return parent ?? selected
+})
+
 // 选中对象是否有父对象（用于 ObjectPanel 显示 follow 开关）
 const selectedObjectHasParent = computed(() => {
   if (!store.project || !store.selectedId) return false
@@ -982,6 +1137,8 @@ const selectedTrackInfo = computed(() => {
 // keyframe 选中：selectedId 格式为 "{objectId}:{trackId}:{index}"
 const selectedKeyframeInfo = computed(() => {
   if (store.selectedType !== 'keyframe' || !store.selectedId || !store.project) return null
+  // 新关键帧系统用 "objectId::kfId" 格式，跳过
+  if (store.selectedId.includes('::')) return null
   const [objectId, trackId, indexStr] = store.selectedId.split(':')
   const obj = findObjectById(store.project.objects, objectId)
   if (!obj) return null
@@ -991,6 +1148,41 @@ const selectedKeyframeInfo = computed(() => {
   const kf = track.keyframes?.[index]
   if (!kf) return null
   return { obj, track, kf, index }
+})
+
+// 新关键帧系统：选中的 ObjectKF
+const selectedObjectKeyframeInfo = computed(() => {
+  if (store.selectedType !== 'keyframe' || !store.selectedId || !store.project) return null
+  if (!store.selectedId.includes('::')) return null
+  const [objectId, kfId] = store.selectedId.split('::')
+  const obj = findObjectById(store.project.objects, objectId)
+  if (!obj) return null
+  const kf = obj.keyframes?.find(k => k.id === kfId)
+  if (!kf) return null
+  return { obj, kf }
+})
+
+// 选中关键帧的"下一个位置关键帧"（用于路径驱动）
+const kfNextPosKf = computed(() => {
+  const info = selectedObjectKeyframeInfo.value
+  if (!info?.kf.position) return null
+  const posKFs = (info.obj.keyframes ?? [])
+    .filter(k => k.position !== undefined)
+    .sort((a, b) => a.time - b.time)
+  const idx = posKFs.findIndex(k => k.id === info.kf.id)
+  return idx >= 0 && idx < posKFs.length - 1 ? posKFs[idx + 1] : null
+})
+
+// 路径终点（下一位置关键帧的坐标，供 MapArea 预览虚线使用）
+const kfPathEndPoint = computed(() => {
+  const next = kfNextPosKf.value
+  return next?.position ? { lon: next.position.lon, lat: next.position.lat } : null
+})
+
+// 下一关键帧的 incomingPath（= 从选中帧到下一帧的路径配置）
+const kfOutgoingPathConfig = computed(() => {
+  const next = kfNextPosKf.value
+  return next?.position?.incomingPath ?? null
 })
 
 // 递归查找（支持 children）
@@ -1109,19 +1301,16 @@ function buildNewObject(name: string, parentId?: string): SceneObject {
   const startTime = store.currentTime
   const duration = currentAct ? (currentAct.startTime + currentAct.duration - store.currentTime) || currentAct.duration : 10
   const baseTransform = { lon: center.lon, lat: center.lat, height: 0 }
+  const dur = Math.max(1, duration)
   return {
     id: `obj-${Date.now()}`,
     name,
     transform: baseTransform,
     components: [],
-    track: [{
-      id: `track-${Date.now()}`,
-      startTime,
-      duration: Math.max(1, duration),
-      baseTransform,
-      keyframes: [],
-      meta: { actSeq: currentAct?.seq }
-    }],
+    keyframes: [
+      { id: `kf-appear-${Date.now()}`, time: startTime, visible: true, position: { lon: baseTransform.lon, lat: baseTransform.lat, height: baseTransform.height } },
+      { id: `kf-disappear-${Date.now()}`, time: startTime + dur, visible: false },
+    ],
     follow: { position: true, rotation: true },
     meta: { _origin: 'human' }
   }
@@ -1290,14 +1479,10 @@ function geoItemToSceneObject(item: ImportedGeoItem): SceneObject | null {
       transform,
       style: { color, opacity: 1 },
       components,
-      track: [{
-        id: `track-${now}`,
-        startTime,
-        duration,
-        baseTransform: transform,
-        keyframes: [],
-        meta: { actSeq },
-      }],
+      keyframes: [
+        { id: `kf-appear-${now}`, time: startTime, visible: true, position: { lon: transform.lon ?? 0, lat: transform.lat ?? 0, height: transform.height } },
+        { id: `kf-disappear-${now}`, time: startTime + duration, visible: false },
+      ],
       meta: {
         _origin: 'human',
         semanticType: item.kind,
@@ -1313,6 +1498,7 @@ function geoItemToSceneObject(item: ImportedGeoItem): SceneObject | null {
           originalPointCount: polygons.reduce((sum, pts) => sum + pts.length, 0),
           density,
           preset: isWater ? 'river' : 'boundary',
+          lockedType: item.kind,
         },
       },
     }
@@ -1334,7 +1520,7 @@ function geoItemToSceneObject(item: ImportedGeoItem): SceneObject | null {
   const components: Component[] = validLines.map((points: LonLat[]) => {
     const sourcePoints = points
     const simplified = simplifyGeoPoints(sourcePoints, density)
-    return {
+    const comp = {
       type: compType,
       points: simplified,
       geoSourcePoints: sourcePoints,
@@ -1348,12 +1534,14 @@ function geoItemToSceneObject(item: ImportedGeoItem): SceneObject | null {
       dashLength: isRail ? 18 : undefined,
       railPattern: isRail ? 'alternating' : undefined,
       patternLength: isRail ? 18 : undefined,
+      railGauge: isRail ? 18 : undefined,
       railAlternatingWidth: isRail ? 4.8 : undefined,
       railAlternatingLength: isRail ? 18 : undefined,
       sleeperColor: isRail ? '#111111' : undefined,
       sleeperWidth: isRail ? 2.2 : undefined,
       sleeperLength: isRail ? 18 : undefined,
-    }
+    } as Component
+    return isRail ? normalizeRailwayComponent({ ...comp, ...RAILWAY_STYLE_DEFAULTS } as Component) : comp
   })
 
   return {
@@ -1362,14 +1550,10 @@ function geoItemToSceneObject(item: ImportedGeoItem): SceneObject | null {
     transform,
     style: { color, opacity: 1 },
     components,
-    track: [{
-      id: `track-${now}`,
-      startTime,
-      duration,
-      baseTransform: transform,
-      keyframes: [],
-      meta: { actSeq },
-    }],
+    keyframes: [
+      { id: `kf-appear-${now}`, time: startTime, visible: true, position: { lon: transform.lon ?? 0, lat: transform.lat ?? 0, height: transform.height } },
+      { id: `kf-disappear-${now}`, time: startTime + duration, visible: false },
+    ],
     meta: {
       _origin: 'human',
       semanticType: item.kind,
@@ -1385,6 +1569,7 @@ function geoItemToSceneObject(item: ImportedGeoItem): SceneObject | null {
         originalPointCount: validLines.reduce((sum, pts) => sum + pts.length, 0),
         density,
         preset: isRail ? 'railway' : isRiver ? 'river' : 'road',
+        lockedType: item.kind,
       },
     },
   }
@@ -1410,12 +1595,13 @@ async function hydrateSavedGeoObjects() {
       const res = await fetch(`${useGeoPicker().GEO_BASE_URL}/geo/output/${geo.fullRef}`)
       if (!res.ok) continue
       const previewGeojson = await res.json()
+      const lockedKind = (geo as any).lockedType ?? geo.kind ?? geo.preset ?? 'road'
       const hydrated = geoItemToSceneObject({
         nodeId: geo.nodeId ?? obj.id,
         name: geo.sourceName ?? obj.name,
         category: geo.category ?? 'transport',
-        kind: geo.kind ?? geo.preset ?? 'road',
-        subtype: geo.subtype ?? geo.preset ?? 'road',
+        kind: lockedKind,
+        subtype: geo.subtype ?? geo.preset ?? lockedKind,
         featureCount: geo.originalPointCount ?? 0,
         previewGeojson,
         fullRef: geo.fullRef,
@@ -1429,24 +1615,8 @@ async function hydrateSavedGeoObjects() {
         const sourcePoints = comp.geoSourcePoints ?? comp.points ?? []
         const preset = geo.preset ?? comp.geoPreset
         const nextType = preset === 'railway' && comp.type !== 'polygon' ? 'railway' : comp.type
-        const railwayFallback = preset === 'railway'
-          ? {
-              width: 4,
-              color: '#111111',
-              secondaryColor: '#f5f5f5',
-              outlineColor: '#111111',
-              outlineWidth: 1.25,
-              dashLength: 18,
-              railPattern: 'alternating',
-              patternLength: 18,
-              railAlternatingWidth: 4.8,
-              railAlternatingLength: 18,
-              sleeperColor: '#111111',
-              sleeperWidth: 2.2,
-              sleeperLength: 18,
-            }
-          : {}
-        return {
+        const railwayFallback = preset === 'railway' ? RAILWAY_STYLE_DEFAULTS : {}
+        return normalizeRailwayComponent({
           ...railwayFallback,
           ...comp,
           ...existing,
@@ -1455,7 +1625,7 @@ async function hydrateSavedGeoObjects() {
           geoDensity: density ?? comp.geoDensity,
           geoPreset: preset,
           geoSourcePoints: sourcePoints,
-        }
+        } as Component)
       })
       store.upsertObject({
         ...obj,
@@ -1637,6 +1807,63 @@ function handleSelectTrack(payload: { objectId: string; trackId: string }) {
 function handleSelectKeyframe(payload: { objectId: string; trackId: string; index: number }) {
   store.select('keyframe', `${payload.objectId}:${payload.trackId}:${payload.index}`)
   activePanelTab.value = 'props'
+}
+
+// ── 新关键帧系统处理 ──────────────────────────────────────
+
+function handleSelectKeyframeId(payload: { objectId: string; kfId: string }) {
+  store.select('keyframe', `${payload.objectId}::${payload.kfId}`)
+  activePanelTab.value = 'props'
+}
+
+function handleMoveKeyframe(payload: { objectId: string; kfId: string; time: number; preview?: boolean }) {
+  const dirtyOptions = payload.preview ? { history: false } : undefined
+  store.updateObjectKeyframe(payload.objectId, payload.kfId, { time: payload.time }, dirtyOptions)
+}
+
+function handleAddObjectKeyframe(payload: { objectId: string; time: number }) {
+  const obj = store.findObjectById(store.project?.objects ?? [], payload.objectId)
+  if (!obj) return
+  // 用当前解析位置作为新关键帧的位置基准
+  const pos = store.getObjectWorldPosition(payload.objectId, payload.time)
+    ?? { lon: obj.transform.lon ?? 0, lat: obj.transform.lat ?? 0 }
+  const kf: ObjectKF = {
+    id: `kf-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    time: payload.time,
+    position: { lon: pos.lon, lat: pos.lat, height: obj.transform.height },
+  }
+  store.addObjectKeyframe(payload.objectId, kf)
+  store.select('keyframe', `${payload.objectId}::${kf.id}`)
+  activePanelTab.value = 'props'
+}
+
+function handleUpdateObjectKeyframe(patch: Partial<ObjectKF>) {
+  const info = selectedObjectKeyframeInfo.value
+  if (!info) return
+  store.updateObjectKeyframe(info.obj.id, info.kf.id, patch)
+}
+
+// 路径驱动：触发地图绘制模式
+function startDrawKfPath() {
+  if (!kfNextPosKf.value) return
+  activeTool.value = 'kf-path'
+}
+
+// 路径驱动：更新下一关键帧的 incomingPath
+function handleUpdateOutgoingPath(config: import('../types/project').PathConfig | null) {
+  const info = selectedObjectKeyframeInfo.value
+  const next = kfNextPosKf.value
+  if (!info || !next?.position) return
+  store.updateObjectKeyframe(info.obj.id, next.id, {
+    position: { ...next.position, incomingPath: config ?? undefined }
+  })
+}
+
+function handleDeleteObjectKeyframe() {
+  const info = selectedObjectKeyframeInfo.value
+  if (!info) return
+  store.deleteObjectKeyframe(info.obj.id, info.kf.id)
+  store.clearSelection()
 }
 
 function handleAddKeyframeAt(payload: { objectId: string; trackId: string; time: number }) {
@@ -2000,7 +2227,8 @@ function buildObjectWithComponents(
   components: Component[],
   style?: { color: string; opacity: number }
 ): SceneObject {
-  const { actSeq, startTime, duration } = getCurrentActInfo()
+  const { startTime, duration } = getCurrentActInfo()
+  const now = Date.now()
   return {
     id,
     name,
@@ -2008,15 +2236,10 @@ function buildObjectWithComponents(
     transform,
     style,
     components,
-    track: [{
-      id: `track-${Date.now()}`,
-      startTime,
-      duration,
-      baseTransform: transform,
-      baseStyle: style,
-      keyframes: [],
-      meta: { actSeq }
-    }],
+    keyframes: [
+      { id: `kf-appear-${now}`, time: startTime, visible: true, position: { lon: transform.lon, lat: transform.lat, height: transform.height } },
+      { id: `kf-disappear-${now}`, time: startTime + duration, visible: false },
+    ],
     meta: { _origin: 'human' }
   }
 }
@@ -2167,6 +2390,18 @@ function onPlaceMultiPoint(points: { lon: number; lat: number }[]) {
     transform = { lon: points[0].lon, lat: points[0].lat, height: 0 }
     style = { color: '#e84040', opacity: 1 }
     components = [{ type: 'tactical', style: 'trend', color: '#e84040', points }]
+  } else if (tool === 'kf-path') {
+    // 路径绘制完成：把点存入下一关键帧的 incomingPath
+    const next = kfNextPosKf.value
+    const info = selectedObjectKeyframeInfo.value
+    if (next?.position && info) {
+      const existing = next.position.incomingPath ?? { points: [] }
+      store.updateObjectKeyframe(info.obj.id, next.id, {
+        position: { ...next.position, incomingPath: { ...existing, points } }
+      })
+    }
+    activeTool.value = 'select'
+    return
   } else {
     return
   }
@@ -2178,7 +2413,7 @@ function onPlaceMultiPoint(points: { lon: number; lat: number }[]) {
   activeTool.value = 'select'
 }
 
-function toolDefaultName(tool: Tool): string {
+function toolDefaultName(tool: MapTool): string {
   const map: Record<string, string> = {
     circle: '圆形', rings: '同心圆', polygon: '多边形',
     trapezoid: '梯形', triangle: '三角形', rectangle: '矩形',
@@ -2249,7 +2484,9 @@ function toolDefaultName(tool: Tool): string {
 .map-toolbar-label { font-size: 11px; color: rgba(255,255,255,0.28); white-space: nowrap; padding: 0 2px; }
 .map-toolbar-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.1); flex-shrink: 0; margin: 0 3px; }
 .map-btn {
-  padding: 3px 9px;
+  height: 28px;
+  min-width: 76px;
+  padding: 0 10px;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 4px;
@@ -2262,6 +2499,7 @@ function toolDefaultName(tool: Tool): string {
 }
 .map-btn:hover { background: rgba(255,255,255,0.11); color: #fff; }
 .map-btn.active { background: rgba(255,130,0,0.22); border-color: #ff8200; color: #ff8200; }
+.map-btn-terrain { min-width: 88px; }
 .map-btn-area { color: rgba(100,180,255,0.85); border-color: rgba(100,180,255,0.2); }
 .map-btn-area:hover { background: rgba(100,180,255,0.1); }
 .map-btn-area.active { background: rgba(100,180,255,0.22); border-color: #64b4ff; color: #64b4ff; }
@@ -2281,13 +2519,16 @@ function toolDefaultName(tool: Tool): string {
 .map-btn-reset:hover { background: rgba(74,158,255,0.1); }
 .map-btn-geo { color: rgba(127,196,255,0.9); border-color: rgba(74,158,255,0.28); }
 .map-btn-geo:hover { background: rgba(74,158,255,0.12); }
+.map-btn-style { color: rgba(255,196,100,0.92); border-color: rgba(255,196,100,0.24); }
+.map-btn-style:hover { background: rgba(255,196,100,0.12); }
+.map-btn-style.active { background: rgba(255,196,100,0.22); border-color: #ffc464; color: #ffc464; }
 
 /* ─── 新建下拉菜单 ─────────────────────────────────────────── */
 .map-dropdown {
   flex-shrink: 0;
 }
 .map-btn-create {
-  padding: 3px 12px;
+  min-width: 88px;
   background: rgba(46,204,113,0.15);
   border: 1px solid rgba(46,204,113,0.3);
   border-radius: 4px;
@@ -2341,6 +2582,51 @@ function toolDefaultName(tool: Tool): string {
   background: rgba(255,255,255,0.08);
   margin: 4px 6px;
 }
+
+.style-panel {
+  position: fixed;
+  width: 286px;
+  background: #1e2a3a;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 6px 0 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+.style-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px 10px 8px;
+}
+.style-preset {
+  height: 28px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  cursor: pointer;
+}
+.style-preset.active {
+  border-color: #ffc464;
+  color: #ffc464;
+  background: rgba(255,196,100,0.16);
+}
+.style-sliders {
+  display: grid;
+  gap: 6px;
+  padding: 0 10px 2px;
+}
+.style-sliders label {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+}
+.style-sliders input[type="range"] { width: 100%; }
 
 .child-type-panel {
   position: fixed;
