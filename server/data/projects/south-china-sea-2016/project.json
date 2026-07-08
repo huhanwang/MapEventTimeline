@@ -689,7 +689,8 @@
             "y": -30
           },
           "nearDistance": 1000000,
-          "farDistance": 5000000
+          "farDistance": 5000000,
+          "symbol": "里根号战斗群"
         }
       ],
       "meta": {
@@ -780,7 +781,8 @@
               "rotationZ": 0,
               "offsetX": 0,
               "offsetY": 0,
-              "offsetZ": 0
+              "offsetZ": 0,
+              "brightness": 1.9
             }
           ],
           "meta": {
@@ -1515,13 +1517,14 @@
             {
               "type": "model",
               "assetId": "7N8A8V-Fu2",
-              "scale": 200,
+              "scale": 500,
               "rotationX": 0,
               "rotationY": 0,
               "rotationZ": 0,
               "offsetX": 0,
               "offsetY": 0,
-              "offsetZ": 0
+              "offsetZ": 0,
+              "brightness": 1.75
             },
             {
               "type": "label",
@@ -1592,13 +1595,14 @@
             {
               "type": "model",
               "assetId": "l_B8DDwSRX",
-              "scale": 200,
+              "scale": 500,
               "rotationX": 0,
               "rotationY": 0,
               "rotationZ": 0,
               "offsetX": 0,
               "offsetY": 0,
-              "offsetZ": 0
+              "offsetZ": 0,
+              "brightness": 1.4
             },
             {
               "type": "label",
@@ -2883,8 +2887,8 @@
           "id": "us-cvn78-ford-fire",
           "name": "福特号火灾",
           "transform": {
-            "lon": 38.0,
-            "lat": 20.0,
+            "lon": 38,
+            "lat": 20,
             "height": 0
           },
           "style": {
@@ -4695,7 +4699,8 @@
           "follow": {
             "position": false,
             "rotation": false
-          }
+          },
+          "hidden": true
         }
       ]
     },
@@ -5353,10 +5358,10 @@
           "components": [
             {
               "type": "symbol",
-              "symbol": "◆",
+              "symbol": "●",
               "fontSize": 16,
-              "color": "#D62828",
-              "outlineColor": "#000",
+              "color": "#e84040",
+              "outlineColor": "#111111",
               "outlineWidth": 2,
               "visibilityMode": "hide",
               "nearDistance": 10000,
@@ -5365,7 +5370,8 @@
             {
               "type": "model",
               "assetId": "7llJVa4DZh",
-              "scale": 300
+              "scale": 300,
+              "brightness": 2.3
             },
             {
               "type": "label",
@@ -5508,7 +5514,8 @@
           "follow": {
             "position": false,
             "rotation": false
-          }
+          },
+          "hidden": true
         },
         {
           "id": "cn-df27-range",
@@ -5558,7 +5565,8 @@
           "follow": {
             "position": false,
             "rotation": false
-          }
+          },
+          "hidden": true
         }
       ]
     },

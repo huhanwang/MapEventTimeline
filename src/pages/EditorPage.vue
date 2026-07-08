@@ -642,7 +642,14 @@ function onReparentObject(payload: { id: string; targetId: string; position: 'be
 }
 
 // ─── 保存 ──────────────────────────────────────────────────
-async function handleSave() { await store.saveProject() }
+async function handleSave() {
+  try {
+    await store.saveProject()
+  } catch (error) {
+    alert(error instanceof Error ? error.message : '保存失败')
+    throw error
+  }
+}
 
 // ─── Act 操作 ──────────────────────────────────────────────
 function handleUpdateAct(updates: Partial<Omit<Act, 'seq' | 'startTime'>>) {

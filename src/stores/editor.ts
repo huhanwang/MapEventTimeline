@@ -5,6 +5,7 @@ import { cameraNodesFromObject, ensureCameraObject, findCameraObject, isCameraOb
 import { createTimelinePlayer } from '../utils/timelinePlayer'
 import { getObjectStateAtTime } from '../utils/objectState'
 import { normalizeRailwayStylesInObjects } from '../utils/railwayStyle'
+import { assertValidProject, validateProject } from '../utils/projectValidation'
 
 interface DirtyOptions {
   history?: boolean
@@ -114,12 +115,19 @@ export const useEditorStore = defineStore('editor', () => {
   async function saveProject() {
     if (!currentProjectId.value || !project.value) return
     normalizeActTimeline()
+    const projectToSave = serializeProjectForSave(project.value)
+    const validationIssues = validateProject(projectToSave)
+    const validationWarnings = validationIssues.filter(issue => issue.severity === 'warning')
+    if (validationWarnings.length > 0) {
+      console.warn('[project validation] save warnings', validationWarnings)
+    }
+    assertValidProject(projectToSave)
     isSaving.value = true
     try {
       const res = await fetch(`/api/projects/${currentProjectId.value}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(serializeProjectForSave(project.value))
+        body: JSON.stringify(projectToSave)
       })
       if (!res.ok) throw new Error('Failed to save project')
       isDirty.value = false

@@ -28,7 +28,7 @@
           </div>
           <div class="field-row">
             <label>符号</label>
-            <input type="text" maxlength="2" :value="comp.symbol"
+            <input type="text" maxlength="8" :value="comp.symbol"
               @input="emit('update', { symbol: ($event.target as HTMLInputElement).value || '★' })" />
           </div>
           <div class="field-row">
