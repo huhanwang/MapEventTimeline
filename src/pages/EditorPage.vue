@@ -387,7 +387,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import * as Cesium from 'cesium'
 import { useEditorStore } from '../stores/editor'
@@ -402,31 +402,16 @@ import KeyframePanel from '../components/panels/KeyframePanel.vue'
 import ObjectKeyframePanel from '../components/panels/ObjectKeyframePanel.vue'
 import AssetBrowser from '../components/AssetBrowser.vue'
 import CreatePrefabDialog from '../components/CreatePrefabDialog.vue'
-import type { CameraNode, Act, SceneObject, TrackNode, Keyframe, ObjectKF, Component, OutputRatio, ScreenLayout, CameraState, MapTool } from '../types/project'
-import type { Asset } from '../api/assets'
-import { createPrefab, fetchPrefab, updatePrefab, snapshotObject, collectAssetIds, instantiatePrefab, type Prefab } from '../api/prefabs'
-import { useMapPicker } from '../composables/useMapPicker'
-import { useGeoPicker, type GeoFeatureCollection, type ImportedGeoItem } from '../composables/useGeoPicker'
-import { simplifyGeoPoints, type LonLat } from '../utils/geoSimplify'
-import { cameraNodesFromObject, cameraStateAtTrackTime, ensureCameraObject, findCameraObject, isCameraObject, normalizeCameraState } from '../utils/cameraObject'
-import { normalizeRailwayComponent, RAILWAY_STYLE_DEFAULTS } from '../utils/railwayStyle'
-
-interface MapStyleSettings { brightness: number; saturation: number; contrast: number; hue: number; gamma: number }
-
-const MAP_STYLE_PRESETS: { id: string; label: string; style: MapStyleSettings }[] = [
-  { id: 'default', label: '默认', style: { brightness: 1.00, saturation: 1.00, contrast: 1.00, hue: 0.00, gamma: 1.00 } },
-  { id: 'sandbox', label: '沙盘', style: { brightness: 0.82, saturation: 0.18, contrast: 1.12, hue: 0.06, gamma: 1.05 } },
-  { id: 'military', label: '军事', style: { brightness: 0.68, saturation: 0.22, contrast: 1.25, hue: 0.00, gamma: 0.92 } },
-  { id: 'night', label: '夜视', style: { brightness: 0.42, saturation: 0.00, contrast: 1.35, hue: 0.30, gamma: 0.85 } },
-]
-
-function loadMapStyle(): MapStyleSettings {
-  try {
-    const saved = JSON.parse(localStorage.getItem('editor_map_style') ?? 'null')
-    if (saved && typeof saved.brightness === 'number') return saved
-  } catch {}
-  return { brightness: 1, saturation: 1, contrast: 1, hue: 0, gamma: 1 }
-}
+import type { CameraNode, Act, SceneObject, TrackNode, Keyframe, ObjectKF, OutputRatio, ScreenLayout, CameraState, MapTool } from '../types/project'
+import { useGeoPicker } from '../composables/useGeoPicker'
+import { useEditorLayout } from '../composables/useEditorLayout'
+import { useCreateTools, MAP_STYLE_PRESETS } from '../composables/useCreateTools'
+import { useDisplayObjects } from '../composables/useDisplayObjects'
+import { useGeoObjects } from '../composables/useGeoObjects'
+import { useRecordingMode } from '../composables/useRecordingMode'
+import { useSelectionBindings } from '../composables/useSelectionBindings'
+import { findObjectById, findParentAndIndex } from '../utils/projectGraph'
+import { cameraStateAtTrackTime, ensureCameraObject, isCameraObject, normalizeCameraState } from '../utils/cameraObject'
 
 const route = useRoute()
 const router = useRouter()
@@ -446,69 +431,14 @@ function handleTimelineSeek(time: number) {
   })
 }
 
-// ─── 面板尺寸（可拖拽，自动持久化到 localStorage） ──────────
-const LAYOUT_KEY = 'editor_layout'
-
-function loadLayout() {
-  try { return JSON.parse(localStorage.getItem(LAYOUT_KEY) ?? '{}') } catch { return {} }
-}
-function saveLayout() {
-  localStorage.setItem(LAYOUT_KEY, JSON.stringify({
-    hierarchyWidth: hierarchyWidth.value,
-    propsWidth:     propsWidth.value,
-    timelineHeight: timelineHeight.value,
-  }))
-}
-
-const _layout = loadLayout()
-const hierarchyWidth = ref<number>(_layout.hierarchyWidth ?? 180)
-const propsWidth     = ref<number>(_layout.propsWidth     ?? 300)
-const timelineHeight = ref<number>(_layout.timelineHeight ?? 220)
-
-function startResizeHierarchy(e: MouseEvent) {
-  const startX = e.clientX
-  const startW = hierarchyWidth.value
-  const onMove = (ev: MouseEvent) => {
-    hierarchyWidth.value = Math.max(140, Math.min(320, startW + ev.clientX - startX))
-  }
-  const onUp = () => {
-    document.removeEventListener('mousemove', onMove)
-    document.removeEventListener('mouseup', onUp)
-    saveLayout()
-  }
-  document.addEventListener('mousemove', onMove)
-  document.addEventListener('mouseup', onUp)
-}
-
-function startResizeProps(e: MouseEvent) {
-  const startX = e.clientX
-  const startW = propsWidth.value
-  const onMove = (ev: MouseEvent) => {
-    propsWidth.value = Math.max(240, Math.min(420, startW - (ev.clientX - startX)))
-  }
-  const onUp = () => {
-    document.removeEventListener('mousemove', onMove)
-    document.removeEventListener('mouseup', onUp)
-    saveLayout()
-  }
-  document.addEventListener('mousemove', onMove)
-  document.addEventListener('mouseup', onUp)
-}
-
-function startResizeTimeline(e: MouseEvent) {
-  const startY = e.clientY
-  const startH = timelineHeight.value
-  const onMove = (ev: MouseEvent) => {
-    timelineHeight.value = Math.max(120, Math.min(500, startH - (ev.clientY - startY)))
-  }
-  const onUp = () => {
-    document.removeEventListener('mousemove', onMove)
-    document.removeEventListener('mouseup', onUp)
-    saveLayout()
-  }
-  document.addEventListener('mousemove', onMove)
-  document.addEventListener('mouseup', onUp)
-}
+const {
+  hierarchyWidth,
+  propsWidth,
+  timelineHeight,
+  startResizeHierarchy,
+  startResizeProps,
+  startResizeTimeline,
+} = useEditorLayout()
 
 // ─── 面板 Tab ─────────────────────────────────────────────
 type PanelTab = 'props' | 'agent'
@@ -516,700 +446,115 @@ const activePanelTab = ref<PanelTab>('props')
 
 // ─── 地图工具 ─────────────────────────────────────────────
 const activeTool      = ref<MapTool>('select')
-const createMenuOpen  = ref(false)
-const ratioMenuOpen   = ref(false)
-const mapStyleOpen    = ref(false)
-const createBtnRef    = ref<HTMLElement>()
-const ratioBtnRef     = ref<HTMLElement>()
-const mapStyleBtnRef  = ref<HTMLElement>()
-const dropdownPos     = ref({ top: 0, left: 0 })
-const mapStylePanelPos = ref({ top: 0, left: 0 })
-const childTypePickerOpen = ref(false)
-const pendingChildParentId = ref<string | null>(null)
-const mapStyle = ref<MapStyleSettings>(loadMapStyle())
-
-function openCreateMenu() {
-  if (createBtnRef.value) {
-    const r = createBtnRef.value.getBoundingClientRect()
-    dropdownPos.value = { top: r.bottom + 4, left: r.left }
-  }
-  createMenuOpen.value = true
-}
-watch(ratioMenuOpen, () => {
-  if (ratioBtnRef.value) {
-    const r = ratioBtnRef.value.getBoundingClientRect()
-    dropdownPos.value = { top: r.bottom + 4, left: r.left }
-  }
-})
-function closeCreateMenu() { createMenuOpen.value = false }
-const isMapStyleModified = computed(() =>
-  mapStyle.value.brightness !== 1 || mapStyle.value.saturation !== 1 ||
-  mapStyle.value.contrast !== 1 || mapStyle.value.hue !== 0 || mapStyle.value.gamma !== 1
-)
-const activePresetId = computed(() => {
-  const s = mapStyle.value
-  return MAP_STYLE_PRESETS.find(p =>
-    Math.abs(p.style.brightness - s.brightness) < 0.005 &&
-    Math.abs(p.style.saturation - s.saturation) < 0.005 &&
-    Math.abs(p.style.contrast - s.contrast) < 0.005 &&
-    Math.abs(p.style.hue - s.hue) < 0.005 &&
-    Math.abs(p.style.gamma - s.gamma) < 0.005
-  )?.id ?? null
-})
-function toggleMapStylePanel() {
-  if (!mapStyleOpen.value && mapStyleBtnRef.value) {
-    const r = mapStyleBtnRef.value.getBoundingClientRect()
-    mapStylePanelPos.value = { top: r.bottom + 4, left: Math.max(8, r.right - 286) }
-  }
-  mapStyleOpen.value = !mapStyleOpen.value
-}
-function updateMapStyle(key: keyof MapStyleSettings, value: number) {
-  mapStyle.value = { ...mapStyle.value, [key]: value }
-  mapAreaRef.value?.applyImageryStyle(mapStyle.value)
-  localStorage.setItem('editor_map_style', JSON.stringify(mapStyle.value))
-}
-function applyPreset(id: string) {
-  const preset = MAP_STYLE_PRESETS.find(p => p.id === id)
-  if (!preset) return
-  mapStyle.value = { ...preset.style }
-  mapAreaRef.value?.applyImageryStyle(mapStyle.value)
-  localStorage.setItem('editor_map_style', JSON.stringify(mapStyle.value))
-}
-const showAllObjects = ref(true)
-const sceneMode      = ref<'3D' | '2D'>('3D')
-const terrainEnabled = ref(false)
-const ratioOptions: OutputRatio[] = ['16:9', '9:16', '4:3', '1:1']
 const selectedOutputRatio = ref<OutputRatio | null>(null)
-const ratioMap: Record<OutputRatio, number> = { '16:9': 16 / 9, '9:16': 9 / 16, '4:3': 4 / 3, '1:1': 1 }
-const outputRatioActive = computed(() => selectedOutputRatio.value !== null)
-const outputRatioLabel = computed(() => selectedOutputRatio.value ? `输出 ${selectedOutputRatio.value}` : '自由画布')
-const effectiveShowAllObjects = computed(() => recordingMode.value ? false : showAllObjects.value)
-const outputStageStyle = computed(() => {
-  if (!selectedOutputRatio.value) return {}
-  const ratioValue = String(ratioMap[selectedOutputRatio.value])
-  return {
-    aspectRatio: ratioValue,
-    '--ratio': ratioValue,
-  }
-})
+const selection = useSelectionBindings(mapAreaRef, activePanelTab)
+const {
+  selectedAct,
+  selectedObject,
+  selectedObjectHasParent,
+  cameraObject,
+  cameraTrack,
+  activeCamera,
+  timelineSelectedObject,
+  timelineRootObject,
+  selectedTrackInfo,
+  selectedKeyframeInfo,
+  selectedObjectKeyframeInfo,
+  kfNextPosKf,
+  kfPathEndPoint,
+  kfOutgoingPathConfig,
+  maxTransitionDuration,
+} = selection
 
-const recordingMode = ref(false)
-const recordingUiHidden = ref(false)
-const recordingPreparing = ref(false)
-const recordingCountdown = ref(0)
-const recordingDelaySeconds = ref(3)
-let recordingTimer: number | null = null
-
-const recordingStatusText = computed(() => {
-  if (recordingPreparing.value) return `正在预加载瓦片，${recordingCountdown.value} 秒后隐藏界面并播放。`
-  if (recordingUiHidden.value) return '界面已隐藏，按 Esc 恢复控制条。'
-  return '请在录制控制页开始录制，当前页只负责播放和隐藏界面。'
-})
-
-function enterRecordingMode() {
-  if (!selectedOutputRatio.value) selectedOutputRatio.value = '16:9'
-  activeTool.value = 'select'
-  recordingMode.value = true
-  recordingUiHidden.value = false
-}
-
-function openRecordControl() {
-  const query = route.query.projectId ? `?projectId=${encodeURIComponent(String(route.query.projectId))}` : ''
-  window.open(`/record-control${query}`, '_blank', 'noopener')
-}
-
-function exitRecordingMode() {
-  clearRecordingTimer()
-  recordingPreparing.value = false
-  recordingUiHidden.value = false
-  recordingMode.value = false
-  store.pause()
-}
-
-async function startRecordingPlayback() {
-  if (!recordingMode.value || recordingPreparing.value) return
-  clearRecordingTimer()
-  store.pause()
-  recordingPreparing.value = true
-  recordingCountdown.value = Math.max(0, Math.min(30, Math.round(Number(recordingDelaySeconds.value) || 0)))
-  const start = store.currentTime
-  const end = store.totalDuration
-  void mapAreaRef.value?.warmupPlayback?.(start, end, recordingCountdown.value * 1000)
-  if (recordingCountdown.value > 0) {
-    await new Promise<void>((resolve) => {
-      recordingTimer = window.setInterval(() => {
-        recordingCountdown.value -= 1
-        if (recordingCountdown.value <= 0) {
-          clearRecordingTimer()
-          resolve()
-        }
-      }, 1000)
-    })
-  }
-  if (!recordingMode.value) return
-  recordingPreparing.value = false
-  recordingUiHidden.value = true
-  store.play({ endTime: store.totalDuration })
-}
-
-function clearRecordingTimer() {
-  if (recordingTimer !== null) {
-    window.clearInterval(recordingTimer)
-    recordingTimer = null
-  }
-}
-
-// ─── 资产库 ────────────────────────────────────────────────
-const assetBrowserOpen = ref(false)
-
-// asset-based placement: map icon/model first pick asset then click map; screen media creates immediately
-const pendingPlaceTool = ref<'icon' | 'model' | 'image' | 'video' | null>(null)
-const pendingAsset = ref<Asset | null>(null)
-
-function cancelPendingAssetPlace() {
-  if (!pendingPlaceTool.value) return
-  pendingPlaceTool.value = null
-  pendingAsset.value = null
-  pendingChildParentId.value = null
-}
-
-function onAssetSelectedForPlace(item: Asset | Prefab) {
-  const asset = item as Asset
-  pendingAsset.value = asset
-  pendingPlaceTool.value = null
-  if (asset.type === 'image' || asset.type === 'video') {
-    createScreenMediaObject(asset)
-    return
-  }
-  activeTool.value = asset.type as MapTool
-}
-
-function createScreenMediaObject(asset: Asset) {
-  const id = `media-${Date.now()}`
-  const component: Component =
-    asset.type === 'video'
-      ? { type: 'media', mediaType: 'video', assetId: asset.id, fit: 'cover', muted: true, volume: 1, playbackRate: 1, trimIn: 0, trimOut: 0 }
-      : { type: 'media', mediaType: 'image', assetId: asset.id, fit: 'cover' }
-  const obj = buildScreenObject(id, asset.name, component, asset, {
-    x: 0.5,
-    y: 0.3,
-    width: 0.32,
-    height: 0.18,
-    zIndex: 20,
-    fit: 'cover',
-  })
-  store.upsertObject(obj)
-  attachPendingChild(obj.id)
-  store.select('object', id)
-}
-
-function attachPendingChild(id: string) {
-  const parentId = pendingChildParentId.value
-  if (!parentId) return
-  store.reparentObject(id, parentId)
-  const obj = store.findObjectById(store.project?.objects ?? [], id)
-  if (obj) {
-    store.upsertObject({
-      ...obj,
-      follow: { ...obj.follow, position: false, rotation: false },
-    })
-  }
-  pendingChildParentId.value = null
-}
-
-function createScreenLabelObject() {
-  const id = `screen-label-${Date.now()}`
-  const name = getNextObjectName('屏幕文本')
-  const component: Component = {
-    type: 'screen-label',
-    text: name,
-    fontSize: 28,
-    color: '#ffffff',
-    background: true,
-    backgroundColor: '#000000',
-    fontWeight: 600,
-    lineHeight: 1.35,
-    textAlign: 'center',
-    verticalAlign: 'middle',
-    padding: 10,
-  }
-  const obj = buildScreenObject(id, name, component, { type: 'screen-label' }, {
-    x: 0.5,
-    y: 0.7,
-    width: 0.64,
-    height: 0.12,
-    zIndex: 30,
-    fit: 'contain',
-  })
-  obj.meta.semanticType = 'screen-label'
-  store.upsertObject(obj)
-  store.select('object', id)
-}
-
-function closeChildTypePicker() {
-  childTypePickerOpen.value = false
-  pendingChildParentId.value = null
-}
-
-function createChildObject(type: MapTool | 'empty') {
-  const parentId = pendingChildParentId.value
-  childTypePickerOpen.value = false
-  if (!parentId) return
-  if (type === 'empty') {
-    createEmptyObject(parentId)
-    pendingChildParentId.value = null
-    return
-  }
-  if (type === 'icon' || type === 'model') {
-    pendingPlaceTool.value = type
-    pendingAsset.value = null
-  } else {
-    activeTool.value = type
-  }
-}
-
-function createEmptyObject(parentId?: string) {
-  if (!store.project) {
-    console.error('[createEmptyObject] store.project is null, cannot create object')
-    return
-  }
-  const obj = buildNewObject(getNextObjectName('新建对象'), parentId)
-  store.upsertObject(obj)
-  if (parentId) {
-    store.reparentObject(obj.id, parentId)
-    const latest = store.findObjectById(store.project.objects, obj.id)
-    if (latest) store.upsertObject({ ...latest, follow: { position: false, rotation: false } })
-  }
-  store.select('object', obj.id)
-}
-
-// 点击菜单项，进入对应绘制模式
-function startCreateTool(tool: MapTool) {
-  if (tool === 'icon' || tool === 'model' || tool === 'image' || tool === 'video') {
-    pendingPlaceTool.value = tool
-    pendingAsset.value = null
-  } else {
-    activeTool.value = tool
-  }
-}
-
-// ─── 预制体 ────────────────────────────────────────────────
-const createPrefabTarget = ref<SceneObject | null>(null)
-const createPrefabDialogOpen = ref(false)
-const prefabPickerOpen = ref(false)
-const pendingPrefab = ref<Prefab | null>(null)
-
-const picker = useMapPicker()
-
-function onHierarchyCreatePrefab(objectId: string) {
-  const obj = findObjectById(store.project?.objects ?? [], objectId)
-  if (!obj) return
-  createPrefabTarget.value = obj
-  createPrefabDialogOpen.value = true
-}
-
-async function onCreatePrefabConfirm(payload: { name: string; prefabType: 'static' | 'dynamic'; group?: string; description?: string }) {
-  const obj = createPrefabTarget.value
-  if (!obj) return
-  createPrefabDialogOpen.value = false
-  try {
-    const snapshot = snapshotObject(obj, payload.prefabType)
-    const requiredAssets = collectAssetIds(obj)
-    const created = await createPrefab({
-      name: payload.name,
-      prefabType: payload.prefabType,
-      group: payload.group,
-      description: payload.description,
-      requiredAssets,
-      snapshot,
-    })
-    stampPrefabMeta(obj, created)
-    store.upsertObject({ ...obj })
-    alert(`预制体「${payload.name}」已创建`)
-  } catch {
-    alert('创建预制体失败')
-  }
-  createPrefabTarget.value = null
-}
-
-async function onHierarchyUpdatePrefab(objectId: string) {
-  const obj = findObjectById(store.project?.objects ?? [], objectId)
-  const prefabId = obj?.meta.prefabId
-  if (!obj || !prefabId) return
-  if (!confirm(`用当前对象「${obj.name}」覆盖来源预制体「${obj.meta.prefabName ?? prefabId}」？`)) return
-  try {
-    const source = await fetchPrefab(prefabId)
-    const snapshot = snapshotObject(obj, source.prefabType)
-    const requiredAssets = collectAssetIds(obj)
-    const updated = await updatePrefab(prefabId, {
-      snapshot,
-      requiredAssets,
-      prefabType: source.prefabType,
-      name: source.name,
-      group: source.group,
-      description: source.description,
-      thumbnail: source.thumbnail,
-    })
-    stampPrefabMeta(obj, updated)
-    store.upsertObject({ ...obj })
-    alert(`预制体「${updated.name}」已更新`)
-  } catch {
-    alert('更新预制体失败')
-  }
-}
-
-function onHierarchyDetachPrefab(objectId: string) {
-  const obj = findObjectById(store.project?.objects ?? [], objectId)
-  if (!obj) return
-  if (!confirm(`清除「${obj.name}」及其子对象的预制体来源记录？`)) return
-  detachPrefabMeta(obj)
-  store.upsertObject({ ...obj })
-}
-
-function openPrefabPicker() {
-  prefabPickerOpen.value = true
-  closeCreateMenu()
-}
-
-// 递归给预制体实例化出的对象树补上默认 track
-function attachDefaultTracks(obj: SceneObject, hasParent: boolean) {
-  if (obj.track?.length) {
-    for (const child of obj.children ?? []) attachDefaultTracks(child, true)
-    return
-  }
-  const currentAct = store.project?.acts.find(a =>
-    store.currentTime >= a.startTime && store.currentTime < a.startTime + a.duration
-  )
-  const startTime = store.currentTime
-  const duration = currentAct
-    ? Math.max(1, currentAct.startTime + currentAct.duration - store.currentTime) || currentAct.duration
-    : 10
-  const baseTransform = { ...obj.transform }
-  obj.track = [{
-    id: `track-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-    startTime,
-    duration,
-    baseTransform,
-    keyframes: [],
-    meta: { actSeq: currentAct?.seq },
-  }]
-  for (const child of obj.children ?? []) {
-    attachDefaultTracks(child, true)
-  }
-}
-
-async function onPrefabSelected(item: Asset | Prefab) {
-  const prefab = item as Prefab
-  prefabPickerOpen.value = false
-  let full: Prefab
-  try {
-    full = await fetchPrefab(prefab.id)
-  } catch {
-    alert('加载预制体失败')
-    return
-  }
-
-  if (full.prefabType === 'static') {
-    const obj = instantiatePrefab(full)
-    attachDefaultTracks(obj, false)
-    stampPrefabMeta(obj, full)
-    store.upsertObject(obj)
-    store.select('object', obj.id)
-  } else {
-    pendingPrefab.value = full
-    picker.start((lon, lat) => {
-      if (!pendingPrefab.value) return
-      const obj = instantiatePrefab(pendingPrefab.value, lon, lat)
-      attachDefaultTracks(obj, false)
-      stampPrefabMeta(obj, pendingPrefab.value)
-      store.upsertObject(obj)
-      store.select('object', obj.id)
-      pendingPrefab.value = null
-    })
-  }
-}
-
-function stampPrefabMeta(obj: SceneObject, prefab: Prefab) {
-  obj.meta = {
-    ...obj.meta,
-    prefabId: prefab.id,
-    prefabName: prefab.name,
-    prefabVersion: prefab.updatedAt,
-  }
-  for (const child of obj.children ?? []) stampPrefabMeta(child, prefab)
-}
-
-function detachPrefabMeta(obj: SceneObject) {
-  const { prefabId, prefabName, prefabVersion, ...meta } = obj.meta
-  obj.meta = meta
-  for (const child of obj.children ?? []) detachPrefabMeta(child)
-}
-
-function toggleSceneMode() {
-  sceneMode.value = sceneMode.value === '3D' ? '2D' : '3D'
-  mapAreaRef.value?.toggleSceneMode(sceneMode.value)
-}
-function toggleTerrain() {
-  terrainEnabled.value = !terrainEnabled.value
-  mapAreaRef.value?.toggleTerrain(terrainEnabled.value)
-}
-function resetView() { mapAreaRef.value?.resetView() }
-
-// ─── 显示过滤 ─────────────────────────────────────────────
-
-const hiddenObjectIds = computed(() => {
-  const ids = new Set<string>()
-  collectHiddenObjectIds(store.project?.objects ?? [], ids)
-  return ids
-})
-
-const pinnedTimelineObjects = computed(() => {
-  const rows: SceneObject[] = []
-  collectPinnedTimelineObjects(store.project?.objects ?? [], rows)
-  return rows
-})
-
-const pinnedObjectIds = computed(() => new Set(pinnedTimelineObjects.value.map(obj => obj.id)))
-
-function collectHiddenObjectIds(objects: SceneObject[], ids: Set<string>) {
-  for (const obj of objects) {
-    if (obj.hidden) ids.add(obj.id)
-    if (obj.children?.length) collectHiddenObjectIds(obj.children, ids)
-  }
-}
-
-function collectPinnedTimelineObjects(objects: SceneObject[], out: SceneObject[]) {
-  for (const obj of objects) {
-    if (obj.meta?.pinnedToTimeline) out.push(obj)
-    if (obj.children?.length) collectPinnedTimelineObjects(obj.children, out)
-  }
-}
-
-function toggleHidden(id: string) {
-  const obj = store.findObjectById(store.project?.objects ?? [], id)
-  if (!obj) return
-  obj.hidden = !obj.hidden
-  store.markDirty()
-}
-
-function togglePinnedTimeline(id: string) {
-  const obj = store.findObjectById(store.project?.objects ?? [], id)
-  if (!obj) return
-  store.upsertObject({
-    ...obj,
-    meta: {
-      ...obj.meta,
-      pinnedToTimeline: !obj.meta?.pinnedToTimeline,
-    },
-  })
-}
-
-function handleUpdateGroup(payload: { id: string; group: string }) {
-  const obj = store.findObjectById(store.project?.objects ?? [], payload.id)
-  if (!obj) return
-  store.upsertObject({
-    ...obj,
-    meta: {
-      ...obj.meta,
-      group: payload.group || undefined,
-    },
-  })
-}
-
-// 递归过滤掉 hidden 的对象（父隐藏则子也不显示）
-function filterHidden(objects: SceneObject[]): SceneObject[] {
-  return objects
-    .filter(obj => !hiddenObjectIds.value.has(obj.id))
-    .map(obj => obj.children?.length
-      ? { ...obj, children: filterHidden(obj.children) }
-      : obj
-    )
-}
-
-const displayObjects = computed(() => {
-  if (!store.project) return undefined
-  const base = showAllObjects.value
-    ? store.project.objects
-    : filterObjectsAtTime(store.project.objects)
-  return hiddenObjectIds.value.size > 0 ? filterHidden(base) : base
-})
-
-const displayMapObjects = computed(() => {
-  if (!store.project) return undefined
-  const filtered = hiddenObjectIds.value.size > 0 ? filterHidden(store.project.objects) : store.project.objects
-  return filterMapObjects(filtered)
-})
-
-function isObjectVisibleAtTime(obj: SceneObject): boolean {
-  // 新关键帧系统：可见性交由渲染层（getObjectStateAtTime）处理，这里始终保留对象
-  if (obj.keyframes?.length) return true
-  if (!obj.track?.length) return true
-  return obj.track.some(n => store.currentTime >= n.startTime && store.currentTime < n.startTime + n.duration)
-}
-
-function filterObjectsAtTime(objects: SceneObject[]): SceneObject[] {
-  return objects.flatMap((obj) => {
-    const children = obj.children?.length ? filterObjectsAtTime(obj.children) : undefined
-    if (isObjectVisibleAtTime(obj)) {
-      return [{ ...obj, children }]
-    }
-    if (children?.length) {
-      return [{ ...obj, components: [], children }]
-    }
-    return []
-  })
-}
-
-function filterMapObjects(objects: SceneObject[]): SceneObject[] {
-  return objects
-    .filter(obj => obj.space !== 'screen' && obj.space !== 'camera')
-    .map(obj => obj.children?.length
-      ? { ...obj, children: filterMapObjects(obj.children) }
-      : obj
-    )
-}
-
-// ─── 选中项 ────────────────────────────────────────────────
-const selectedAct = computed(() => {
-  if (store.selectedType !== 'act' || !store.project) return null
-  return store.project.acts.find(a => `act-${a.seq}` === store.selectedId) ?? null
-})
-// 当前选中相机关键帧到下一帧的最大运动时长
-const maxTransitionDuration = computed(() => {
-  if (store.selectedType !== 'keyframe' || !selectedKeyframeInfo.value) return undefined
-  const { obj, track, kf } = selectedKeyframeInfo.value
-  if (!isCameraObject(obj)) return undefined
-  const kfs = [...(track.keyframes ?? [])].filter(k => !!k.cameraState).sort((a, b) => a.time - b.time)
-  const idx = kfs.indexOf(kf)
-  if (idx < 0 || idx >= kfs.length - 1) return undefined
-  return +(kfs[idx + 1].time - kfs[idx].time).toFixed(1)
-})
-const selectedObject = computed(() => {
-  if (!store.project) return null
-  if (store.selectedType === 'object') {
-    return findObjectById(store.project.objects, store.selectedId!) ?? null
-  }
-  // track 或 keyframe 选中时，也保持对象轨道可见
-  if ((store.selectedType === 'track' || store.selectedType === 'keyframe') && store.selectedId) {
-    const [objectId] = store.selectedId.split(':')
-    return findObjectById(store.project.objects, objectId) ?? null
-  }
-  return null
-})
-
-const timelineSelectedObject = computed(() => {
-  if (!store.project) return null
-  if (store.selectedType === 'act') {
-    return cameraObject.value
-      ?? findObjectById(store.project.objects, 'camera-main')
-      ?? null
-  }
-  return selectedObject.value
-})
-
-const timelineRootObject = computed(() => {
-  if (!store.project || !timelineSelectedObject.value) return null
-  const selected = timelineSelectedObject.value
-  const parent = findParentAndIndex(store.project.objects, selected.id).parent
-  return parent ?? selected
-})
-
-// 选中对象是否有父对象（用于 ObjectPanel 显示 follow 开关）
-const selectedObjectHasParent = computed(() => {
-  if (!store.project || !store.selectedId) return false
-  const id = store.selectedType === 'object'
-    ? store.selectedId
-    : store.selectedId.split(':')[0]
-  return findParentAndIndex(store.project.objects, id).parent !== null
-})
-
-// track 选中：selectedId 格式为 "{objectId}:{trackId}"
-const selectedTrackInfo = computed(() => {
-  if (store.selectedType !== 'track' || !store.selectedId || !store.project) return null
-  const [objectId, trackId] = store.selectedId.split(':')
-  const obj = findObjectById(store.project.objects, objectId)
-  if (!obj) return null
-  const track = obj.track?.find(n => n.id === trackId)
-  if (!track) return null
-  return { obj, track }
-})
-
-// keyframe 选中：selectedId 格式为 "{objectId}:{trackId}:{index}"
-const selectedKeyframeInfo = computed(() => {
-  if (store.selectedType !== 'keyframe' || !store.selectedId || !store.project) return null
-  // 新关键帧系统用 "objectId::kfId" 格式，跳过
-  if (store.selectedId.includes('::')) return null
-  const [objectId, trackId, indexStr] = store.selectedId.split(':')
-  const obj = findObjectById(store.project.objects, objectId)
-  if (!obj) return null
-  const track = obj.track?.find(n => n.id === trackId)
-  if (!track) return null
-  const index = parseInt(indexStr)
-  const kf = track.keyframes?.[index]
-  if (!kf) return null
-  return { obj, track, kf, index }
-})
-
-// 新关键帧系统：选中的 ObjectKF
-const selectedObjectKeyframeInfo = computed(() => {
-  if (store.selectedType !== 'keyframe' || !store.selectedId || !store.project) return null
-  if (!store.selectedId.includes('::')) return null
-  const [objectId, kfId] = store.selectedId.split('::')
-  const obj = findObjectById(store.project.objects, objectId)
-  if (!obj) return null
-  const kf = obj.keyframes?.find(k => k.id === kfId)
-  if (!kf) return null
-  return { obj, kf }
-})
-
-// 选中关键帧的"下一个位置关键帧"（用于路径驱动）
-const kfNextPosKf = computed(() => {
+function handleKfPathComplete(points: { lon: number; lat: number }[]) {
+  const next = kfNextPosKf.value
   const info = selectedObjectKeyframeInfo.value
-  if (!info?.kf.position) return null
-  const posKFs = (info.obj.keyframes ?? [])
-    .filter(k => k.position !== undefined)
-    .sort((a, b) => a.time - b.time)
-  const idx = posKFs.findIndex(k => k.id === info.kf.id)
-  return idx >= 0 && idx < posKFs.length - 1 ? posKFs[idx + 1] : null
-})
-
-// 路径终点（下一位置关键帧的坐标，供 MapArea 预览虚线使用）
-const kfPathEndPoint = computed(() => {
-  const next = kfNextPosKf.value
-  return next?.position ? { lon: next.position.lon, lat: next.position.lat } : null
-})
-
-// 下一关键帧的 incomingPath（= 从选中帧到下一帧的路径配置）
-const kfOutgoingPathConfig = computed(() => {
-  const next = kfNextPosKf.value
-  return next?.position?.incomingPath ?? null
-})
-
-// 递归查找（支持 children）
-function findObjectById(objects: SceneObject[], id: string): SceneObject | undefined {
-  for (const obj of objects) {
-    if (obj.id === id) return obj
-    if (obj.children) {
-      const found = findObjectById(obj.children, id)
-      if (found) return found
-    }
-  }
+  if (!next?.position || !info) return
+  const existing = next.position.incomingPath ?? { points: [] }
+  store.updateObjectKeyframe(info.obj.id, next.id, {
+    position: { ...next.position, incomingPath: { ...existing, points } }
+  })
 }
 
-// ─── 相机 ──────────────────────────────────────────────────
-const activeCamera = computed(() => {
-  const cams = cameraTrack.value
-  if (!cams?.length) return null
-  const t = store.currentTime
-  let active: CameraNode | null = null
-  for (const cam of cams) {
-    if (cam.startTime <= t) active = cam
-    else break
-  }
-  return active
-})
-const cameraObject = computed(() => store.project ? findCameraObject(store.project.objects) ?? null : null)
-const cameraTrack = computed(() => cameraNodesFromObject(cameraObject.value))
+const { importedItems: geoImportedItems, openPicker: openGeoPicker } = useGeoPicker()
+const {
+  createMenuOpen,
+  ratioMenuOpen,
+  mapStyleOpen,
+  createBtnRef,
+  ratioBtnRef,
+  mapStyleBtnRef,
+  dropdownPos,
+  mapStylePanelPos,
+  mapStyle,
+  isMapStyleModified,
+  activePresetId,
+  showAllObjects,
+  sceneMode,
+  terrainEnabled,
+  ratioOptions,
+  outputRatioLabel,
+  outputStageStyle,
+  assetBrowserOpen,
+  pendingPlaceTool,
+  childTypePickerOpen,
+  createPrefabTarget,
+  createPrefabDialogOpen,
+  prefabPickerOpen,
+  openCreateMenu,
+  closeCreateMenu,
+  toggleMapStylePanel,
+  updateMapStyle,
+  applyPreset,
+  startCreateTool,
+  cancelPendingAssetPlace,
+  onAssetSelectedForPlace,
+  toggleSceneMode,
+  toggleTerrain,
+  resetView,
+  openGeoPickerFromToolbar,
+  onCreateObject,
+  createChildObject,
+  closeChildTypePicker,
+  createScreenLabelObject,
+  onPlaceSinglePoint,
+  onPlaceMultiPoint,
+  onHierarchyCreatePrefab,
+  onCreatePrefabConfirm,
+  onHierarchyUpdatePrefab,
+  onHierarchyDetachPrefab,
+  openPrefabPicker,
+  onPrefabSelected,
+  getCurrentActInfo,
+} = useCreateTools(mapAreaRef, activeTool, selectedOutputRatio, openGeoPicker, handleKfPathComplete)
+
+const outputRatioActive = computed(() => selectedOutputRatio.value !== null)
+const effectiveShowAllObjects = computed(() => recordingMode.value ? false : showAllObjects.value)
+const {
+  hiddenObjectIds,
+  pinnedTimelineObjects,
+  pinnedObjectIds,
+  displayObjects,
+  displayMapObjects,
+  displayScreenObjects,
+  toggleHidden,
+  togglePinnedTimeline,
+  handleUpdateGroup,
+} = useDisplayObjects(showAllObjects)
+const { hydrateSavedGeoObjects } = useGeoObjects(getCurrentActInfo)
+const {
+  recordingMode,
+  recordingUiHidden,
+  recordingPreparing,
+  recordingCountdown,
+  recordingDelaySeconds,
+  recordingStatusText,
+  enterRecordingMode,
+  exitRecordingMode,
+  startRecordingPlayback,
+  openRecordControl,
+  clearRecordingTimer,
+} = useRecordingMode(mapAreaRef, selectedOutputRatio, activeTool)
 
 onMounted(async () => {
   window.addEventListener('keydown', onEditorKeydown)
@@ -1272,62 +617,6 @@ function onHierarchyFocus(id: string) {
   const obj = store.findObjectById(store.project?.objects ?? [], id)
   if (obj) mapAreaRef.value?.focusObject(obj)
 }
-function getNextObjectName(prefix: string): string {
-  if (!store.project) return `${prefix} 1`
-  const allNames: string[] = []
-  function collect(objs: SceneObject[]) {
-    for (const o of objs) { allNames.push(o.name); if (o.children) collect(o.children) }
-  }
-  collect(store.project.objects)
-  let n = 1
-  while (allNames.includes(`${prefix} ${n}`)) n++
-  return `${prefix} ${n}`
-}
-
-function buildNewObject(name: string, parentId?: string): SceneObject {
-  let center = mapAreaRef.value?.getViewportCenter() ?? { lon: 121.47, lat: 31.23 }
-
-  // 如果有父对象，用父对象的坐标
-  if (parentId && store.project) {
-    const parent = store.findObjectById(store.project.objects, parentId)
-    if (parent) {
-      center = { lon: parent.transform.lon ?? 0, lat: parent.transform.lat ?? 0 }
-    }
-  }
-
-  const currentAct = store.project?.acts.find(a =>
-    store.currentTime >= a.startTime && store.currentTime < a.startTime + a.duration
-  )
-  const startTime = store.currentTime
-  const duration = currentAct ? (currentAct.startTime + currentAct.duration - store.currentTime) || currentAct.duration : 10
-  const baseTransform = { lon: center.lon, lat: center.lat, height: 0 }
-  const dur = Math.max(1, duration)
-  return {
-    id: `obj-${Date.now()}`,
-    name,
-    transform: baseTransform,
-    components: [],
-    keyframes: [
-      { id: `kf-appear-${Date.now()}`, time: startTime, visible: true, position: { lon: baseTransform.lon, lat: baseTransform.lat, height: baseTransform.height } },
-      { id: `kf-disappear-${Date.now()}`, time: startTime + dur, visible: false },
-    ],
-    follow: { position: true, rotation: true },
-    meta: { _origin: 'human' }
-  }
-}
-
-function onCreateObject(parentId?: string) {
-  if (parentId) {
-    pendingChildParentId.value = parentId
-    childTypePickerOpen.value = true
-    return
-  }
-  if (!store.project) {
-    console.error('[onCreateObject] store.project is null, cannot create object')
-    return
-  }
-  createEmptyObject()
-}
 function onDeleteObject(id: string) {
   store.deleteObject(id)
   if (store.selectedId === id) store.clearSelection()
@@ -1352,300 +641,8 @@ function onReparentObject(payload: { id: string; targetId: string; position: 'be
   }
 }
 
-// 递归查找对象的父级和索引
-function findParentAndIndex(objects: SceneObject[], targetId: string, parent: SceneObject | null = null): { parent: SceneObject | null; index: number } {
-  for (let i = 0; i < objects.length; i++) {
-    if (objects[i].id === targetId) return { parent, index: i }
-    if (objects[i].children) {
-      const result = findParentAndIndex(objects[i].children!, targetId, objects[i])
-      if (result.index >= 0) return result
-    }
-  }
-  return { parent: null, index: -1 }
-}
-
 // ─── 保存 ──────────────────────────────────────────────────
 async function handleSave() { await store.saveProject() }
-
-// ─── Geo Picker ────────────────────────────────────────────
-const { importedItems: geoImportedItems, openPicker: openGeoPicker } = useGeoPicker()
-const geoPendingNodeIds = new Set<string>()
-type GeoFeature = GeoFeatureCollection['features'][number]
-
-function openGeoPickerFromToolbar() {
-  openGeoPicker()
-}
-
-watch(
-  geoImportedItems,
-  (items) => {
-    if (!store.project) return
-    for (const item of items) {
-      if (geoPendingNodeIds.has(item.nodeId)) continue
-      const obj = geoItemToSceneObject(item)
-      if (!obj) continue
-      store.upsertObject(obj)
-      store.select('object', obj.id)
-      geoPendingNodeIds.add(item.nodeId)
-    }
-  },
-  { deep: true }
-)
-
-function extractPolygons(geometry: any): LonLat[][] {
-  if (!geometry) return []
-  if (geometry.type === 'Polygon') {
-    return [(geometry.coordinates[0] as number[][]).map(([lon, lat]) => ({ lon, lat }))]
-  }
-  if (geometry.type === 'MultiPolygon') {
-    return (geometry.coordinates as number[][][][]).map(poly =>
-      (poly[0] ?? []).map(([lon, lat]) => ({ lon, lat }))
-    ).filter(r => r.length > 0)
-  }
-  return []
-}
-
-function extractLines(geometry: any): LonLat[][] {
-  if (!geometry) return []
-  if (geometry.type === 'LineString') {
-    return [(geometry.coordinates as number[][]).map(([lon, lat]) => ({ lon, lat }))]
-  }
-  if (geometry.type === 'MultiLineString') {
-    return (geometry.coordinates as number[][][]).map(line =>
-      line.map(([lon, lat]) => ({ lon, lat }))
-    ).filter(l => l.length >= 2)
-  }
-  return []
-}
-
-function isRailGeoItem(item: Pick<ImportedGeoItem, 'kind' | 'subtype' | 'category' | 'name'>): boolean {
-  const haystack = `${item.kind} ${item.subtype} ${item.category} ${item.name}`.toLowerCase()
-  return /rail|railway|hsr|conventional|铁路|高铁|普铁|铁路线/.test(haystack)
-}
-
-function isRiverGeoItem(item: Pick<ImportedGeoItem, 'kind' | 'subtype' | 'category' | 'name'>): boolean {
-  const haystack = `${item.kind} ${item.subtype} ${item.category} ${item.name}`.toLowerCase()
-  return /river|water|hydro|lake|河|江|水系|湖/.test(haystack)
-}
-
-function geoFeatureCode(feature: GeoFeature): string | undefined {
-  const props = feature.properties ?? {}
-  const code = props.code ?? props.adcode ?? props.ADM0_A3 ?? props.ISO_A3 ?? props.iso_a3
-  return code === undefined || code === null ? undefined : String(code).toUpperCase()
-}
-
-function filterGeoFeaturesByCode(features: GeoFeature[], featureCode?: string | number): GeoFeature[] {
-  if (featureCode === undefined || featureCode === null) return features
-  const code = String(featureCode).toUpperCase()
-  const filtered = features.filter((feature) => geoFeatureCode(feature) === code)
-  return filtered.length > 0 ? filtered : features
-}
-
-function geoItemToSceneObject(item: ImportedGeoItem): SceneObject | null {
-  const features = filterGeoFeaturesByCode(item.previewGeojson.features ?? [], item.featureCode)
-  const { actSeq, startTime, duration } = getCurrentActInfo()
-
-  const isPolygon = item.category === 'admin' || item.category === 'maritime' || item.kind === 'lake'
-  const now = Date.now()
-  const isRail = isRailGeoItem(item)
-  const density = Math.max(0.05, Math.min(1, isRail ? 0.22 : item.featureCount > 20000 ? 0.3 : item.featureCount > 5000 ? 0.5 : 0.8))
-
-  if (isPolygon) {
-    const polygons = features.flatMap((f: GeoFeature) => extractPolygons(f.geometry))
-    if (!polygons.length) return null
-    const isWater = item.kind === 'lake' || item.category === 'maritime'
-    const color = isWater ? '#58b8ff' : '#4488ff'
-    const centerLon = polygons[0].reduce((s: number, p: LonLat) => s + p.lon, 0) / polygons[0].length
-    const centerLat = polygons[0].reduce((s: number, p: LonLat) => s + p.lat, 0) / polygons[0].length
-    const transform = { lon: centerLon, lat: centerLat, height: 0 }
-    const components: Component[] = polygons.map((pts: LonLat[]) => {
-      const sourcePoints = pts
-      const points = simplifyGeoPoints(sourcePoints, density)
-      return {
-        type: 'polygon' as const,
-        points,
-        geoSourcePoints: sourcePoints,
-        geoDensity: density,
-        geoPreset: isWater ? 'river' : 'boundary',
-        fillColor: color,
-        fillOpacity: isWater ? 0.22 : 0.15,
-        strokeColor: color,
-        strokeWidth: 1.5,
-      }
-    })
-    return {
-      id: `geo-${item.nodeId}-${now}`,
-      name: item.name,
-      transform,
-      style: { color, opacity: 1 },
-      components,
-      keyframes: [
-        { id: `kf-appear-${now}`, time: startTime, visible: true, position: { lon: transform.lon ?? 0, lat: transform.lat ?? 0, height: transform.height } },
-        { id: `kf-disappear-${now}`, time: startTime + duration, visible: false },
-      ],
-      meta: {
-        _origin: 'human',
-        semanticType: item.kind,
-        purpose: 'geo',
-        geo: {
-          sourceName: item.name,
-          category: item.category,
-          kind: item.kind,
-          subtype: item.subtype,
-          nodeId: item.nodeId,
-          fullRef: item.fullRef,
-          featureCode: item.featureCode,
-          originalPointCount: polygons.reduce((sum, pts) => sum + pts.length, 0),
-          density,
-          preset: isWater ? 'river' : 'boundary',
-          lockedType: item.kind,
-        },
-      },
-    }
-  }
-
-  // Line → one component per LineString segment. MultiLineString data should not be collapsed.
-  const lines = features.flatMap((f: GeoFeature) => extractLines(f.geometry))
-  if (!lines.length) return null
-  const validLines = lines.filter((l: LonLat[]) => l.length >= 2)
-  if (!validLines.length) return null
-
-  const transform = item.bbox
-    ? { lon: (item.bbox[0] + item.bbox[2]) / 2, lat: (item.bbox[1] + item.bbox[3]) / 2, height: 0 }
-    : { lon: validLines[0][0].lon, lat: validLines[0][0].lat, height: 0 }
-  const isRiver = isRiverGeoItem(item)
-  const color = isRiver ? '#58b8ff' : isRail ? '#888888' : '#d7a11d'
-  const compType: 'line' | 'railway' = isRail ? 'railway' : 'line'
-
-  const components: Component[] = validLines.map((points: LonLat[]) => {
-    const sourcePoints = points
-    const simplified = simplifyGeoPoints(sourcePoints, density)
-    const comp = {
-      type: compType,
-      points: simplified,
-      geoSourcePoints: sourcePoints,
-      geoDensity: density,
-      geoPreset: isRail ? 'railway' : isRiver ? 'river' : 'road',
-      width: isRail ? 4 : isRiver ? 2.5 : 3,
-      color: isRail ? '#111111' : color,
-      secondaryColor: isRail ? '#f5f5f5' : undefined,
-      outlineColor: isRail ? '#111111' : undefined,
-      outlineWidth: isRail ? 1.25 : undefined,
-      dashLength: isRail ? 18 : undefined,
-      railPattern: isRail ? 'alternating' : undefined,
-      patternLength: isRail ? 18 : undefined,
-      railGauge: isRail ? 18 : undefined,
-      railAlternatingWidth: isRail ? 4.8 : undefined,
-      railAlternatingLength: isRail ? 18 : undefined,
-      sleeperColor: isRail ? '#111111' : undefined,
-      sleeperWidth: isRail ? 2.2 : undefined,
-      sleeperLength: isRail ? 18 : undefined,
-    } as Component
-    return isRail ? normalizeRailwayComponent({ ...comp, ...RAILWAY_STYLE_DEFAULTS } as Component) : comp
-  })
-
-  return {
-    id: `geo-${item.nodeId}-${now}`,
-    name: item.name,
-    transform,
-    style: { color, opacity: 1 },
-    components,
-    keyframes: [
-      { id: `kf-appear-${now}`, time: startTime, visible: true, position: { lon: transform.lon ?? 0, lat: transform.lat ?? 0, height: transform.height } },
-      { id: `kf-disappear-${now}`, time: startTime + duration, visible: false },
-    ],
-    meta: {
-      _origin: 'human',
-      semanticType: item.kind,
-      purpose: 'geo',
-      geo: {
-        sourceName: item.name,
-        category: item.category,
-        kind: item.kind,
-        subtype: item.subtype,
-        nodeId: item.nodeId,
-        fullRef: item.fullRef,
-        featureCode: item.featureCode,
-        originalPointCount: validLines.reduce((sum, pts) => sum + pts.length, 0),
-        density,
-        preset: isRail ? 'railway' : isRiver ? 'river' : 'road',
-        lockedType: item.kind,
-      },
-    },
-  }
-}
-
-async function hydrateSavedGeoObjects() {
-  if (!store.project) return
-  const geoObjects: SceneObject[] = []
-  function collect(objects: SceneObject[]) {
-    for (const obj of objects) {
-      if (obj.meta.geo?.fullRef && !obj.components?.some((comp: any) => Array.isArray(comp.points) && comp.points.length > 0)) {
-        geoObjects.push(obj)
-      }
-      if (obj.children) collect(obj.children)
-    }
-  }
-  collect(store.project.objects)
-
-  for (const obj of geoObjects) {
-    const geo = obj.meta.geo
-    if (!geo?.fullRef) continue
-    try {
-      const res = await fetch(`${useGeoPicker().GEO_BASE_URL}/geo/output/${geo.fullRef}`)
-      if (!res.ok) continue
-      const previewGeojson = await res.json()
-      const lockedKind = (geo as any).lockedType ?? geo.kind ?? geo.preset ?? 'road'
-      const hydrated = geoItemToSceneObject({
-        nodeId: geo.nodeId ?? obj.id,
-        name: geo.sourceName ?? obj.name,
-        category: geo.category ?? 'transport',
-        kind: lockedKind,
-        subtype: geo.subtype ?? geo.preset ?? lockedKind,
-        featureCount: geo.originalPointCount ?? 0,
-        previewGeojson,
-        fullRef: geo.fullRef,
-        featureCode: geo.featureCode,
-      })
-      if (!hydrated) continue
-      const preset = geo.preset
-      const density = geo.density
-      const components = hydrated.components?.map((comp: any) => {
-        const existing = obj.components?.find((current: any) => current.type === comp.type || current.geoPreset === comp.geoPreset) as any
-        const sourcePoints = comp.geoSourcePoints ?? comp.points ?? []
-        const preset = geo.preset ?? comp.geoPreset
-        const nextType = preset === 'railway' && comp.type !== 'polygon' ? 'railway' : comp.type
-        const railwayFallback = preset === 'railway' ? RAILWAY_STYLE_DEFAULTS : {}
-        return normalizeRailwayComponent({
-          ...railwayFallback,
-          ...comp,
-          ...existing,
-          type: nextType,
-          points: simplifyGeoPoints(sourcePoints, density ?? comp.geoDensity ?? 0.5),
-          geoDensity: density ?? comp.geoDensity,
-          geoPreset: preset,
-          geoSourcePoints: sourcePoints,
-        } as Component)
-      })
-      store.upsertObject({
-        ...obj,
-        transform: obj.transform,
-        style: obj.style ?? hydrated.style,
-        components,
-        meta: {
-          ...obj.meta,
-          geo: {
-            ...hydrated.meta.geo,
-            ...geo,
-          },
-        },
-      })
-    } catch (error) {
-      console.warn('[geo] failed to hydrate geo object', obj.id, error)
-    }
-  }
-  store.isDirty = false
-}
 
 // ─── Act 操作 ──────────────────────────────────────────────
 function handleUpdateAct(updates: Partial<Omit<Act, 'seq' | 'startTime'>>) {
@@ -1682,17 +679,6 @@ function getViewerCameraState(): CameraState | null {
     position: { lon: Cesium.Math.toDegrees(pos.longitude), lat: Cesium.Math.toDegrees(pos.latitude), height: pos.height },
     orientation: { heading: Cesium.Math.toDegrees(viewer.camera.heading), pitch: Cesium.Math.toDegrees(viewer.camera.pitch), roll: Cesium.Math.toDegrees(viewer.camera.roll) },
   }
-}
-
-const displayScreenObjects = computed(() => filterScreenObjects(displayObjects.value ?? []))
-
-function filterScreenObjects(objects: SceneObject[]): SceneObject[] {
-  return objects
-    .filter(obj => obj.space === 'screen')
-    .map(obj => obj.children?.length
-      ? { ...obj, children: filterScreenObjects(obj.children) }
-      : obj
-    )
 }
 
 function handleFlyToCamera(id: string) {
@@ -2207,222 +1193,6 @@ function generateShapePoints(comp: any, anchor: { lon: number; lat: number }): {
   return comp.points ?? []
 }
 
-// 辅助：获取当前幕信息
-function getCurrentActInfo() {
-  const currentAct = store.project?.acts.find(a =>
-    store.currentTime >= a.startTime && store.currentTime < a.startTime + a.duration
-  )
-  return {
-    actSeq:    currentAct?.seq ?? 1,
-    startTime: store.currentTime,
-    duration:  currentAct ? Math.max(1, currentAct.startTime + currentAct.duration - store.currentTime) : 10,
-  }
-}
-
-// 辅助：构建带 track 的新对象
-function buildObjectWithComponents(
-  id: string,
-  name: string,
-  transform: { lon: number; lat: number; height: number },
-  components: Component[],
-  style?: { color: string; opacity: number }
-): SceneObject {
-  const { startTime, duration } = getCurrentActInfo()
-  const now = Date.now()
-  return {
-    id,
-    name,
-    space: 'map',
-    transform,
-    style,
-    components,
-    keyframes: [
-      { id: `kf-appear-${now}`, time: startTime, visible: true, position: { lon: transform.lon, lat: transform.lat, height: transform.height } },
-      { id: `kf-disappear-${now}`, time: startTime + duration, visible: false },
-    ],
-    meta: { _origin: 'human' }
-  }
-}
-
-function buildScreenObject(
-  id: string,
-  name: string,
-  component: Component,
-  asset: { type: string },
-  screenLayout: { x: number; y: number; width: number; height: number; zIndex?: number; fit?: 'cover' | 'contain' | 'fill' }
-): SceneObject {
-  const { actSeq, startTime, duration } = getCurrentActInfo()
-  const screenLayouts = selectedOutputRatio.value
-    ? { [selectedOutputRatio.value]: screenLayout }
-    : undefined
-  return {
-    id,
-    name,
-    space: 'screen',
-    screenLayout,
-    ...(screenLayouts ? { screenLayouts } : {}),
-    transform: { height: 0 },
-    components: [component],
-    track: [{
-      id: `track-${Date.now()}`,
-      startTime,
-      duration,
-      baseTransform: { height: 0 },
-      baseScreenLayout: screenLayout,
-      keyframes: [],
-      meta: { actSeq },
-    }],
-    meta: { _origin: 'human', semanticType: asset.type }
-  }
-}
-
-// 单点放置（circle / label / icon / model / rings）
-function onPlaceSinglePoint(lon: number, lat: number) {
-  const tool = activeTool.value
-  let name = getNextObjectName(toolDefaultName(tool))
-  const id   = `${tool}-${Date.now()}`
-  const transform = { lon, lat, height: 0 }
-  let components: Component[] = []
-  let style: { color: string; opacity: number } | undefined
-
-  if (tool === 'circle') {
-    style = { color: '#e84040', opacity: 0.3 }
-    components = [
-      { type: 'circle', radius: 50000 },
-      { type: 'label', text: name, fontSize: 14, offset: { x: 0, y: -30 } }
-    ]
-  } else if (tool === 'rings') {
-    style = { color: '#e84040', opacity: 0.8 }
-    components = [{ type: 'rings', radii: [30000, 60000, 90000] }]
-  } else if (tool === 'label') {
-    components = [{ type: 'label', text: name, fontSize: 16, offset: { x: 0, y: 0 } }]
-  } else if (tool === 'icon') {
-    const assetId = pendingAsset.value?.id ?? ''
-    if (pendingAsset.value?.name) name = pendingAsset.value.name
-    components = [
-      { type: 'icon', assetId, width: 32, height: 32 },
-      { type: 'label', text: name, fontSize: 12, offset: { x: 0, y: 20 } }
-    ]
-    pendingAsset.value = null
-  } else if (tool === 'model') {
-    const assetId = pendingAsset.value?.id ?? ''
-    if (pendingAsset.value?.name) name = pendingAsset.value.name
-    const asset = pendingAsset.value as any
-    components = [
-      {
-        type: 'model',
-        assetId,
-        scale: asset?.scale ?? 1,
-        rotationX: asset?.rotationX ?? 0,
-        rotationY: asset?.rotationY ?? asset?.rotation ?? 0,
-        rotationZ: asset?.rotationZ ?? 0,
-        offsetX: asset?.offsetX ?? 0,
-        offsetY: asset?.offsetY ?? 0,
-        offsetZ: asset?.offsetZ ?? 0,
-      },
-      { type: 'label', text: name, fontSize: 12, offset: { x: 0, y: 20 } }
-    ]
-    pendingAsset.value = null
-  } else if (tool === 'trapezoid') {
-    style = { color: '#4488ff', opacity: 0.3 }
-    components = [{ type: 'polygon', points: [], shape: 'trapezoid', size: 60000, depth: 30000, topRatio: 0.5, heading: 0 }]
-  } else if (tool === 'triangle') {
-    style = { color: '#4488ff', opacity: 0.3 }
-    components = [{ type: 'polygon', points: [], shape: 'triangle', size: 60000, depth: 40000, heading: 0 }]
-  } else if (tool === 'rectangle') {
-    style = { color: '#4488ff', opacity: 0.3 }
-    components = [{ type: 'polygon', points: [], shape: 'rectangle', size: 60000, depth: 30000, heading: 0 }]
-  }
-
-  const obj = buildObjectWithComponents(id, name, transform, components, style)
-  store.upsertObject(obj)
-  attachPendingChild(id)
-  store.select('object', id)
-  activeTool.value = 'select'
-}
-
-// 多点放置（polygon / line / railway / blockade）
-function onPlaceMultiPoint(points: { lon: number; lat: number }[]) {
-  const tool = activeTool.value
-  const name = getNextObjectName(toolDefaultName(tool))
-  const id   = `${tool}-${Date.now()}`
-
-  let transform: { lon: number; lat: number; height: number }
-  let components: Component[] = []
-  let style: { color: string; opacity: number } | undefined
-
-  if (tool === 'polygon') {
-    const centerLon = points.reduce((s, p) => s + p.lon, 0) / points.length
-    const centerLat = points.reduce((s, p) => s + p.lat, 0) / points.length
-    transform = { lon: centerLon, lat: centerLat, height: 0 }
-    style = { color: '#4488ff', opacity: 0.25 }
-    components = [
-      { type: 'polygon', points, },
-      { type: 'label', text: name, fontSize: 14, offset: { x: 0, y: 0 } }
-    ]
-  } else if (tool === 'line') {
-    transform = { lon: points[0].lon, lat: points[0].lat, height: 0 }
-    style = { color: '#ff8200', opacity: 1 }
-    components = [
-      { type: 'line', points, width: 3 },
-      { type: 'label', text: name, fontSize: 14, offset: { x: 0, y: -20 } }
-    ]
-  } else if (tool === 'railway') {
-    transform = { lon: points[0].lon, lat: points[0].lat, height: 0 }
-    style = { color: '#888888', opacity: 1 }
-    components = [{ type: 'railway', points, width: 3 }]
-  } else if (tool === 'blockade') {
-    transform = { lon: points[0].lon, lat: points[0].lat, height: 0 }
-    style = { color: '#e74c3c', opacity: 1 }
-    components = [{
-      type: 'blockade',
-      points,
-      width: 2,
-      blockadePattern: 'half-sleeper',
-      blockadeSide: 'right',
-      patternLength: 8,
-      sleeperColor: '#111111',
-      sleeperWidth: 2.2,
-      sleeperLength: 12,
-      outlineColor: '#111111',
-    }]
-  } else if (tool === 'tactical-trend') {
-    transform = { lon: points[0].lon, lat: points[0].lat, height: 0 }
-    style = { color: '#e84040', opacity: 1 }
-    components = [{ type: 'tactical', style: 'trend', color: '#e84040', points }]
-  } else if (tool === 'kf-path') {
-    // 路径绘制完成：把点存入下一关键帧的 incomingPath
-    const next = kfNextPosKf.value
-    const info = selectedObjectKeyframeInfo.value
-    if (next?.position && info) {
-      const existing = next.position.incomingPath ?? { points: [] }
-      store.updateObjectKeyframe(info.obj.id, next.id, {
-        position: { ...next.position, incomingPath: { ...existing, points } }
-      })
-    }
-    activeTool.value = 'select'
-    return
-  } else {
-    return
-  }
-
-  const obj = buildObjectWithComponents(id, name, transform!, components, style)
-  store.upsertObject(obj)
-  attachPendingChild(id)
-  store.select('object', id)
-  activeTool.value = 'select'
-}
-
-function toolDefaultName(tool: MapTool): string {
-  const map: Record<string, string> = {
-    circle: '圆形', rings: '同心圆', polygon: '多边形',
-    trapezoid: '梯形', triangle: '三角形', rectangle: '矩形',
-    line: '线条', railway: '铁路线', blockade: '封锁线',
-    label: '标注', icon: '图标', model: '模型',
-    'tactical-trend': '趋势箭头',
-  }
-  return map[tool] ?? '新建对象'
-}
 </script>
 
 <style scoped>

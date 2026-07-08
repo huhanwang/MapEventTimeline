@@ -3,7 +3,7 @@ import { useEditorStore } from '../stores/editor'
 import { findObjectById, findParentAndIndex } from '../utils/projectGraph'
 import { cameraNodesFromObject, findCameraObject, isCameraObject } from '../utils/cameraObject'
 import type MapArea from '../components/MapArea.vue'
-import type { SceneObject } from '../types/project'
+import type { CameraNode, ObjectKF, SceneObject } from '../types/project'
 
 type PanelTab = 'props' | 'agent'
 
@@ -44,7 +44,7 @@ export function useSelectionBindings(
     const cams = cameraTrack.value
     if (!cams?.length) return null
     const t = store.currentTime
-    let active = null
+    let active: CameraNode | null = null
     for (const cam of cams) { if (cam.startTime <= t) active = cam; else break }
     return active
   })
@@ -53,6 +53,13 @@ export function useSelectionBindings(
     if (!store.project) return null
     if (store.selectedType === 'act') return cameraObject.value ?? findObjectById(store.project.objects, 'camera-main') ?? null
     return selectedObject.value
+  })
+
+  const timelineRootObject = computed(() => {
+    if (!store.project || !timelineSelectedObject.value) return null
+    const selected = timelineSelectedObject.value
+    const parent = findParentAndIndex(store.project.objects, selected.id).parent
+    return parent ?? selected
   })
 
   // ─── 轨道 / 关键帧 ────────────────────────────────────────
@@ -67,6 +74,7 @@ export function useSelectionBindings(
 
   const selectedKeyframeInfo = computed(() => {
     if (store.selectedType !== 'keyframe' || !store.selectedId || !store.project) return null
+    if (store.selectedId.includes('::')) return null
     const [objectId, trackId, indexStr] = store.selectedId.split(':')
     const obj = findObjectById(store.project.objects, objectId)
     if (!obj) return null
@@ -75,6 +83,36 @@ export function useSelectionBindings(
     const index = parseInt(indexStr)
     const kf = track.keyframes?.[index]
     return kf ? { obj, track, kf, index } : null
+  })
+
+  const selectedObjectKeyframeInfo = computed<{ obj: SceneObject; kf: ObjectKF } | null>(() => {
+    if (store.selectedType !== 'keyframe' || !store.selectedId || !store.project) return null
+    if (!store.selectedId.includes('::')) return null
+    const [objectId, kfId] = store.selectedId.split('::')
+    const obj = findObjectById(store.project.objects, objectId)
+    if (!obj) return null
+    const kf = obj.keyframes?.find(k => k.id === kfId)
+    return kf ? { obj, kf } : null
+  })
+
+  const kfNextPosKf = computed(() => {
+    const info = selectedObjectKeyframeInfo.value
+    if (!info?.kf.position) return null
+    const posKFs = (info.obj.keyframes ?? [])
+      .filter(k => k.position !== undefined)
+      .sort((a, b) => a.time - b.time)
+    const idx = posKFs.findIndex(k => k.id === info.kf.id)
+    return idx >= 0 && idx < posKFs.length - 1 ? posKFs[idx + 1] : null
+  })
+
+  const kfPathEndPoint = computed(() => {
+    const next = kfNextPosKf.value
+    return next?.position ? { lon: next.position.lon, lat: next.position.lat } : null
+  })
+
+  const kfOutgoingPathConfig = computed(() => {
+    const next = kfNextPosKf.value
+    return next?.position?.incomingPath ?? null
   })
 
   const maxTransitionDuration = computed(() => {
@@ -103,8 +141,10 @@ export function useSelectionBindings(
 
   return {
     selectedAct, selectedObject, selectedObjectHasParent,
-    cameraObject, cameraTrack, activeCamera, timelineSelectedObject,
-    selectedTrackInfo, selectedKeyframeInfo, maxTransitionDuration,
+    cameraObject, cameraTrack, activeCamera, timelineSelectedObject, timelineRootObject,
+    selectedTrackInfo, selectedKeyframeInfo, selectedObjectKeyframeInfo,
+    kfNextPosKf, kfPathEndPoint, kfOutgoingPathConfig,
+    maxTransitionDuration,
     onHierarchySelect, onHierarchyFocus, onPickObject,
   }
 }

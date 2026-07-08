@@ -1,4 +1,4 @@
-import { ref, computed, watch, type Ref, type ComputedRef } from 'vue'
+import { ref, computed, watch, type Ref } from 'vue'
 import { useEditorStore } from '../stores/editor'
 import type MapArea from '../components/MapArea.vue'
 import type { Component, OutputRatio, SceneObject, ScreenLayout } from '../types/project'
@@ -34,8 +34,8 @@ export function useCreateTools(
   mapAreaRef: Ref<InstanceType<typeof MapArea> | null>,
   activeTool: Ref<Tool>,
   selectedOutputRatio: Ref<OutputRatio | null>,
-  selectedObject: ComputedRef<SceneObject | null>,
   openGeoPicker: () => void,
+  onKfPathComplete?: (points: { lon: number; lat: number }[]) => void,
 ) {
   const store  = useEditorStore()
   const picker = useMapPicker()
@@ -221,7 +221,7 @@ export function useCreateTools(
     return {
       id: `obj-${now}`, name, transform: baseTransform, components: [],
       keyframes: [
-        { id: `kf-appear-${now}`,     time: startTime,                visible: true },
+        { id: `kf-appear-${now}`,     time: startTime,                visible: true, position: { lon: baseTransform.lon, lat: baseTransform.lat, height: baseTransform.height } },
         { id: `kf-disappear-${now}`,  time: startTime + Math.max(1, duration), visible: false },
       ],
       follow: { position: true, rotation: true }, meta: { _origin: 'human' },
@@ -252,16 +252,21 @@ export function useCreateTools(
     asset: { type: string },
     screenLayout: ScreenLayout,
   ): SceneObject {
-    const { startTime, duration } = getCurrentActInfo()
+    const { actSeq, startTime, duration } = getCurrentActInfo()
     const now = Date.now()
     const screenLayouts = selectedOutputRatio.value ? { [selectedOutputRatio.value]: screenLayout } : undefined
     return {
       id, name, space: 'screen', screenLayout, ...(screenLayouts ? { screenLayouts } : {}),
       transform: { height: 0 }, components: [component],
-      keyframes: [
-        { id: `kf-appear-${now}`,    time: startTime,            visible: true },
-        { id: `kf-disappear-${now}`, time: startTime + duration, visible: false },
-      ],
+      track: [{
+        id: `track-${now}`,
+        startTime,
+        duration,
+        baseTransform: { height: 0 },
+        baseScreenLayout: screenLayout,
+        keyframes: [],
+        meta: { actSeq },
+      }],
       meta: { _origin: 'human', semanticType: asset.type },
     }
   }
@@ -368,6 +373,10 @@ export function useCreateTools(
     } else if (tool === 'tactical-trend') {
       transform = { lon: points[0].lon, lat: points[0].lat, height: 0 }; style = { color: '#e84040', opacity: 1 }
       components = [{ type: 'tactical', style: 'trend', color: '#e84040', points }]
+    } else if (tool === 'kf-path') {
+      onKfPathComplete?.(points)
+      activeTool.value = 'select'
+      return
     } else { return }
 
     const obj = buildObjectWithComponents(id, name, transform!, components, style)
@@ -381,18 +390,21 @@ export function useCreateTools(
   const pendingPrefab         = ref<Prefab | null>(null)
 
   function attachDefaultTracks(obj: SceneObject, _hasParent: boolean) {
-    if (obj.keyframes?.length || obj.track?.length) {
+    if (obj.track?.length) {
       for (const child of obj.children ?? []) attachDefaultTracks(child, true)
       return
     }
     const currentAct = store.project?.acts.find(a => store.currentTime >= a.startTime && store.currentTime < a.startTime + a.duration)
     const startTime  = store.currentTime
     const duration   = currentAct ? Math.max(1, currentAct.startTime + currentAct.duration - store.currentTime) || currentAct.duration : 10
-    const now = Date.now()
-    obj.keyframes = [
-      { id: `kf-appear-${now}-${Math.random().toString(36).slice(2,5)}`,    time: startTime,            visible: true },
-      { id: `kf-disappear-${now}-${Math.random().toString(36).slice(2,5)}`, time: startTime + duration, visible: false },
-    ]
+    obj.track = [{
+      id: `track-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+      startTime,
+      duration,
+      baseTransform: { ...obj.transform },
+      keyframes: [],
+      meta: { actSeq: currentAct?.seq },
+    }]
     for (const child of obj.children ?? []) attachDefaultTracks(child, true)
   }
 

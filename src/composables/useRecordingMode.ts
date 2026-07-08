@@ -2,14 +2,12 @@ import { ref, computed, onUnmounted, type Ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useEditorStore } from '../stores/editor'
 import type MapArea from '../components/MapArea.vue'
-import type { OutputRatio } from '../types/project'
-
-type Tool = 'select' | 'circle' | 'polygon' | 'rings' | 'line' | 'railway' | 'blockade' | 'label' | 'icon' | 'model' | 'image' | 'video' | 'tactical-trend' | 'trapezoid' | 'triangle' | 'rectangle'
+import type { MapTool, OutputRatio } from '../types/project'
 
 export function useRecordingMode(
   mapAreaRef: Ref<InstanceType<typeof MapArea> | null>,
   selectedOutputRatio: Ref<OutputRatio | null>,
-  activeTool: Ref<Tool>,
+  activeTool: Ref<MapTool>,
 ) {
   const store = useEditorStore()
   const route = useRoute()
